@@ -1,11 +1,11 @@
 {
   "date": "2026-11-30",
-  "scope": "Offline verification of a terminal-pasted vehicle report. No fresh BMW connection or target execution. Original local JSON files still pending upload.",
+  "scope": "Offline verification of original uploaded client JSON files against the terminal paste and pinned profile; no new BMW connection, target execution or original transport replay.",
   "pasted_text": {
     "bytes": 20698,
     "sha256": "7a0ee928702bbb9a7c7843efe20fc2f44fc09b5f73fe56a52c91d3a0f63668d2"
   },
-  "original_JSON_file_uploaded": false,
+  "original_JSON_file_uploaded": true,
   "pid": 278582,
   "profile_sha256": "1e583439ded361caccb409d0a3f68df89e0562fdc8a0be8bb9e3621a7151613c",
   "mappings": {
@@ -116,5 +116,30 @@
     "No initialization or destructor ordering is established.",
     "No plugin stability, native CDS callback or live RPM is established."
   ],
-  "next_step": "Preserve the original mappings.json and bindings.json for exact file-level comparison. No further vehicle command or probe is needed for this snapshot."
+  "next_step": "The original reports are preserved and verified; continue offline runtime/native initialization review. No repeat car observation or loader probe is requested for this snapshot.",
+  "original_file_verification": {
+    "date": "2026-11-30",
+    "archive": {
+      "file": "nbt-runtime-bindings.xOBhMu.tar.gz",
+      "bytes": 1730,
+      "sha256": "84ae65202f8131c7d490160fed239f1a8987f7fa5b7ac557693ea9a2c85229da",
+      "regular_members": 2
+    },
+    "files": {
+      "bindings.json": {
+        "bytes": 20355,
+        "sha256": "1bfa62c212f59719f45e9c5347d0538c83c1e0bc8dbf82859729e11b99abe868"
+      },
+      "mappings.json": {
+        "bytes": 498,
+        "sha256": "d3bb6c53284d01a3fa8d52511da4d3b9f63a37ee0d730f99e0e54eeb704d8b81"
+      }
+    },
+    "strict_JSON_without_duplicate_keys_or_nonfinite_numbers": true,
+    "bindings_byte_identical_to_terminal_JSON_plus_newline": true,
+    "both_reports_same_PID_profile_and_mappings": true,
+    "mappings_only_zero_memory_reads": true,
+    "binding_observation_matches_previously_verified_full_report": true,
+    "original_transport_independently_verified": false
+  }
 }

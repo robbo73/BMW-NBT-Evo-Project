@@ -40,7 +40,7 @@ SSH transport. The synthetic observation is not a vehicle capture.
 
 ## Later vehicle observation
 
-The [30 November owner terminal report](../../docs/2026-11-30-runtime-binding-vehicle-results.md) records a completed first observation (78 reads / 808 bytes); original JSON files remain pending upload. This is not safe-plugin-loading or initialization-order validation. Obtain
+The [30 November owner terminal report](../../docs/2026-11-30-runtime-binding-vehicle-results.md) records a completed first observation (78 reads / 808 bytes); the original JSON files are now uploaded and verified against the terminal output. This is not safe-plugin-loading or initialization-order validation. Obtain
 a fresh HmiMain3D PID and use a new local output path for each invocation.
 Default behavior collects mappings only with zero memory reads. It requires
 GNU C++, QNX C++ and hmibase mappings. The inherited transport also verifies

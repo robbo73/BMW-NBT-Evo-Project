@@ -20,7 +20,20 @@ records the expected profile hash:
 Both reports show HMI bias zero, GNU C++ at 0x78977000, hmibase at
 0x78fd6000 and QNX C++ at 0x79190000. The pasted bindings output is complete
 and ends with `Saved: .../nbt-runtime-bindings.xOBhMu/bindings.json`.
-The original local mappings.json and bindings.json remain pending upload.
+The owner subsequently supplied both original JSON files in
+`nbt-runtime-bindings.xOBhMu.tar.gz` (1730 bytes), SHA-256:
+
+```text
+84ae65202f8131c7d490160fed239f1a8987f7fa5b7ac557693ea9a2c85229da
+```
+
+The archive contains exactly two regular members. Strict JSON checks pass;
+both files agree on the PID, profile and module mappings. The bindings.json
+bytes exactly match the terminal JSON plus its trailing newline. The original
+mappings file confirms zero process-memory reads. File sizes and SHA-256
+values are preserved in the audit metadata. Original transport and target
+memory bytes are not independently replayed/authenticated by these local
+file checks.
 Engine/ignition condition was not separately supplied for this pointer
 observation, and it is not treated as a telemetry test.
 
@@ -33,7 +46,7 @@ consistency check on the report, not a second vehicle reading or independent
 verification of the original transport/memory bytes.
 
 The [derived audit](evidence/2026-11-30-runtime-binding-vehicle-audit.json)
-records the pasted attachment hash, checks and offline annotations. Raw
+records the pasted attachment hash, original archive/file fingerprints, checks and offline annotations. Raw
 terminal output and original vehicle files remain outside Git. The date is
 this review's Australia/Sydney date; the report itself carries no capture
 UTC timestamp.
@@ -102,8 +115,8 @@ associated full-unit restarts.
 
 ## Next step
 
-Package the original mappings.json and bindings.json locally for exact
-file-level verification; that needs no BMW connection. No further car
+The original mappings.json and bindings.json are now preserved and verified
+against the terminal report. No further car
 commands, forced linker resolution or repeat loader probes are requested
 for this snapshot. Continue offline comparison and the separate native
 manifest/admission/construction investigation. Plugin/HMI activation trials
