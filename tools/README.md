@@ -206,4 +206,4 @@ and [candidate fingerprints](../docs/2026-11-15-checkpoint.md).
 
 ## Runtime-binding observer
 
-The [Python runtime-binding observer](runtime-binding-reader/README.md) reads selected existing stock HMI/runtime pointers through the established SSH transport. Its preparation has 16 new passing synthetic tests and retains the 89 unchanged cache-reader tests. The new vehicle mode has not run; no QNX binary, method invocation, plugin activation or CDS request is part of it.
+The [Python runtime-binding observer](runtime-binding-reader/README.md) reads selected existing stock HMI/runtime pointers through the established SSH transport. Its preparation has 16 new passing synthetic tests and retains the 89 unchanged cache-reader tests. The [first owner-reported vehicle snapshot](../docs/2026-11-30-runtime-binding-vehicle-results.md) now completed; no QNX binary, method invocation, plugin activation or CDS request is part of it. Original JSON files remain pending upload.

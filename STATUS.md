@@ -1,4 +1,4 @@
-# Project status — 27 November 2026
+# Project status — 30 November 2026
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
 in normal use. **Live RPM has not been demonstrated.**
@@ -29,7 +29,7 @@ is not a completed mechanism.
 | Held raw descriptor after normal expiry | Native 100-byte control passed; after confirmed provider exit both reads, seek and close returned -1/errno 9 promptly. Reader/provider exit 0; exact uploaded capture passes offline reassessment | [Vehicle results](docs/2026-11-26-held-expiry-vehicle-results.md) |
 | Held-descriptor supervisor/capture | Native normal path passed: control-trace gate, parent release, cleanup, launcher/SSH exit 0, assessor PASS and client ACCEPT. Emergency timer/death paths untested | [Vehicle results](docs/2026-11-26-held-expiry-vehicle-results.md), [build](docs/2026-11-26-supervisor-r2-build-review.md) |
 | Native loader length-error handling | Offline: ftell==-1 is not explicitly rejected; allocation call is new[], runtime consequences unverified. Current C reader already rejects it | [Static check and correction](docs/2026-11-25-larger-body-endpoint-assessment.md) |
-| Runtime-binding observer | Owner Ubuntu Python 3.8.10 upload verified: 16 + 89 tests pass, all source pins match, synthetic JSON equals cloud exactly. Selects 27 existing slots; new vehicle mode still untested | [Ubuntu results](docs/2026-11-27-runtime-binding-ubuntu-results.md), [preparation](docs/2026-11-27-runtime-binding-observer-preparation.md) |
+| Runtime-binding observer | First owner terminal-pasted native snapshot completed: 27 slots / seven storage words, 78 reads / 808 bytes. GNU stream references/COPY and HMI allocation targets observed; nine PLT targets remain. Original JSON files pending upload; initialization order and plugin stability unverified | [Vehicle snapshot](docs/2026-11-30-runtime-binding-vehicle-results.md), [Ubuntu preparation](docs/2026-11-27-runtime-binding-ubuntu-results.md) |
 | Earlier native framework/probe crashes | Core establishes mixed C++ stream destruction fault. Eight captured libraries now close the focused dependency graph: BMWOTFapi requires QNX libecpp; named imports are covered. Actual bindings, initialization context and unit restarts remain unresolved | [Runtime-library review](docs/2026-11-27-runtime-libraries-review.md), [core checkpoint](docs/2026-11-17-checkpoint.md) |
 | Stock Sports Displays comparison | Uploaded closed/open RPM reports checked against pasted values: same provider, RPM entry absent and cache invalid in both. Engine running; about 600 RPM owner-reported with open result. Separate power/torque proxies not observed | [RPM comparison](docs/2026-11-27-sports-displays-rpm-observation.md), [stock-screen trace](docs/2026-11-20-sports-displays-requests.md) |
 
@@ -50,7 +50,7 @@ is not a completed mechanism.
    remains supporting static evidence, not a safe-loading result; the MOST
    OBD-RPM path is unverified and deferred. Continue the separate
    [runtime-context investigation](docs/2026-11-26-runtime-context-review.md),
-   with the [eight-library collection and dependency audit now complete](docs/2026-11-27-runtime-libraries-review.md). The [Python binding observer](docs/2026-11-27-runtime-binding-observer-preparation.md) now passes the [verified owner Ubuntu check](docs/2026-11-27-runtime-binding-ubuntu-results.md); actual vehicle bindings and initialization order remain open. No repeat inert rehearsal
+   with the [eight-library collection and dependency audit now complete](docs/2026-11-27-runtime-libraries-review.md). The [Python binding observer](docs/2026-11-27-runtime-binding-observer-preparation.md) now passes the [verified owner Ubuntu check](docs/2026-11-27-runtime-binding-ubuntu-results.md); selected [vehicle bindings are now observed](docs/2026-11-30-runtime-binding-vehicle-results.md), while initialization order and plugin execution remain open. No repeat inert rehearsal
    or milestone-7 edit is required now.
 2. Continue the unresolved runtime/restart investigation before any HMI load.
    Endpoint expiry is a discovery constraint, not a crash fix or an unload.

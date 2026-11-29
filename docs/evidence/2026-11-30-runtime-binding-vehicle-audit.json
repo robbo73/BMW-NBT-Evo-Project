@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline verification of a terminal-pasted vehicle report. No fresh BMW connection or target execution. Original local JSON files still pending upload.",
+  "pasted_text": {
+    "bytes": 20698,
+    "sha256": "7a0ee928702bbb9a7c7843efe20fc2f44fc09b5f73fe56a52c91d3a0f63668d2"
+  },
+  "original_JSON_file_uploaded": false,
+  "pid": 278582,
+  "profile_sha256": "1e583439ded361caccb409d0a3f68df89e0562fdc8a0be8bb9e3621a7151613c",
+  "mappings": {
+    "hmi": "0x0",
+    "cpp": "0x78977000",
+    "hmibase": "0x78fd6000",
+    "qnx_cpp": "0x79190000"
+  },
+  "result": "completed",
+  "checks": {
+    "single_complete_JSON_report_extracted_from_paste": true,
+    "expected_profile_hash": true,
+    "four_source_image_hashes_reverified": true,
+    "27_slot_addresses_and_types_match_profile": true,
+    "all_reported_classifications_reproduced_offline": true,
+    "seven_stream_storage_addresses_sizes_and_words_checked": true,
+    "78_reads_808_bytes_reproduced": true,
+    "four_nonzero_stream_first_words_match_GNU_vtables_plus_12": true
+  },
+  "counts": {
+    "exact_named_address_matches": 18,
+    "PLT_range_targets": 9
+  },
+  "read_calls": 78,
+  "aligned_bytes": 808,
+  "named_binding_summary": {
+    "HMI_Init_constructor": "GNU libstdc++ InitC1",
+    "hmibase_Init_constructor": "GNU libstdc++ InitC1",
+    "GNU_cerr_reference": "HMI COPY storage at 0x3912600",
+    "QNX_cin_cout_references": "GNU cin/cout storage",
+    "observed_resolved_allocation_slots": "HMI operator new/delete functions",
+    "Init_destructor_and_some_other_function_slots": "PLT targets; final callees not established"
+  },
+  "stream_first_word_offline_annotations": [
+    {
+      "storage_module": "hmi",
+      "symbol": "_ZSt4cerr",
+      "first_word": "0x78a44b24",
+      "offline_vtable_range_matches": [
+        {
+          "module": "cpp",
+          "symbol": "_ZTVSo",
+          "offset_within_symbol": 12
+        }
+      ]
+    },
+    {
+      "storage_module": "cpp",
+      "symbol": "_ZSt4cerr",
+      "first_word": "0x0",
+      "offline_vtable_range_matches": []
+    },
+    {
+      "storage_module": "cpp",
+      "symbol": "_ZSt4clog",
+      "first_word": "0x78a44b24",
+      "offline_vtable_range_matches": [
+        {
+          "module": "cpp",
+          "symbol": "_ZTVSo",
+          "offset_within_symbol": 12
+        }
+      ]
+    },
+    {
+      "storage_module": "cpp",
+      "symbol": "_ZSt3cin",
+      "first_word": "0x78a4446c",
+      "offline_vtable_range_matches": [
+        {
+          "module": "cpp",
+          "symbol": "_ZTVSi",
+          "offset_within_symbol": 12
+        }
+      ]
+    },
+    {
+      "storage_module": "cpp",
+      "symbol": "_ZSt4cout",
+      "first_word": "0x78a44b24",
+      "offline_vtable_range_matches": [
+        {
+          "module": "cpp",
+          "symbol": "_ZTVSo",
+          "offset_within_symbol": 12
+        }
+      ]
+    },
+    {
+      "storage_module": "qnx_cpp",
+      "symbol": "_ZSt3cin",
+      "first_word": "0x0",
+      "offline_vtable_range_matches": []
+    },
+    {
+      "storage_module": "qnx_cpp",
+      "symbol": "_ZSt4cout",
+      "first_word": "0x0",
+      "offline_vtable_range_matches": []
+    }
+  ],
+  "interpretation_limits": [
+    "Pointer snapshot rechecks are best-effort, not atomic.",
+    "GOT/PLT address matches are not a full loader trace or ABI validation.",
+    "A PLT target is not proof that a function has never run; none is forced to resolve.",
+    "QNX original stream storage being zero does not prove its initializer was skipped: its references alias GNU storage.",
+    "GNU vtable +12 matches are offline annotations; the shipped observer intentionally only labels exact +8 comparisons.",
+    "No initialization or destructor ordering is established.",
+    "No plugin stability, native CDS callback or live RPM is established."
+  ],
+  "next_step": "Preserve the original mappings.json and bindings.json for exact file-level comparison. No further vehicle command or probe is needed for this snapshot."
+}
