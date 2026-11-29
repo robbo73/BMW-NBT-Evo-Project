@@ -127,3 +127,5 @@ from this preparation. Plugin/HMI activation trials remain paused. If a
 future XML-only control succeeds, it narrows the native-host investigation;
 it does not validate our custom factory/lifecycle, live CDS or RPM. Those
 remain separate milestones.
+
+Follow-up: the [owner-generated review archive](2026-11-30-xml-only-ubuntu-review-results.md) now passes all archive/hash/XML/ZIP checks and matches the frozen cloud output across all eight review files. No vehicle operation follows from that local assembly result.

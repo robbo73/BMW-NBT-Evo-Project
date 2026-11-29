@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline verification of owner-generated XML-only review archive. No BMW connection, HMI operation or new code execution.",
+  "archive": {
+    "file": "nbt-xml-only-review.v4kxtp03.tar.gz",
+    "bytes": 69626,
+    "sha256": "308d01d52dd3d66bb5fb8df0bffb980b08f47366863f83f6cdb431d33eec6838",
+    "regular_files": 8
+  },
+  "all_eight_review_files_byte_identical_to_frozen_cloud_output": true,
+  "source_input_pins": 8,
+  "internal_hashes_checked": 7,
+  "XML_wellformedness_and_expected_fields_checked": true,
+  "both_ZIP_integrity_checks_pass": true,
+  "payload_files": [
+    {
+      "file": "NbtAad.xml",
+      "bytes": 10951,
+      "sha256": "4a84717f83cee07e1f52cea95ddef932428e7c5470ee9227789dd045558d25e4"
+    },
+    {
+      "file": "NbtAadXmlOnlyCheck.manifest",
+      "bytes": 549,
+      "sha256": "0f593cb72de523538875df1b08237bb86a7de2da7ff9bab525663f1e2b0b2a0f"
+    },
+    {
+      "file": "NbtAad_ALL_Images.zip",
+      "bytes": 55671,
+      "sha256": "38539939b8cf14343176e765d82144447918e6f26298f813fa6597381537047c"
+    },
+    {
+      "file": "NbtAad_ALL_Texts.zip",
+      "bytes": 7487,
+      "sha256": "2b3ad02ec34cc476f53539070e5da7d9da4143ce75452e94499ad536532ad14b"
+    }
+  ],
+  "input_hashes": {
+    "nbt_aad_app.cpp": "1b3b8e343dcabea75036e2c473ccc71a51a2cbd240c84d5de5eb070e0accf853",
+    "libNbtAad.so": "a1e5bd912a24984bac48d420bb711beecce83d87ad6678f7c1c322e46881faf3",
+    "nbt_aad_app_init_check.cpp": "d742b624263cc16f30d7809d942e6ac1e5267466fa312db985977f9a3dc3c776",
+    "libNbtAadInitCheck.so": "9cc395b60a97eea6b1d7ff9c1e58d98260bc90392bf1f6e466894e98b0d6329d",
+    "NbtAad.manifest": "cc09123717fea5c41698c1ff4c08b4cd5dde620fda1b3d00b0e8699a3c621af2",
+    "NbtAad.xml": "4a84717f83cee07e1f52cea95ddef932428e7c5470ee9227789dd045558d25e4",
+    "NbtAad_ALL_Texts.zip": "2b3ad02ec34cc476f53539070e5da7d9da4143ce75452e94499ad536532ad14b",
+    "NbtAad_ALL_Images.zip": "38539939b8cf14343176e765d82144447918e6f26298f813fa6597381537047c"
+  },
+  "autoStart": "no",
+  "connector_id": 210,
+  "manifest_file_marker": "{xmlOnly}",
+  "custom_shared_library_or_ELF": false,
+  "static_trace_sites": 37,
+  "vehicle_XML_schema_or_admission_verified": false,
+  "CDS_or_RPM_verified": false,
+  "milestone_unchanged_reported_by_generator": true,
+  "limits": [
+    "Byte-identical local output and declared source hashes do not independently prove every original VM file or the generator execution history.",
+    "Standard XML wellformedness is not BMW native schema, resource, admission or lifecycle acceptance.",
+    "autoStart=no does not guarantee inactivity if exposed to a real discovery root.",
+    "Original AA resource/action/focus IDs and connector 210 still need conflict review.",
+    "No reviewed native exposure/observation/recovery procedure is supplied by the uploaded archive."
+  ],
+  "files": {
+    "NATIVE-TRACE.json": {
+      "bytes": 7353,
+      "sha256": "325b3fccc99b10c94e533a38936a419194efba7ee20d7f4d563d1831ba3accdf"
+    },
+    "NbtAadXmlOnlyCheck/NbtAad.xml": {
+      "bytes": 10951,
+      "sha256": "4a84717f83cee07e1f52cea95ddef932428e7c5470ee9227789dd045558d25e4"
+    },
+    "NbtAadXmlOnlyCheck/NbtAadXmlOnlyCheck.manifest": {
+      "bytes": 549,
+      "sha256": "0f593cb72de523538875df1b08237bb86a7de2da7ff9bab525663f1e2b0b2a0f"
+    },
+    "NbtAadXmlOnlyCheck/NbtAad_ALL_Images.zip": {
+      "bytes": 55671,
+      "sha256": "38539939b8cf14343176e765d82144447918e6f26298f813fa6597381537047c"
+    },
+    "NbtAadXmlOnlyCheck/NbtAad_ALL_Texts.zip": {
+      "bytes": 7487,
+      "sha256": "2b3ad02ec34cc476f53539070e5da7d9da4143ce75452e94499ad536532ad14b"
+    },
+    "REVIEW-NOTES.txt": {
+      "bytes": 304,
+      "sha256": "b63e0d007b452e7d4400d5e869aef949d77e65b161288d1ca0de54f6b1ee56fe"
+    },
+    "REVIEW.json": {
+      "bytes": 2394,
+      "sha256": "3d86733b46b64105aa86a385d223542b1b6c46df2529963799b8524ad8f85c56"
+    },
+    "SHA256SUMS": {
+      "bytes": 667,
+      "sha256": "83c7b4a76c62a64433f905c9e6ba1679306fa03f1763cc5606cf6e53c9087c92"
+    }
+  },
+  "next_step": "Design and review a concrete controlled XML-only admission/resource observation and containment plan offline; do not stage or activate this proposal yet."
+}
