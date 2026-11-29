@@ -1,0 +1,242 @@
+{
+  "date": "2026-11-30",
+  "scope": "Static file/instruction audit only; no image loaded or ARM code run.",
+  "files": {
+    "HmiMain3D": {
+      "bytes": 58795504,
+      "sha256": "027cf939eb503cb55048fba575b4155d28acfaec62020d40d6ea1caa3204b8cf"
+    },
+    "AppFramework": {
+      "bytes": 51580,
+      "sha256": "057618b81375564f5255308a3c59111dd1e9eb57e43e38b7a858bff04ab41ce5"
+    },
+    "init_candidate": {
+      "bytes": 43757,
+      "sha256": "9cc395b60a97eea6b1d7ff9c1e58d98260bc90392bf1f6e466894e98b0d6329d"
+    }
+  },
+  "checked_sites": {
+    "factory_create_at_descriptor_plus_16": {
+      "address": "0x243adc8",
+      "mnemonic": "ldr",
+      "operands": "ip, [r3, #0x10]"
+    },
+    "factory_dispatcher_r0": {
+      "address": "0x243adcc",
+      "mnemonic": "mov",
+      "operands": "r0, r6"
+    },
+    "factory_name_raw_pointer_r1": {
+      "address": "0x243add0",
+      "mnemonic": "ldr",
+      "operands": "r1, [r4, #0x8c]"
+    },
+    "factory_parameters_r2": {
+      "address": "0x243add4",
+      "mnemonic": "add",
+      "operands": "r2, r4, #0x2c"
+    },
+    "factory_configuration_r3": {
+      "address": "0x243add8",
+      "mnemonic": "add",
+      "operands": "r3, r4, #0x44"
+    },
+    "factory_call": {
+      "address": "0x243addc",
+      "mnemonic": "blx",
+      "operands": "ip"
+    },
+    "xml_marker_BasicString_constructor": {
+      "address": "0x243be60",
+      "mnemonic": "bl",
+      "operands": "#0x10119f0"
+    },
+    "xml_marker_strcmp_veneer": {
+      "address": "0x243cb68",
+      "mnemonic": "bl",
+      "operands": "#0x24f8248"
+    },
+    "xml_marker_equality_check": {
+      "address": "0x243cb6c",
+      "mnemonic": "cmp",
+      "operands": "r0, #0"
+    },
+    "xml_only_flag_value": {
+      "address": "0x243cb70",
+      "mnemonic": "moveq",
+      "operands": "r3, #1"
+    },
+    "xml_only_flag_store": {
+      "address": "0x243cb74",
+      "mnemonic": "strbeq",
+      "operands": "r3, [r5, #0x85]"
+    },
+    "xml_only_skip_library_load": {
+      "address": "0x243cb78",
+      "mnemonic": "beq",
+      "operands": "#0x243d060"
+    },
+    "managed_state_target": {
+      "address": "0x243d060",
+      "mnemonic": "mov",
+      "operands": "r0, r5"
+    },
+    "managed_initialized_state": {
+      "address": "0x243d064",
+      "mnemonic": "mov",
+      "operands": "r1, #2"
+    },
+    "managed_state_change": {
+      "address": "0x243d068",
+      "mnemonic": "bl",
+      "operands": "#0x243d11c"
+    },
+    "managed_init_success": {
+      "address": "0x243d06c",
+      "mnemonic": "mov",
+      "operands": "r4, #1"
+    },
+    "native_create_reads_xml_only_flag": {
+      "address": "0x243ad00",
+      "mnemonic": "ldrb",
+      "operands": "r3, [r4, #0x85]"
+    },
+    "non_xml_path": {
+      "address": "0x243ad08",
+      "mnemonic": "beq",
+      "operands": "#0x243ad90"
+    },
+    "native_base_allocation_size": {
+      "address": "0x243ad34",
+      "mnemonic": "mov",
+      "operands": "r0, #0x160"
+    },
+    "native_base_allocate_veneer": {
+      "address": "0x243ad38",
+      "mnemonic": "bl",
+      "operands": "#0x24f7b30"
+    },
+    "native_base_constructor_veneer": {
+      "address": "0x243ad5c",
+      "mnemonic": "bl",
+      "operands": "#0x24f86b0"
+    },
+    "candidate_major_RHMI_one_value": {
+      "address": "0x28cc",
+      "mnemonic": "mov",
+      "operands": "r2, #1"
+    },
+    "candidate_allocation_size": {
+      "address": "0x28a0",
+      "mnemonic": "mov",
+      "operands": "r0, #0x200"
+    },
+    "candidate_allocate": {
+      "address": "0x28a4",
+      "mnemonic": "bl",
+      "operands": "#0x1cb0"
+    },
+    "candidate_major_one_r3": {
+      "address": "0x28d0",
+      "mnemonic": "mov",
+      "operands": "r3, r2"
+    },
+    "candidate_RHMI_one_stack": {
+      "address": "0x28d4",
+      "mnemonic": "str",
+      "operands": "r2, [sp, #4]"
+    },
+    "candidate_params_stack": {
+      "address": "0x28d8",
+      "mnemonic": "str",
+      "operands": "sb, [sp, #8]"
+    },
+    "candidate_minor_zero": {
+      "address": "0x28dc",
+      "mnemonic": "mov",
+      "operands": "r2, #0"
+    },
+    "candidate_dispatcher_r1": {
+      "address": "0x28e0",
+      "mnemonic": "mov",
+      "operands": "r1, r8"
+    },
+    "candidate_minor_zero_stack": {
+      "address": "0x28e4",
+      "mnemonic": "str",
+      "operands": "r2, [sp]"
+    },
+    "candidate_config_stack": {
+      "address": "0x28e8",
+      "mnemonic": "str",
+      "operands": "r7, [sp, #0xc]"
+    },
+    "candidate_this_r0": {
+      "address": "0x28ec",
+      "mnemonic": "mov",
+      "operands": "r0, r4"
+    },
+    "candidate_BasicString_temporary_r2": {
+      "address": "0x28f0",
+      "mnemonic": "mov",
+      "operands": "r2, r6"
+    },
+    "candidate_base_constructor": {
+      "address": "0x28f4",
+      "mnemonic": "bl",
+      "operands": "#0x19f8"
+    },
+    "candidate_vtable_copy_length": {
+      "address": "0x290c",
+      "mnemonic": "mov",
+      "operands": "r2, #0x90"
+    },
+    "candidate_vtable_copy_header": {
+      "address": "0x2910",
+      "mnemonic": "sub",
+      "operands": "r1, r6, #8"
+    },
+    "candidate_vtable_copy_memcpy": {
+      "address": "0x2918",
+      "mnemonic": "bl",
+      "operands": "#0x19e0"
+    }
+  },
+  "native_factory_create_arguments": [
+    "IDispatcher& in r0",
+    "raw name pointer in r1",
+    "parameters Bundle& in r2",
+    "configuration Bundle& in r3"
+  ],
+  "candidate_constructor_symbol": "_ZN3bmw9PluginAppC1ERNS_11IDispatcherENS_11BasicStringIcEEjjNS_20RHMIInterfaceVersionERKNS_6BundleES8_",
+  "candidate_storage_bytes": 512,
+  "native_XML_base_allocation_bytes": 352,
+  "primary_vtable_copy_bytes": 144,
+  "primary_vtable_slots": 34,
+  "constructor_contract_mismatch_identified": false,
+  "XML_only": {
+    "marker": "{xmlOnly}",
+    "marker_address": "0x30433df",
+    "flag_offset": "0x85",
+    "marker_initializer": "0x243be1c",
+    "library_load_skip_branch": "0x243cb78 -> 0x243d060",
+    "native_create_flag_test": "0x243ad00",
+    "native_base_constructor": "0x243ad5c",
+    "native_XML_only_operation_verified": false,
+    "inference": "Exact marker bypasses this custom-library load branch and later selects the stock base PluginApp construction path. Actual discovery/admission/resource/lifecycle behavior is untested."
+  },
+  "owner_ubuntu_baseline": {
+    "rhmiapp/nbt_aad_app.cpp": "1b3b8e343dcabea75036e2c473ccc71a51a2cbd240c84d5de5eb070e0accf853",
+    "rhmiapp/libNbtAad.so": "a1e5bd912a24984bac48d420bb711beecce83d87ad6678f7c1c322e46881faf3",
+    "rhmiapp/nbt_aad_app_init_check.cpp": "d742b624263cc16f30d7809d942e6ac1e5267466fa312db985977f9a3dc3c776",
+    "rhmiapp/libNbtAadInitCheck.so": "9cc395b60a97eea6b1d7ff9c1e58d98260bc90392bf1f6e466894e98b0d6329d"
+  },
+  "owner_ubuntu_IPv4": "192.168.8.157",
+  "limits": [
+    "512-byte allocation exceeding the observed 352-byte native base is not an identified overflow or ABI defect; this does not validate every internal field.",
+    "The 144-byte vtable copy includes two header words plus 34 slots; no object lifetime or manual-vtable correctness is established by slot count alone.",
+    "XML-only native base construction does not request RPM or validate custom plugin creation.",
+    "An XML-only app is not inert once exposed to HMI: it still needs a reviewed exposure/observation/recovery plan.",
+    "No root cause for the unit restarts or safe custom-library loading is established."
+  ]
+}

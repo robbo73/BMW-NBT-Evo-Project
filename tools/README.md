@@ -207,3 +207,7 @@ and [candidate fingerprints](../docs/2026-11-15-checkpoint.md).
 ## Runtime-binding observer
 
 The [Python runtime-binding observer](runtime-binding-reader/README.md) reads selected existing stock HMI/runtime pointers through the established SSH transport. Its preparation has 16 new passing synthetic tests and retains the 89 unchanged cache-reader tests. The [first owner-reported vehicle snapshot](../docs/2026-11-30-runtime-binding-vehicle-results.md) now completed; no QNX binary, method invocation, plugin activation or CDS request is part of it. The original JSON files now pass exact file-level verification.
+
+## XML-only offline review
+
+The [XML-only review helper](xml-only-review/README.md) reads eight pinned milestone-7 inputs and generates a separate local manifest/resource proposal. It has no network, compiler, staging or activation operation. Native XML-only behavior and any vehicle trial remain unverified; do not copy its output into a discovery root from this preparation.
