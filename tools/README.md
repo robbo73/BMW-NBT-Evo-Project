@@ -224,3 +224,6 @@ QNX Docker compiler. It checks header layouts and reply expressions before
 an isolated dummy redirect is designed. It has no main(), executable,
 namespace attachment, target execution or plugin operation. See the
 [preparation and limits](../docs/2026-11-30-lookup-redirect-sdk-preparation.md).
+The [owner QNX output](../docs/2026-11-30-lookup-redirect-ubuntu-results.md)
+now passes hash, layout and assembly inspection; redirect runtime behavior
+remains untested.

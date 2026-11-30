@@ -51,3 +51,8 @@ seek and close through the backing filesystem. It must be independently
 bounded and outside plugin roots. Such a test would not settle HMI scan,
 recovery, UI-ID safety, custom-plugin crashes or live CDS/RPM. The real XML
 proposal remains local under the existing observation/recovery gates.
+
+Follow-up: the [uploaded owner QNX capture](2026-11-30-lookup-redirect-ubuntu-results.md)
+now verifies all source/output hashes, twelve compile-time checks and the
+27-word ARM constants table. Redirect protocol and runtime behavior remain
+unverified; this supplies no executable or vehicle operation.

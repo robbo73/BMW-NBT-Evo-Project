@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline verification of uploaded owner QNX compiler interface capture; no fresh QNX build or vehicle operation",
+  "archive": {
+    "file": "nbt-lookup-api-review.bePjxO.tar.gz",
+    "bytes": 43080,
+    "sha256": "6f93b8acc115395cd4e61d82354ff102f137d47588e3eccc6f4f0a4015699d66",
+    "ordinary_files": 10,
+    "directories": 1
+  },
+  "hashes": {
+    "output_manifest_entries": 9,
+    "all_output_hashes_match": true,
+    "source_manifest_entries": 4,
+    "all_source_bytes_match_delivered_preparation": true
+  },
+  "compiler": "arm-unknown-nto-qnx6.5.0eabi-gcc (GCC) 4.9.4",
+  "assembly_architecture": "armv7-a / vfpv3",
+  "compile_time_assertions": 12,
+  "assembly_constants": {
+    "pointer_bytes": 4,
+    "link_reply_bytes": 20,
+    "connect_struct_bytes": 44,
+    "connect_path_offset": 40,
+    "connect_subtype_offset": 2,
+    "connect_ioflag_offset": 20,
+    "connect_path_len_offset": 34,
+    "connect_eflag_offset": 36,
+    "context_status_offset": 72,
+    "context_iov_offset": 84,
+    "RET_FLAG": -2147483648,
+    "RET_LINK": 65536,
+    "RET_MSG": 1048576,
+    "CONNECT_COMBINE": 0,
+    "CONNECT_COMBINE_CLOSE": 1,
+    "CONNECT_OPEN": 2,
+    "CONNECT_READLINK": 6,
+    "EFLAG_DIR": 1,
+    "EFLAG_DOT": 2,
+    "EFLAG_DOTDOT": 4,
+    "IO_FLAG_RD": 1,
+    "IO_FLAG_WR": 2,
+    "O_CREAT": 256,
+    "O_TRUNC": 512,
+    "O_EXCL": 1024,
+    "RESMGR_NPARTS_1": -1,
+    "RESMGR_NPARTS_2": -2
+  },
+  "link_reply_field_offsets": {
+    "reserved1": 0,
+    "file_type": 4,
+    "eflag": 8,
+    "reserved2": 9,
+    "chroot_len": 10,
+    "umask": 12,
+    "nentries": 16,
+    "path_len": 18
+  },
+  "status_macro_result_bits": "0x80010000",
+  "reply_macro_return": -1,
+  "generated_code_checks": {
+    "open_handler_store_offset_4": true,
+    "status_store_offset_72": true,
+    "iov_base_store_offset_84": true,
+    "iov_length_store_offset_88": true,
+    "one_reply_part_returns_minus_one": true
+  },
+  "files": {
+    "DESIGN.md": {
+      "bytes": 3379,
+      "sha256": "58c002a8dcba67ba9206b831154b492da6fad1092b6e5f8f6df49040985b60c9"
+    },
+    "README.md": {
+      "bytes": 1944,
+      "sha256": "4d0f2986ede696897dd8a2c0093cb188d2097ad10668255761ed882ceb9efcf7"
+    },
+    "SHA256SUMS": {
+      "bytes": 732,
+      "sha256": "f64c65d72b16b91dfa2bbe9fe978c52a3cd5b441b9fd01a7353b141221b4dbb4"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 315,
+      "sha256": "58e4d3d6e4295477e775b9b14e78aca8f5532bcf42a3f08e7305e884b3b2ba7c"
+    },
+    "capture_review.sh": {
+      "bytes": 1610,
+      "sha256": "cf599502abe65f47471f674703a590cbf960b064a010213e700b4e0240975224"
+    },
+    "compiler-version.txt": {
+      "bytes": 247,
+      "sha256": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55"
+    },
+    "lookup_api.c": {
+      "bytes": 3029,
+      "sha256": "8d3be52d8318fed6f5b547e403d0bf625de82c0df928d8dfa72c202e7f675895"
+    },
+    "lookup_api.i": {
+      "bytes": 94562,
+      "sha256": "0e357e8c218eea7bf631e4481885b2fa9b78e33ce62252f9b542405a7dd90161"
+    },
+    "lookup_api.macros.txt": {
+      "bytes": 68610,
+      "sha256": "1265fed3b1625cfbf1adbeda60920cc0be174434b0f9467bdf4e572da18ed430"
+    },
+    "lookup_api.s": {
+      "bytes": 1797,
+      "sha256": "38ca9c3d2b88777ba09a2803f9e3ab90a99cb8d328e7ffce4c42d815e750fc90"
+    }
+  },
+  "ELF_or_executable_in_archive": false,
+  "redirect_protocol_validated": false,
+  "native_redirect_or_descriptor_lifetime_tested": false,
+  "vehicle_exposure_ready": false,
+  "live_CDS_or_RPM_verified": false
+}
