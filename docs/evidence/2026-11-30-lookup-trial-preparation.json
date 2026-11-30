@@ -69,5 +69,16 @@
     "tools/lookup-reply-prototype/redirect_reply.h": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa",
     "tools/lookup-reply-prototype/sdk_contract.c": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb",
     "tools/lookup-reply-prototype/test_reply.py": "6d45f6e11062884992692cf92348ca2311b495f0ceb95cdcad09a80c3f93147b"
+  },
+  "owner_build_followup": {
+    "archive": "nbt-lookup-trial-review.2hyPfj.tar.gz",
+    "archive_sha256": "b9baa2b49e9ab706a4c06eec7d8b2408f389a78bba84de278e88cc1bf53f665b",
+    "target_binary_sha256": "90e742cc796d54da2d07f23fec9cd4481291cf43bde3d19867fa9e50099396ae",
+    "host_tests_passed": 31,
+    "QNX_build_artifacts_verified": true,
+    "strong_import_names_covered": 57,
+    "COPY_errno_bytes": 4,
+    "target_execution_verified": false,
+    "note": "2026-11-30-lookup-trial-ubuntu-results.md"
   }
 }

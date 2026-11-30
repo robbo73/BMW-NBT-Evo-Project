@@ -83,3 +83,9 @@ the binary's dependency/import review remain pending at preparation. A
 vehicle-ready capture/execution package is not supplied yet. This step
 does not establish HMI directory enumeration, scan/recovery behavior,
 custom-plugin stability, CDS delivery or live RPM.
+
+Owner follow-up: the [uploaded Ubuntu build](2026-11-30-lookup-trial-ubuntu-results.md)
+now verifies all 31 tests, exact source/output pins and the C-only ELF.
+All 57 strong import names and the four-byte errno COPY object are covered
+by the captured libc. This closes build/import inspection for this version;
+native redirect/lifetime behavior and the vehicle capture package remain pending.
