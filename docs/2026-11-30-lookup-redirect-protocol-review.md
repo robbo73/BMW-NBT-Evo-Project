@@ -90,21 +90,30 @@ Derived static/build metadata is in the
 [audit](evidence/2026-11-30-lookup-redirect-protocol-audit.json); original
 libc, disassembly and SDK-derived captures stay outside Git.
 
-## Owner build correction: explicit SETIOV header
+## Owner build failures and direct IOV correction
 
-The first owner prototype build stopped at sdk_contract.c: the expansion of
-`_RESMGR_PTR` required SETIOV,
-which was not declared by that translation unit's selected includes.
-The host surrogate had supplied the macro separately from the captured
-SDK and therefore did not check this header dependency. This was an input
-integration defect; no target execution occurred.
+The first owner prototype build stopped at sdk_contract.c: `_RESMGR_PTR`
+expanded to SETIOV, which was not declared by that translation unit's selected
+includes. The host surrogate had supplied macros separately and therefore
+missed the include dependency. An attempted explicit sys/neutrino.h include
+and guard also failed on the owner toolchain; that attempted fix is superseded.
 
-The corrected source explicitly includes sys/neutrino.h and requires
-SETIOV to be defined before the reply expression. The source manifest is
-updated; all warning/error settings stay enabled. Portable builder/policy
-code and tests are unchanged. An exact-source guarded repair is available
-for the already extracted Ubuntu folder, preserving the original source
-and source manifest. The corrected SDK source SHA-256 is
-`e3b9c13c87a0bb9ea02a58026049db526781c9ba494f4cfa8fa9b9363e944c01`.
-A successful fresh QNX build remains pending; the prior host syntax check
-must not be described as verification of the complete header include set.
+The current source removes the added header/guard and the SETIOV-dependent
+macro use. It directly assigns context->iov[0].iov_base and iov_len, retains
+_IO_SET_CONNECT_RET, and returns _RESMGR_NPARTS(1). These are the exact
+operations in the previously captured macro expansion and ARM assembly:
+status at +72, IOV base/length at +84/+88, and callback return -1.
+
+The revised wrapper passes a 32-bit local compilation using captured QNX
+declarations, with SETIOV deliberately undefined. Warnings remain errors.
+This confirms the missing macro is no longer a compile dependency; a new
+actual QNX build is still pending. No target code ran in either failed
+attempt. The portable reply builder, policy and tests are unchanged.
+
+The guarded repair for the existing Ubuntu extraction preserves its current
+source and manifest, and reproduces repository bytes exactly. Current
+SDK source SHA-256:
+
+```text
+2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb
+```
