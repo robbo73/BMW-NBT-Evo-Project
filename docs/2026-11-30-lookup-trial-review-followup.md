@@ -79,3 +79,12 @@ supplied. Milestone-7, hidden stages, real XML, HMI and CDS/RPM are unchanged.
 The derived [audit](evidence/2026-11-30-lookup-trial-r2-review.json) records
 the pasted-review hash, independent channel trace, source/test pins and
 preparation artifact. Original libc and disassembly remain outside Git.
+
+## Owner build follow-up
+
+The [revision-2 Ubuntu build review](2026-11-30-lookup-trial-r2-ubuntu-results.md)
+now verifies all 44 owner host tests, frozen source/output pins, the revised
+ARM callback/policy and libc-only import coverage. The fresh build
+requirement above is complete; no repeat build is needed. Native redirect
+and held-file survival remain untested, and no vehicle capture package has
+yet been supplied.

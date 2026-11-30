@@ -1,0 +1,326 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline inspection of uploaded owner host tests, QNX ELF and SDK-derived outputs; no target execution",
+  "archive": {
+    "file": "nbt-lookup-trial-review.6W4a0L.tar.gz",
+    "bytes": 69813,
+    "sha256": "cf3de83d180427e5ba64ccb3ef0c9fbdfa1dbe60d6e5d33cf5bf0b9f94a1ac9e",
+    "ordinary_files": 37,
+    "directories": 8
+  },
+  "integrity": {
+    "output_pins": 36,
+    "source_pins": 23,
+    "all_hashes_match": true,
+    "source_bytes_match_frozen_preparation_and_repository": true,
+    "unexpected_members_or_links": false
+  },
+  "compiler": "arm-unknown-nto-qnx6.5.0eabi-gcc (GCC) 4.9.4",
+  "python": "3.8.10",
+  "host_suites": {
+    "lookup-reply-prototype": {
+      "passed": 9,
+      "seconds": 0.027,
+      "skipped": 0
+    },
+    "lookup-redirect-trial": {
+      "passed": 35,
+      "seconds": 5.133,
+      "skipped": 0
+    }
+  },
+  "host_total_passed": 44,
+  "target": {
+    "file": "nbt_lookup_redirect_trial",
+    "bytes": 18923,
+    "sha256": "3ab588a80bb6db5b197b9b4af29d03d3933adf16ce88e094904726ee39073fe6",
+    "host_fixture_markers_absent": true,
+    "fixed_native_dummy_paths_present": true
+  },
+  "files": {
+    "PREPARATION.json": {
+      "bytes": 1217,
+      "sha256": "936bd4f586a95845005ba0dd353655253345b9884268a23ca497ed2c0d597b61"
+    },
+    "README.md": {
+      "bytes": 775,
+      "sha256": "7229e56b58e0a44ef9d10586cb4b6abc99d10a5fcf34e6db17476e3b77143210"
+    },
+    "SHA256SUMS": {
+      "bytes": 3864,
+      "sha256": "1b6ad689c416daffa9c02ae6337b9825ab03e5269e49469cd155b5a4a14e66e3"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 2553,
+      "sha256": "bbdc39ff88693abca5afc121939d049a40232f8441be2a300af8361b3d256627"
+    },
+    "build-qnx/lookup_trial.i": {
+      "bytes": 116448,
+      "sha256": "f6917e9de3146f86d64d4ae9a9f87264e37ad4e169363bbfd30d539a666e9489"
+    },
+    "build-qnx/lookup_trial.s": {
+      "bytes": 29110,
+      "sha256": "09c41c5412cc7a1ae9bef1001ee4810adcba174d6ff744d640bec6ef8ca700ff"
+    },
+    "build-qnx/nbt_lookup_redirect_trial": {
+      "bytes": 18923,
+      "sha256": "3ab588a80bb6db5b197b9b4af29d03d3933adf16ce88e094904726ee39073fe6"
+    },
+    "build-qnx/nbt_lookup_redirect_trial.dynamic.txt": {
+      "bytes": 1174,
+      "sha256": "159baecdc3708b54dc73727d3c9d5d1b0ec178b6f741c23703a820bb5975176b"
+    },
+    "build-qnx/nbt_lookup_redirect_trial.header.txt": {
+      "bytes": 966,
+      "sha256": "84d0fb203f898543a70c2079670ee893cf2be2b7d9f9af41a9a63397108e7cf8"
+    },
+    "build-qnx/nbt_lookup_redirect_trial.programs.txt": {
+      "bytes": 993,
+      "sha256": "1f6135dddf5943c0d2f577020b16a01fd5a9dd50eb3cbfdffcae2e304dcca822"
+    },
+    "build-qnx/nbt_lookup_redirect_trial.relocations.txt": {
+      "bytes": 4036,
+      "sha256": "3428bdbd807e02eddbf3df09aa8bf120b037c07223f70139f4227dd1f930166a"
+    },
+    "build-qnx/nbt_lookup_redirect_trial.symbols.txt": {
+      "bytes": 4594,
+      "sha256": "08315c1b25c8dd49ce8ba35354aa19c30ae728291f07cc4b3814384dc108adf4"
+    },
+    "compiler-version.txt": {
+      "bytes": 247,
+      "sha256": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55"
+    },
+    "lookup-redirect-trial-tests.txt": {
+      "bytes": 2919,
+      "sha256": "d1efd95c1dfaaa66777e6baf576b721dda01eaf2b151753c5c732c72dec84107"
+    },
+    "lookup-reply-prototype-tests.txt": {
+      "bytes": 733,
+      "sha256": "aec830f3496fb5ed4a70a8bc59c6ad2879fcfa3725bc4abf833f4cd0656b9cbb"
+    },
+    "python-version.txt": {
+      "bytes": 14,
+      "sha256": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b"
+    },
+    "tools/lookup-redirect-trial/README.md": {
+      "bytes": 5829,
+      "sha256": "e1075b598e27c66b9596538362bc0516f484e65936be25d9d3fd930c9168e010"
+    },
+    "tools/lookup-redirect-trial/SHA256SUMS": {
+      "bytes": 1160,
+      "sha256": "f8fd466fd2f70b64cd69db9db0fa302a19e9fb34630ce16b54a2885617938427"
+    },
+    "tools/lookup-redirect-trial/assess_trial.py": {
+      "bytes": 3961,
+      "sha256": "29af31854adc95550287c5da99580c1f4e5ccb645079e495ee6f8874fd64c7ee"
+    },
+    "tools/lookup-redirect-trial/build_review.sh": {
+      "bytes": 3244,
+      "sha256": "ad1ec0bde22ff9558c90d44a539123c6b14a9b94b4a13dec9a1e9aa13fd7a5a0"
+    },
+    "tools/lookup-redirect-trial/lookup_trial.c": {
+      "bytes": 17646,
+      "sha256": "edf72bea81e5fec94e7e08af48d6fb2a8c72ef943b2af2103f226b2a9cd66227"
+    },
+    "tools/lookup-redirect-trial/test_assess_trial.py": {
+      "bytes": 4477,
+      "sha256": "b00bd2063e845e54b6789e17af4db3e42402ea5b683e11f495be7eee28385093"
+    },
+    "tools/lookup-redirect-trial/test_callbacks.py": {
+      "bytes": 5728,
+      "sha256": "5cfff9867cbea6fedb50a520c487bf6e65289a5f32cd3c98c874d5527a0bd5a1"
+    },
+    "tools/lookup-redirect-trial/test_support/callback_probe.c": {
+      "bytes": 3614,
+      "sha256": "8546942f3a0ba5400c51e2f57d882012df670e3fa46b0ab908147efeee4beea2"
+    },
+    "tools/lookup-redirect-trial/test_support/include/qnx_stub.h": {
+      "bytes": 2531,
+      "sha256": "f70b88e629e3e729d871ad9c75c81417656bb6328555007c0344b3f494b8b171"
+    },
+    "tools/lookup-redirect-trial/test_support/include/sys/dispatch.h": {
+      "bytes": 22,
+      "sha256": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38"
+    },
+    "tools/lookup-redirect-trial/test_support/include/sys/iofunc.h": {
+      "bytes": 22,
+      "sha256": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38"
+    },
+    "tools/lookup-redirect-trial/test_support/include/sys/iomsg.h": {
+      "bytes": 22,
+      "sha256": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38"
+    },
+    "tools/lookup-redirect-trial/test_support/wait_faults.c": {
+      "bytes": 1895,
+      "sha256": "a3a3fb72c46d37ea93cdaa0048b999206c6486f0255bd1f6d41664a6bcbf368b"
+    },
+    "tools/lookup-redirect-trial/test_trial.py": {
+      "bytes": 8288,
+      "sha256": "a4e1c597ffc05bc34e53acf44efcf1829613e5c402900df2ec0392c82d44a2d6"
+    },
+    "tools/lookup-reply-prototype/README.md": {
+      "bytes": 3308,
+      "sha256": "f62223e0e5cbc7a91d9cb9eef5dfaf2490749ae49dbe243aa0672d07963b2b66"
+    },
+    "tools/lookup-reply-prototype/SHA256SUMS": {
+      "bytes": 485,
+      "sha256": "515e5b122e54ed96ecff70f539f4dcc399090e2254e581bfb0b9c7da4b125bd9"
+    },
+    "tools/lookup-reply-prototype/build_review.sh": {
+      "bytes": 1905,
+      "sha256": "53b4ee3cc600424b62d059c813a1c06a6229301a3cf43f8c6fe5021b7c3a6563"
+    },
+    "tools/lookup-reply-prototype/redirect_reply.c": {
+      "bytes": 1898,
+      "sha256": "4c5b96613419c93529678039a084346127c97fa7af4331aae7de8f4d07b54da0"
+    },
+    "tools/lookup-reply-prototype/redirect_reply.h": {
+      "bytes": 753,
+      "sha256": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa"
+    },
+    "tools/lookup-reply-prototype/sdk_contract.c": {
+      "bytes": 1981,
+      "sha256": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb"
+    },
+    "tools/lookup-reply-prototype/test_reply.py": {
+      "bytes": 4458,
+      "sha256": "86c9cf2ec08b9aa53294948892215a8ec502b66d30266b9add8bdd1a51d260ab"
+    }
+  },
+  "fresh_QNX_build_or_ARM_execution_by_review": false,
+  "native_redirect_or_handle_survival_verified": false,
+  "HMI_integration_or_live_RPM_verified": false,
+  "ELF_and_import_review": {
+    "ELF": {
+      "class": 32,
+      "endianness": "little",
+      "machine": "ARM",
+      "type": "EXEC",
+      "flags": "0x5000002",
+      "entry": "0x100f60",
+      "interpreter": "/usr/lib/ldqnx.so.2",
+      "NEEDED": [
+        "libc.so.3"
+      ],
+      "RPATH_RUNPATH_TEXTREL_VERNEED": false
+    },
+    "libc_provider": {
+      "bytes": 490310,
+      "sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf"
+    },
+    "strong_undefined_imports": [
+      "__get_errno_ptr",
+      "_exit",
+      "_fini_array",
+      "_init_array",
+      "_init_libc",
+      "_preinit_array",
+      "alarm",
+      "atexit",
+      "clock_gettime",
+      "close",
+      "dispatch_block",
+      "dispatch_context_alloc",
+      "dispatch_context_free",
+      "dispatch_create",
+      "dispatch_destroy",
+      "dispatch_handler",
+      "dispatch_timeout",
+      "exit",
+      "fchmod",
+      "fclose",
+      "ferror",
+      "fileno",
+      "fopen",
+      "fork",
+      "fread",
+      "fseek",
+      "fstat",
+      "ftell",
+      "geteuid",
+      "getpid",
+      "iofunc_attr_init",
+      "kill",
+      "lseek",
+      "lstat",
+      "memcpy",
+      "memset",
+      "mkdir",
+      "nanosleep",
+      "open",
+      "pipe",
+      "printf",
+      "puts",
+      "read",
+      "resmgr_attach",
+      "resmgr_detach",
+      "rmdir",
+      "setvbuf",
+      "sigaction",
+      "sigaddset",
+      "sigemptyset",
+      "sigprocmask",
+      "snprintf",
+      "strcmp",
+      "unlink",
+      "vsnprintf",
+      "waitpid",
+      "write"
+    ],
+    "strong_import_count": 57,
+    "missing_strong_imports": [],
+    "copy_imports": [
+      {
+        "name": "errno",
+        "target_address": "0x104080",
+        "target_size": 4,
+        "provider_size": 4
+      }
+    ],
+    "weak_imports": [
+      "__deregister_frame_info",
+      "__register_frame_info"
+    ],
+    "weak_imports_absent_from_captured_libc": [
+      "__deregister_frame_info",
+      "__register_frame_info"
+    ],
+    "named_export_coverage_is_runtime_ABI_proof": false,
+    "binary_reply_checks": {
+      "status_bits": "0x80010000",
+      "status_offset": 72,
+      "iov_base_offset": 84,
+      "iov_length_offset": 88,
+      "return": -1,
+      "function_calls": 0
+    },
+    "binary_callback_context_fields": {
+      "message_pointer_offset": 52,
+      "offset_field_offset": 76,
+      "received_msglen_offset": 32,
+      "buffer_capacity_offset": 68
+    },
+    "native_configuration_in_preprocessing": {
+      "parent_alarm_seconds": 25,
+      "child_alarm_seconds": 15,
+      "service_lease_ms": 10000,
+      "absence_wait_ms": 1000
+    },
+    "revision_2_binary_checks": {
+      "callback_srcmsglen_dependency": false,
+      "callback_stdout_calls": false,
+      "callback_call_targets": [
+        "#0x102934",
+        "#0x100e04",
+        "#0x101368",
+        "#0x1029a4"
+      ],
+      "policy_OPEN_2_RD_1_only": true,
+      "provisional_revision_2_result": true,
+      "helper_stop_handler_present": true
+    },
+    "no_QNX_library_loaded_or_ARM_code_executed_by_review": true
+  },
+  "reviewed_repository_commit": "d3582f3",
+  "revision_2_QNX_build_verified": true
+}
