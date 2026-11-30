@@ -65,6 +65,8 @@ A separate [read-only runtime-binding observer](docs/2026-11-27-runtime-binding-
 
 The [30 November native creation review](docs/2026-11-30-native-host-contract-and-xml-only-review.md) checks 37 instruction sites and identifies the exact `{xmlOnly}` route, which uses BMW’s native base app instead of loading our shared library. An offline-only generator prepares a separate four-file resource/manifest control with autoStart=no and no ELF. The [uploaded owner assembly](docs/2026-11-30-xml-only-ubuntu-review-results.md) is verified byte-for-byte against the frozen output. A future exposure/observation/recovery plan remains pending; this does not request CDS or establish safe HMI activation.
 
+The [XML-only observation/recovery plan](docs/2026-11-30-xml-only-observation-recovery-plan.md) now separates record retention, app pointers and raw lifecycle markers. A [read-only managed-record observer](docs/2026-11-30-managed-record-observer-preparation.md) passes 16 new and 89 unchanged reader tests and is prepared for an Ubuntu-only review. There is no exposure/activation command: stable opened-file lifetime and an established scan/recovery route remain unresolved. The existing expiring data endpoint must not serve a real manifest on the assumption that open-handle loss is safe.
+
 ## Development setup
 
 - **Ubuntu VM on the Windows PC** holds the modified source in `~/milestone-7`. The native plugin uses C++11 and the `qnx65-armv7-toolchain:4.9` Docker image. Its host test suite uses `make -C tests HOST_CXX=g++-10 check`. The separate desktop prototype uses C++17 and SDL2/SDL2_ttf.

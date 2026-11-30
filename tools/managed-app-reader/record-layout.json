@@ -1,0 +1,80 @@
+{
+  "format": "nbt-managed-records/1",
+  "modules": {
+    "hmi": {
+      "file": "HmiMain3D-car",
+      "sha256": "027cf939eb503cb55048fba575b4155d28acfaec62020d40d6ea1caa3204b8cf",
+      "fingerprints": [
+        {
+          "offset": 1048576,
+          "bytes": 64,
+          "sha256": "6ff198deaf26ef92bd5c473e2aec08ca3854c53080b5defc685d19d2b4851919"
+        },
+        {
+          "offset": 37980024,
+          "bytes": 128,
+          "sha256": "4c3d35f29dc1481eb0b16cc459aa27d8486fb84623f34d69d6582978f1286ade"
+        },
+        {
+          "offset": 37993280,
+          "bytes": 80,
+          "sha256": "2d44a712c10802813547ec9a3b9827e741a00b1d1ece8d698bfd187787e74b83"
+        },
+        {
+          "offset": 37989632,
+          "bytes": 96,
+          "sha256": "5d9fe8b6476178566c1811a58d4143dbb479e8f314f3c35e9b7f737675067fec"
+        },
+        {
+          "offset": 37998876,
+          "bytes": 64,
+          "sha256": "d75ce217a9b73c6fa34d52ee3c5393e1e00f1b3215f6637795063d102b3ac639"
+        }
+      ]
+    },
+    "app": {
+      "file": "libAppFramework.A.so",
+      "sha256": "057618b81375564f5255308a3c59111dd1e9eb57e43e38b7a858bff04ab41ce5",
+      "fingerprints": [
+        {
+          "offset": 28584,
+          "bytes": 64,
+          "sha256": "f1989d936e502575da7b7a585259787d86c52a648c699ffd146cd3db843f3664"
+        }
+      ]
+    }
+  },
+  "manager_pointer": 60792468,
+  "manager_vtable": 59671856,
+  "record_vtable": 59672048,
+  "native_app_vtable_offset": 53568,
+  "max_records": 32,
+  "selected_names": [
+    "NbtAadXmlOnlyCheck",
+    "NbtAadInitCheck",
+    "NbtAad",
+    "SecurityMenu",
+    "ActiveSeating"
+  ],
+  "trial_names": [
+    "NbtAadXmlOnlyCheck",
+    "NbtAadInitCheck",
+    "NbtAad"
+  ],
+  "layout": {
+    "manager_array": 4,
+    "manager_count": 8,
+    "record_state": 4,
+    "record_directory": 32,
+    "record_manifest": 36,
+    "record_library": 40,
+    "record_app_info": 96,
+    "record_app": 100,
+    "record_connector": 104,
+    "record_autostart": 108,
+    "record_coded_filter": 132,
+    "record_xml_only": 133,
+    "record_name": 140
+  },
+  "semantics": "Raw state markers and existing pointers; state 4 is set before start(), so it is not proof of lifecycle completion."
+}
