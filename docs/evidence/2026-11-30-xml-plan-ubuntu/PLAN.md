@@ -1,0 +1,169 @@
+# XML-only observation and recovery plan — 30 November 2026
+
+**Current executable scope: offline review and a later read-only baseline
+observation only. There is no activation command or ready vehicle exposure
+package in this plan.** The reviewed four-file XML proposal remains local.
+The purpose is to distinguish native discovery/admission/resource handling
+from our custom C++ library. No CDS subscription or RPM request is included.
+
+## Fixed identity and preserved controls
+
+The [owner-generated proposal](2026-11-30-xml-only-ubuntu-review-results.md)
+is the input: NbtAadXmlOnlyCheck.manifest, 549 bytes, SHA-256
+`0f593cb72de523538875df1b08237bb86a7de2da7ff9bab525663f1e2b0b2a0f`,
+file marker `{xmlOnly}`, autoStart=no, Etch connector 210, and the three
+unchanged NbtAad resources. The original source/binaries, old hidden full-RPM
+stage and hidden initialization-only stage must be preserved. No library,
+firmware key, coding value, factory startup file or watchdog is to be changed.
+
+The eventual lexical discovery directory would be the new leaf
+`/var/opt/hmi/data/ID5/Plugins/NbtAadXmlOnlyCheck` under the already-observed
+RW root. A future preflight must confirm its physical root is still
+`/fs/sda1/opt/hmi/data/ID5`, reject existing/linked conflicting leaves,
+and inspect all registered RO/RW roots for name, connector 210 and inherited
+UI/action/focus-ID conflicts. The proposal's native-facing resource paths
+must resolve to stable files for the lifetime of any created app.
+
+These are proposed identities, not mkdir/mv/ln instructions. No exposure
+path is created by the Ubuntu preparation or the read-only observer.
+
+## Gates before any actual exposure
+
+| Gate | Existing evidence | Required before exposure |
+| --- | --- | --- |
+| Artifact identity | Exact owner/cloud payload match, XML/ZIP/hash checks | Fresh local pins and future source read-backs |
+| Observable native stages | New read-only managed-record observer passes host fixtures | Owner Ubuntu check, then a native baseline with candidates hidden |
+| Stable opened-file lifetime | Ordinary stdio reads and endpoint disappearance were tested separately | A concrete mechanism that blocks new discovery without revoking an already-open native manifest stream |
+| Triggering a single native scan | Registered paths observed; native manager code traced | A supported scan or HMI-only restart path whose effect on RAM/helper lifetime is established |
+| Containment and recovery | Prior reverse move works; process-owned names disappear on helper death | Exact ownership-checked revocation, evidence collection and a confirmed response to lost SSH/HMI instability |
+| Resource/UI effects | Existing description/assets preserved | ID collision and inherited UI/action review; no unreviewed interaction |
+
+The last four gates are not resolved by a completed local payload or a stable
+screen. A full head-unit restart can destroy a RAM provider before HMI scans;
+ignition-off may not stop HMI or clear RAM. Neither may be treated as a
+verified HMI-only scan trigger. Do not use guessed kill/restart commands,
+internal function calls or raw flag writes to force a scan.
+
+## Why the old expiring data endpoint is not this recovery mechanism
+
+The native file reader performs fopen, seek-end, ftell, rewind, full fread and
+close. Its [reviewed error path](2026-11-25-larger-body-endpoint-assessment.md)
+does not explicitly reject ftell==-1. The held-descriptor vehicle experiment
+proved that provider expiry makes operations on an open endpoint fail.
+
+Combining those results does not establish safe native manifest reading
+across expiry. It is therefore not acceptable to substitute real XML into
+the old ten-second data endpoint and assume that deadline exit is containment.
+An HMI memory/file-operation hang is also outside the scope of a local SSH
+client timeout. Closing the discovery name must be distinguished from ending
+service to an existing descriptor.
+
+Preferred design to investigate: a process-owned **lookup-only redirect**
+leading to an immutable ordinary RAM backing file. New lookups disappear
+when the namespace owner dies, but a completed open would belong to the RAM
+filesystem and continue seeking/reading independently. Existing SDK capture
+contains `_IO_CONNECT_RET_LINK` and `struct _io_connect_link_reply`; that is
+interface evidence, not a working implementation. No redirect helper is
+implemented or approved by this plan.
+
+An alternative design could revoke the pathname and drain existing handles,
+but it must establish detach/open semantics and cannot call an unbounded
+drain a whole-trial deadline. A hard stop must not silently reintroduce the
+open-stream failure. No unverified substitute is prescribed here.
+
+Any redirect/lifetime prototype must first be tested outside plugin roots
+with fixed dummy bytes: lookup and metadata, native stdio seek/length/read,
+held raw and stdio handles across normal expiry and forced owner death,
+new-open failure, unchanged backing bytes, and cleanup/ownership behavior.
+It must preserve the old reviewed C-only binaries and contain no XML/HMI
+operation. A successful prototype would close only this gate.
+
+## Read-only native-stage observation
+
+The [managed-record observer](../tools/managed-app-reader/README.md) reuses
+the existing SSHMemory/Snapshot transport and follows only an existing
+CAppManager singleton/vector. It invokes no lookup, scan, constructor,
+method, function pointer, activation or restart. It checks six code/header
+fingerprints, the manager and record vtables, vector bounds, BMW string
+headers/lengths, flags and existing pointers, then rechecks visited regions.
+
+The separate native-record metadata is needed because neither a missing
+custom-library mapping nor missing custom log is a failure criterion for
+an XML-only app. Our plugin's INIT CHECK banners cannot appear without it.
+A directory path being registered also does not prove a record was admitted.
+
+| Observation | What it supports | What it does not establish |
+| --- | --- | --- |
+| Retained named record with expected directory/manifest/file fields | Current manager has a matching parsed record | Scan timing, app creation or resource/lifecycle completion |
+| XML-only flag true and raw state marker 2 | Matches the native managed-init branch and marker handling | Full description/resource parsing or callback completion |
+| Nonzero app pointer, XML-only flag true, descriptor pointer zero, native base vtable | Current record holds an object matching the stock base-app path | How long it has lived, successful start or future shutdown |
+| Raw marker 3 | Native create-success path stores this marker | All later lifecycle stages |
+| Raw marker 4 | Set **before** app start() is invoked | Start/onInit returned successfully; it can represent in-flight work |
+| Raw marker 5 | Set **before** a later activation call | Activation completion or screen stability |
+| No matching record | Absent in this snapshot | Never scanned/admitted, or absence in another manager/scope/history |
+
+State markers are reported raw; the observer never converts a high number
+into a completed-lifecycle verdict. The active autoStart=no proposal may
+remain at the manifest-record stage without XML-only initialization or an
+app instance. That is not permission to change autoStart to yes. First exposure,
+if later authorized, targets record retention only. Any intentional entry
+interaction/app construction is a separate reviewed step, because the
+inherited AA-labelled controls have not been adapted for this experiment.
+
+## Ordered procedure once the gates have actual evidence
+
+1. Capture the fresh HMI identity, stable-screen/power conditions, package
+   pins, absent trial paths/records and all ID conflicts. Establish which
+   existing stock records provide baseline type/layout observations.
+2. Stage only verified immutable resources/backing data outside discovery
+   roots. Run read-back checks and a no-exposure containment rehearsal.
+3. Check both owned namespace revocation and opened-file lifetime. Ensure
+   old candidates stay hidden, the new leaf is fresh and any helper lifetime
+   crosses the intended single scan trigger. If not, stop before exposure.
+4. Expose only the exact autoStart=no XML-only proposal for one bounded
+   discovery opportunity. Native method injection or repeated reboot attempts
+   are not part of the procedure. No custom shared library is available in it.
+5. Observe fresh native records and identity without interacting with inherited
+   AA controls. Record raw markers/pointers and screen behavior. Do not infer
+   start completion or RPM from a record or screenshot.
+6. Revoke future discovery using the verified ownership mechanism. Preserve
+   ordinary backing resources while the HMI may still hold/use them. Path
+   revocation does not remove a cached record or unload an existing app.
+7. Verify post-revocation behavior with the established scan/restart procedure,
+   obtain fresh identity and preserve complete reports. A stale PID is not a
+   valid negative observation. Cleanup is limited to exact owned trial paths.
+
+These are sequencing requirements. Steps 2–7 do not yet have implemented,
+reviewed target commands, so the runnable workflow stops at the read-only
+baseline. It must not grow an activation operation merely because host
+unit tests pass.
+
+## Stop/recovery cases and evidence to keep
+
+- Any hash/type/layout/ID conflict: do not expose or repair state. Preserve
+  the stopped report and original files.
+- Helper timeout/death: future lookups must fail while already-open ordinary
+  backing descriptors remain usable. Otherwise the lifetime gate fails.
+- New HMI PID, blank/restarting screen, unexpected record/type or interrupted
+  read: stop the trial; preserve identity, captures and helper/SSH exit status.
+  Do not force another load, linker resolution or reboot to obtain a pass.
+- Lost SSH: local client termination does not prove target revocation. The
+  independently verified namespace-owner behavior and known recovery route
+  must cover this before exposure; if they do not, that trial is not ready.
+- Cached app after pathname revocation: not a containment failure by itself,
+  but also not proof of unloading. Keep its resources until a verified later
+  process lifetime boundary; never claim a stopped endpoint removed its code.
+
+Keep separate outcomes for artifact/transport integrity, record admission,
+native object creation, lifecycle return/completion, UI stability and recovery.
+The overall result is incomplete if any required observation is missing.
+No result in this control verifies CDS delivery, RPM, DME diagnostics or
+Android Auto coexistence. Those remain later milestones.
+
+## Current Ubuntu action
+
+The source-only preparation bundles this plan, the managed-record reader,
+its profile/tests and the unchanged cache-reader dependency/tests. The host
+runner verifies pins, runs synthetic tests and writes a labelled local
+review archive. It has no real SSH or activation operation. No new QNX
+compile or change to milestone-7 is needed for this preparation.

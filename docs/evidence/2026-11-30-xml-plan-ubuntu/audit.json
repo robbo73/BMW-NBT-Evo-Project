@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline inspection of uploaded owner Ubuntu host outputs; no fresh test execution, BMW connection, staging or activation.",
+  "archive": {
+    "file": "nbt-xml-plan-host.k5FDrN.tar.gz",
+    "bytes": 9123,
+    "sha256": "97721c8d157c9c25bc200b7136d7b3c077f9b378936dbc335605e8cddf429f42",
+    "regular_files": 8,
+    "directories": 1
+  },
+  "python_version": "3.8.10",
+  "tests": {
+    "managed_records": {
+      "passed": 16,
+      "seconds": 0.009,
+      "skipped": 0
+    },
+    "unchanged_cache_reader": {
+      "passed": 89,
+      "seconds": 0.07,
+      "skipped": 0
+    }
+  },
+  "source_pins": {
+    "files": 23,
+    "matches_final_delivered_preparation_manifest": true,
+    "all_delivered_source_hashes_checked": true
+  },
+  "plan_matches_repository_bytes": true,
+  "readiness_record_matches_cloud": true,
+  "vehicle_exposure_ready": false,
+  "pending_gates": [
+    "Native managed-record baseline",
+    "Stable opened-file lifetime across lookup-owner expiry/death",
+    "Established single-scan or HMI-only restart behavior",
+    "Concrete containment/recovery and UI-ID review"
+  ],
+  "synthetic_observation": {
+    "sha256": "ae860054a0cd575e880acd055ecf1f867f901cea01f572d2bcd3beda372bf355",
+    "bytes": 1311,
+    "byte_identical_to_cloud_frozen_run": true,
+    "records": 2,
+    "read_calls": 56,
+    "aligned_bytes": 1464,
+    "synthetic_only": true
+  },
+  "files": {
+    "PLAN.md": {
+      "bytes": 11070,
+      "sha256": "64d0aa97a7638c20afb29174ba3f104ff7bf9bbf3182d3668564b682edc597f8"
+    },
+    "READINESS.json": {
+      "bytes": 345,
+      "sha256": "697963b8afab31ce69ed60db6ae2e62ee8d202e7bd56881549a14ed60aa63ba5"
+    },
+    "SHA256SUMS": {
+      "bytes": 587,
+      "sha256": "b74e5942482357dc9e5d635f68923190c80d9e513ed3d4ae2a624e1e4c829004"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 2424,
+      "sha256": "5efaad3d1cb9d367abf9a49860785b47ca0080249115e96651169fb1a7e06652"
+    },
+    "SYNTHETIC-managed-records.json": {
+      "bytes": 1311,
+      "sha256": "ae860054a0cd575e880acd055ecf1f867f901cea01f572d2bcd3beda372bf355"
+    },
+    "cache-tests.txt": {
+      "bytes": 7313,
+      "sha256": "84e538c57cb3c9263e142ab4878fb95e8e595958922d53c56b54f9b7bad1979e"
+    },
+    "managed-tests.txt": {
+      "bytes": 1498,
+      "sha256": "3fee0d8ff6b90dfbe5ab609a9428eaa58a5570aefe3c5a7fb3dcf77cd9801952"
+    },
+    "python-version.txt": {
+      "bytes": 14,
+      "sha256": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b"
+    }
+  },
+  "limits": [
+    "Host logs report execution; their contents and output consistency are verified rather than independently watching the VM.",
+    "The two records and pointer values are synthetic, not a native vehicle baseline.",
+    "No lifecycle completion, exposure mechanism, scan/restart/recovery route, CDS delivery or RPM is established."
+  ],
+  "next_step": "The observer is prepared for a later read-only native baseline with the proposals hidden; exposure remains gated by the reviewed plan."
+}

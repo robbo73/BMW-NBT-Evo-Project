@@ -1,0 +1,43 @@
+{
+  "synthetic_only": true,
+  "BMW_connection_performed": false,
+  "native_exposure_performed": false,
+  "observation": {
+    "manager_address": "0x60000000",
+    "record_count": 2,
+    "records": [
+      {
+        "address": "0x61000000",
+        "name": "NbtAadXmlOnlyCheck",
+        "state_raw": 3,
+        "plugin_directory": "/ramdisk/mm/dummy",
+        "manifest_name": "NbtAadXmlOnlyCheck.manifest",
+        "file_value": "{xmlOnly}",
+        "pluginAppInfo_pointer": "0x0",
+        "app_pointer": "0x61000200",
+        "connector_pointer": "0x61000300",
+        "autoStart": false,
+        "coded_directory_flag": false,
+        "xml_only_flag": true,
+        "native_base_vtable_matches": true,
+        "app_vtable": "0x7800d140"
+      },
+      {
+        "address": "0x61001000",
+        "name": "OtherApp",
+        "state_raw": 3
+      }
+    ],
+    "trial_name_present": {
+      "NbtAadXmlOnlyCheck": true,
+      "NbtAadInitCheck": false,
+      "NbtAad": false
+    },
+    "snapshot_consistency": "best_effort_rechecked_not_atomic",
+    "observer_read_calls": 56,
+    "observer_aligned_bytes": 1464,
+    "interpretation": "Existing retained records and raw state markers only; no scan or app method was invoked.",
+    "lifecycle_completion_verified": false,
+    "live_CDS_or_RPM_verified": false
+  }
+}

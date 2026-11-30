@@ -214,4 +214,4 @@ The [XML-only review helper](xml-only-review/README.md) reads eight pinned miles
 
 ## Native managed-record observer
 
-The [managed-record reader](managed-app-reader/README.md) observes existing CAppManager metadata without triggering a scan or app construction. It supports the [XML-only observation/recovery plan](../docs/2026-11-30-xml-only-observation-recovery-plan.md). Sixteen synthetic checks and the unchanged 89 cache-reader tests pass; owner preparation and a native baseline are pending. It contains no exposure/restart or manifest-serving mechanism.
+The [managed-record reader](managed-app-reader/README.md) observes existing CAppManager metadata without triggering a scan or app construction. It supports the [XML-only observation/recovery plan](../docs/2026-11-30-xml-only-observation-recovery-plan.md). Sixteen synthetic checks and the unchanged 89 cache-reader tests now pass the [verified owner Ubuntu review](../docs/2026-11-30-xml-plan-ubuntu-results.md); a native baseline remains pending. It contains no exposure/restart or manifest-serving mechanism.

@@ -1,0 +1,21 @@
+test_bmw_header_and_terminator_and_name_bounds_checked (test_managed_records.Records) ... ok
+test_boolean_representation_refused (test_managed_records.Records) ... ok
+test_cropped_full_missing_and_conflicting_app_mappings (test_managed_records.Records) ... ok
+test_duplicate_names_refused (test_managed_records.Records) ... ok
+test_empty_manager_reports_absence_without_creating_record (test_managed_records.Records) ... ok
+test_excessive_count_and_duplicate_pointers_refused (test_managed_records.Records) ... ok
+test_existing_output_and_missing_mapping_are_preserved (test_managed_records.Records) ... ok
+test_existing_xml_record_reports_flags_and_native_app_only (test_managed_records.Records) ... ok
+test_fingerprint_and_short_read_refused (test_managed_records.Records) ... ok
+test_mapping_only_has_no_memory_reads (test_managed_records.Records) ... ok
+test_maximum_record_count_stays_within_budgets (test_managed_records.Records) ... ok
+test_missing_trial_name_does_not_mean_historical_absence (test_managed_records.Records) ... ok
+test_state_four_is_not_reported_as_completed_lifecycle (test_managed_records.Records) ... ok
+test_unknown_state_is_preserved_without_guessing (test_managed_records.Records) ... ok
+test_vector_and_record_and_string_mutation_refused (test_managed_records.Records) ... ok
+test_wrong_manager_record_and_xml_app_vtables_refused (test_managed_records.Records) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.009s
+
+OK

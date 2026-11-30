@@ -1,0 +1,10 @@
+{
+  "vehicle_exposure_ready": false,
+  "purpose": "Host review and later read-only baseline only",
+  "pending_gates": [
+    "Native managed-record baseline",
+    "Stable opened-file lifetime across lookup-owner expiry/death",
+    "Established single-scan or HMI-only restart behavior",
+    "Concrete containment/recovery and UI-ID review"
+  ]
+}

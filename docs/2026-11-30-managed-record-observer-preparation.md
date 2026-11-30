@@ -70,3 +70,5 @@ the real-manifest lifetime gate nor provides an activation mechanism. The
 unimplemented lookup-only redirect is a design candidate supported by SDK
 interface declarations, not a QNX runtime result. Custom plugin loading and
 live CDS/RPM remain unverified.
+
+Follow-up: the [uploaded owner Ubuntu review](2026-11-30-xml-plan-ubuntu-results.md) now verifies all 105 successful tests, source pins and exact plan/readiness/synthetic bytes. Native observation and exposure gates remain unresolved.
