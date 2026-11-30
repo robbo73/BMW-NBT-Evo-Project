@@ -47,7 +47,8 @@ from pathlib import Path
 import sys
 data = Path(sys.argv[1]).read_bytes()
 assert data.startswith(b'\x7fELF'), 'Missing ELF output'
-for forbidden in (b'host-standin', b'NBT_TEST_CASE', b'NBT_TEST_WAIT', b'HOST_UNOWNED_SIGNAL'):
+for forbidden in (b'host-standin', b'NBT_TEST_CASE', b'NBT_TEST_WAIT',
+                  b'NBT_TEST_CLOCK', b'HOST_UNOWNED_SIGNAL'):
     assert forbidden not in data, 'Host fixture marker in target binary'
 print('Target ELF produced; host stand-in/fault markers absent. No ARM execution.')
 PY

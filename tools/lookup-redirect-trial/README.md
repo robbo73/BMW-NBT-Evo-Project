@@ -11,8 +11,8 @@ Run the standalone preparation from its root on Ubuntu:
 bash tools/lookup-redirect-trial/build_review.sh
 ```
 
-The script verifies the complete source manifest, runs 9 existing codec
-tests and 22 new tests, and uses the existing QNX Docker toolchain with
+The script verifies the complete source manifest, runs 9 codec/policy
+tests and 35 callback/control/gate tests, and uses the existing QNX Docker toolchain with
 warnings treated as errors. It never executes the resulting ARM ELF. Each
 run creates a fresh HOME review directory/archive. Upload the archive it
 prints; it contains private SDK-derived preprocessing and a target binary,
@@ -56,33 +56,46 @@ These signal/expiry paths remain untested for this new binary on QNX.
 The parent signals only the one child it created. SIGCHLD is reset to its
 default without automatic reaping. Only an exact successful wait or ECHILD
 ends ownership; other wait errors retain ownership for bounded abort.
-All output remains under the active alarm. A printed PASS alone is never
-sufficient: a future capture must also verify program/transport exit 0
-and the complete expected records. No capture/assessment package is
-supplied by this build preparation.
+All output remains under the active alarm. The program emits a provisional
+RESULT record, not PASS, and retains its post-write deadline check. The pure
+assess_trial.py gate requires all native revision-2 normal-expiry records,
+empty stderr and actual program/transport exit 0. A candidate followed by
+STOP or signal termination cannot pass. A vehicle transport/capture package
+is not supplied by this build preparation.
 
 ## Callback and host-test limits
 
-The native callback accepts only the reviewed request subset and a matching
-backing-file identity/mode. It bounds parsing by the minimum of kernel
-msglen, srcmsglen and allocated message-buffer size, checks the connect
+The native callback accepts ordinary read-only OPEN only, with a matching
+backing-file identity/mode. It bounds parsing by the minimum of valid kernel
+msglen and allocated message-buffer size, checks the connect
 message pointer and offset, and uses the reviewed SDK field extractor.
 The helper has one dispatch loop and a stable reply buffer; it never
-creates an OCB or supplies data-read handlers. All mutation handlers are
-unset. Actual QNX context values, registration/metadata semantics and
+creates an OCB or supplies data-read handlers. It does no stdout I/O; counters
+are printed after detachment. SIGTERM requests graceful helper shutdown,
+while the independent SIGALRM keeps its default terminating action.
+Combined requests and all mutation handlers are excluded. srcmsglen is not
+read: the captured libc's default channel flags omit SENDER_LEN.
+Actual QNX context values, registration/metadata semantics and
 redirect acceptance remain runtime questions. Existing names are refused
 before attachment; no atomic namespace-exclusivity guarantee is claimed.
 
-Fourteen Linux control-flow tests use private fixture roots and a short
+Fifteen Linux control-flow tests use private fixture roots and a short
 lease. Their symlink stand-in is explicitly different from a QNX
 process-owned name. A normal stand-in run passes; killing it leaves the
 ordinary symlink alive, which the client correctly rejects. Other tests
 cover wrong bytes, wrong exit, surviving names, missing readiness, linked
-roots, closed/blocked output, parent death and ECHILD/EIO ownership.
+roots, closed/blocked output, parent death, ECHILD/EIO ownership and clock
+failure after the provisional result.
 
-Eight callback tests exercise the actual callback and SDK wrapper using
+Ten callback tests exercise the actual callback and SDK wrapper using
 host fixture types, with SETIOV deliberately absent. They cover complete
 reply bytes/status/IOV, truncated lengths, invalid contexts, malformed
-requests, saturation and changed backing metadata. These fixture types
-are not QNX headers or an ABI/IPC emulator. No native behavior, XML/HMI
-integration, crash fix or live RPM is established by host tests or a build.
+requests, saturation, changed backing metadata, arbitrary srcmsglen values
+and a completely full stdout pipe. Ten pure gate tests use explicitly
+synthetic native-looking logs and reject omissions, duplication, reordering,
+truncation, hidden bytes, wrong statuses and contradictory completion.
+Helper lookup counts are reported separately, without inventing an exactly-two
+requirement. Both held descriptor identities are checked by the C client
+independently of the count. These fixture types are not QNX headers or an
+ABI/IPC emulator. No native behavior, XML/HMI integration, crash fix or live
+RPM is established by host tests or a build.

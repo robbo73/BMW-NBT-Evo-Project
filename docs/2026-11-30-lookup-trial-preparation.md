@@ -89,3 +89,8 @@ now verifies all 31 tests, exact source/output pins and the C-only ELF.
 All 57 strong import names and the four-byte errno COPY object are covered
 by the captured libc. This closes build/import inspection for this version;
 native redirect/lifetime behavior and the vehicle capture package remain pending.
+
+Revision-2 follow-up: the [external review and independent channel trace](2026-11-30-lookup-trial-review-followup.md)
+identified three corrections before any car run. Revised source and the
+completion gate pass 44 host checks; a new owner QNX build is required.
+The revision-1 executable is historical and superseded for vehicle use.

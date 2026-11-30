@@ -189,8 +189,10 @@ static size_t reply_length;
 static struct paths provider_paths;
 static struct ready provider_identity;
 static unsigned accepted, refused;
-static int last_policy, last_msglen, last_srcmsglen;
+static int last_policy, last_msglen;
 static unsigned last_subtype, last_flags;
+static volatile sig_atomic_t helper_stopped;
+static void helper_stop(int number) { helper_stopped = number; }
 
 static int redirect_open(resmgr_context_t *ctp, io_open_t *msg,
                           iofunc_attr_t *attr, void *extra)
@@ -200,25 +202,20 @@ static int redirect_open(resmgr_context_t *ctp, io_open_t *msg,
     int policy;
     (void)attr; (void)extra;
     if (!ctp || !msg || (void *)msg != (void *)ctp->msg || ctp->offset != 0 ||
-        ctp->info.msglen < 0 || ctp->info.srcmsglen < 0) return EINVAL;
+        ctp->info.msglen < 0) {
+        if (refused < 32) ++refused;
+        return EINVAL;
+    }
     available = (size_t)ctp->info.msglen;
-    if (available > (size_t)ctp->info.srcmsglen) available = (size_t)ctp->info.srcmsglen;
     if (available > ctp->msg_max_size) available = ctp->msg_max_size;
     policy = nbt_lookup_sdk_request(msg, available);
     last_policy = policy; last_msglen = ctp->info.msglen;
-    last_srcmsglen = ctp->info.srcmsglen;
+    last_subtype = last_flags = ~0U;
     if (available >= 40) { last_subtype = msg->connect.subtype; last_flags = msg->connect.ioflag; }
     if (policy != NBT_LOOKUP_OK || accepted + refused >= 32 ||
         lstat(provider_paths.backing, &info) || !file_matches(&info, &provider_identity)) {
         if (refused < 32) ++refused;
-        if (record("LOOKUP refused policy=%d subtype=%u flags=%u msglen=%d srcmsglen=%d\n",
-            policy, last_subtype, last_flags, last_msglen, last_srcmsglen)) return EIO;
         return EACCES;
-    }
-    if (record("LOOKUP redirect subtype=%u flags=%u msglen=%d srcmsglen=%d\n",
-        last_subtype, last_flags, last_msglen, last_srcmsglen)) {
-        if (refused < 32) ++refused;
-        return EIO;
     }
     ++accepted;
     return nbt_lookup_sdk_reply(ctp, reply, (unsigned)reply_length);
@@ -232,9 +229,13 @@ static int provider(int ready_fd)
     resmgr_attr_t resource;
     iofunc_attr_t attr;
     struct timespec poll;
+    struct sigaction action;
     long long started, now;
     int id = -1, failed = 1, error;
     alarm(CHILD_ALARM);
+    memset(&action, 0, sizeof(action));
+    action.sa_handler = helper_stop;
+    if (sigemptyset(&action.sa_mask) || sigaction(SIGTERM, &action, NULL)) goto done;
     if (make_paths(getpid(), &provider_paths) ||
         prepare_backing(&provider_paths, &provider_identity) ||
         nbt_lookup_reply((uint32_t)getpid(), reply, sizeof(reply), &reply_length) ||
@@ -257,6 +258,7 @@ static int provider(int ready_fd)
     if (close(ready_fd)) { ready_fd = -1; goto done; }
     ready_fd = -1;
     for (;;) {
+        if (helper_stopped) goto done;
         if (clock_ms(&now) || now < started) goto done;
         if (now - started >= LEASE_MS) break;
         errno = 0; next = dispatch_block(context); error = errno;
@@ -273,9 +275,9 @@ done:
     if (id >= 0 && resmgr_detach(dpp, id, _RESMGR_DETACH_ALL)) failed = 1;
     if (context) dispatch_context_free(context);
     if (dpp && dispatch_destroy(dpp)) failed = 1;
-    if (record("HELPER exit=%d accepted=%u refused=%u last_policy=%d subtype=%u flags=%u msglen=%d srcmsglen=%d backing=preserved\n",
+    if (record("HELPER exit=%d accepted=%u refused=%u last_policy=%d subtype=%u flags=%u msglen=%d backing=preserved\n",
         failed, accepted, refused, last_policy, last_subtype, last_flags,
-        last_msglen, last_srcmsglen)) failed = 1;
+        last_msglen)) failed = 1;
     return failed;
 }
 #else
@@ -332,7 +334,7 @@ static int direct_check(const struct paths *p, const struct ready *r)
 static void usage(const char *name)
 {
     printf("Usage: %s --normal-expiry | --forced-death\n", name);
-    puts("Revision: lookup-dummy-1; default/help creates nothing.");
+    puts("Revision: lookup-dummy-2; default/help creates nothing.");
     puts("Fixed dummy RAM file and process-owned lookup test; no plugin, XML, HMI or RPM.");
     puts("Offline review build: do not run on the car before target package review.");
 }
@@ -413,7 +415,7 @@ int main(int argc, char **argv)
         !file_matches(&info, &ready) || unlink(p.backing) || rmdir(p.directory) ||
         record("CLEANED backing=exact-owned-file directory=exact-owned-directory\n")) goto done;
     if (clock_ms(&now) || now < started || now - started >= TRIAL_ALARM * 1000LL ||
-        record("PASS: lookup-dummy-1 kind=%s mode=%s elapsed_ms=%lld\n", RESULT_KIND, argv[1]+2, now-started) ||
+        record("RESULT candidate=complete revision=lookup-dummy-2 kind=%s mode=%s elapsed_ms=%lld\n", RESULT_KIND, argv[1]+2, now-started) ||
         clock_ms(&now) || now < started || now-started >= TRIAL_ALARM * 1000LL) goto done;
     failed = 0;
 done:

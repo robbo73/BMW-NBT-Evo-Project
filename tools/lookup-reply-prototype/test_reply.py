@@ -71,10 +71,9 @@ class Reply(unittest.TestCase):
         self.assertEqual(out.raw, b'X' * 200)
 
     def test_only_reviewed_readonly_connect_forms_allowed(self):
-        for subtype in (0, 1, 2):
-            for flag in (0, 1):
-                self.assertEqual(self.policy(subtype, flag, 0, 0, 0, b'\0', 1), 0)
-        for subtype in (3, 4, 5, 6, 7, 8, 9, 65535, 4294967295):
+        self.assertEqual(self.policy(2, 1, 0, 0, 0, b'\0', 1), 0)
+        self.assertEqual(self.policy(2, 0, 0, 0, 0, b'\0', 1), 5)
+        for subtype in (0, 1, 3, 4, 5, 6, 7, 8, 9, 65535, 4294967295):
             self.assertEqual(self.policy(subtype, 1, 0, 0, 0, b'\0', 1), 4)
 
     def test_every_unreviewed_flag_bit_refused(self):

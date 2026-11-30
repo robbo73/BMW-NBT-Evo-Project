@@ -84,3 +84,8 @@ The original ELF, SDK preprocessing and raw outputs remain outside Git.
 Only this interpretation and [derived audit metadata](evidence/2026-11-30-lookup-trial-ubuntu-audit.json)
 are committed. The [preparation note](2026-11-30-lookup-trial-preparation.md)
 describes the ownership, alarm and fixture boundaries.
+
+Revision-2 follow-up: the [external review and independent channel trace](2026-11-30-lookup-trial-review-followup.md)
+identified three corrections before any car run. Revised source and the
+completion gate pass 44 host checks; a new owner QNX build is required.
+The revision-1 executable is historical and superseded for vehicle use.

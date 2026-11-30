@@ -34,12 +34,11 @@ int nbt_lookup_policy(unsigned subtype, uint32_t ioflag, unsigned eflag,
                       unsigned extra_type, unsigned extra_length,
                       const unsigned char *path, size_t path_bytes)
 {
-    /* Captured QNX values: COMBINE=0, COMBINE_CLOSE=1, OPEN=2.
-     * Stat-style requests may have ioflag=0; readonly opens use RD=1.
-     * Every other flag is refused until reviewed, including write/create.
+    /* This trial permits OPEN=2 and RD=1 only. Combined operations can
+     * carry an attached metadata mutation and are not forwarded.
      */
-    if (subtype > 2) return NBT_LOOKUP_SUBTYPE;
-    if (ioflag & ~UINT32_C(1)) return NBT_LOOKUP_FLAGS;
+    if (subtype != 2) return NBT_LOOKUP_SUBTYPE;
+    if (ioflag != UINT32_C(1)) return NBT_LOOKUP_FLAGS;
     if (eflag || extra_type || extra_length) return NBT_LOOKUP_EXTRA;
     if (!path || path_bytes != 1 || path[0] != 0) return NBT_LOOKUP_PATH;
     return NBT_LOOKUP_OK;

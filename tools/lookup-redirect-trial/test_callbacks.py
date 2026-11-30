@@ -1,10 +1,12 @@
 """Actual callback/SDK sources with fixture types; no QNX IPC or ABI emulation."""
 import ctypes as C
 import errno
+import fcntl
 import os
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -23,6 +25,7 @@ class Callbacks(unittest.TestCase):
                         str(PROTOTYPE / 'sdk_contract.c'), str(PROTOTYPE / 'redirect_reply.c'),
                         '-o', str(lib)], check=True)
         cls.lib = C.CDLL(str(lib))
+        cls.library_path = lib
         cls.call = cls.lib.probe_callback
         cls.call.argtypes = [C.c_char_p, C.c_int, C.c_void_p, C.POINTER(C.c_longlong)]
         cls.call.restype = C.c_int
@@ -53,6 +56,7 @@ class Callbacks(unittest.TestCase):
                 self.last_log = log.read().decode()
         finally:
             os.close(saved)
+        self.assertEqual(self.last_log, '', 'Callback must not write to stdout')
         return rc, list(values), out.raw
 
     def test_valid_callback_returns_exact_header_status_and_iov(self):
@@ -62,23 +66,21 @@ class Callbacks(unittest.TestCase):
         self.assertEqual(rc, -1)
         self.assertEqual(values, [1, 0, 0x80010000, len(packet), 1])
         self.assertEqual(data[:len(packet)], packet)
-        self.assertIn('LOOKUP redirect subtype=2 flags=1 msglen=41 srcmsglen=41', self.last_log)
 
     def test_each_received_byte_bound_is_enforced(self):
-        for variant in (1, 2, 3, 17):
+        for variant in (1, 3, 17):
             rc, values, _ = self.probe(variant)
             self.assertEqual(rc, errno.EACCES)
             self.assertEqual(values[:3], [0, 1, 17])
-            self.assertIn('LOOKUP refused', self.last_log)
 
-    def test_bad_context_does_not_change_reply_or_counters(self):
-        for variant in (4, 5, 6, 7):
+    def test_bad_context_is_counted_without_changing_reply(self):
+        for variant in (4, 6, 7):
             rc, values, _ = self.probe(variant)
             self.assertEqual(rc, errno.EINVAL)
-            self.assertEqual(values, [0, 0, 17, 0, 0])
+            self.assertEqual(values, [0, 1, 17, 0, 0])
 
     def test_actual_sdk_extractor_and_policy_refuse_malformed_requests(self):
-        for variant in range(8, 15):
+        for variant in list(range(8, 15)) + [23]:
             rc, values, _ = self.probe(variant)
             self.assertEqual(rc, errno.EACCES)
             self.assertEqual(values[:3], [0, 1, 17])
@@ -99,11 +101,48 @@ class Callbacks(unittest.TestCase):
         self.file.chmod(0o444)
         self.assertEqual(self.probe(0)[0], errno.EACCES)
 
-    def test_reviewed_combined_request_forms_use_same_guarded_reply(self):
-        for variant in (18, 19):
+    def test_combined_requests_and_attached_io_are_refused(self):
+        for variant in (18, 19, 22):
+            rc, values, _ = self.probe(variant)
+            self.assertEqual(rc, errno.EACCES)
+            self.assertEqual(values[:3], [0, 1, 17])
+
+    def test_unconfigured_sender_length_cannot_refuse_a_valid_open(self):
+        for variant in (2, 5, 20, 21):
             rc, values, _ = self.probe(variant)
             self.assertEqual(rc, -1)
             self.assertEqual(values[:3], [1, 0, 0x80010000])
+
+    def test_callback_returns_while_stdout_pipe_is_full(self):
+        code = '''
+import ctypes as C, os, signal, sys
+signal.alarm(2)
+lib=C.CDLL(sys.argv[1])
+f=lib.probe_callback
+f.argtypes=[C.c_char_p,C.c_int,C.c_void_p,C.POINTER(C.c_longlong)]
+out=C.create_string_buffer(160); values=(C.c_longlong*5)()
+results=[f(sys.argv[2].encode(),v,out,values) for v in (0,9)]
+os.write(2,(','.join(map(str,results))).encode())
+'''
+        rfd, wfd = os.pipe()
+        flags = fcntl.fcntl(wfd, fcntl.F_GETFL)
+        fcntl.fcntl(wfd, fcntl.F_SETFL, flags | os.O_NONBLOCK)
+        for chunk in (b'x'*4096, b'x'):
+            try:
+                while True:
+                    os.write(wfd, chunk)
+            except BlockingIOError:
+                pass
+        fcntl.fcntl(wfd, fcntl.F_SETFL, flags)
+        try:
+            r = subprocess.run([sys.executable, '-B', '-c', code,
+                                str(self.library_path), str(self.file)],
+                               stdout=wfd, stderr=subprocess.PIPE, timeout=4)
+        finally:
+            os.close(wfd)
+            os.close(rfd)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stderr, ('-1,%d' % errno.EACCES).encode())
 
 
 if __name__ == '__main__':

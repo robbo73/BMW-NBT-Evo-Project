@@ -21,11 +21,12 @@ int resmgr_detach(dispatch_t *a, int b, unsigned c)
 int probe_callback(const char *backing, int variant, unsigned char *packet,
                      long long *values)
 {
-    io_open_t msg;
+    struct { io_open_t message; unsigned char attached[32]; } frame;
+    io_open_t *msg = &frame.message;
     resmgr_context_t c;
     struct stat info;
     int rc;
-    memset(&msg, 0, sizeof(msg)); memset(&c, 0, sizeof(c));
+    memset(&frame, 0, sizeof(frame)); memset(&c, 0, sizeof(c));
     memset(&provider_identity, 0, sizeof(provider_identity));
     if (lstat(backing, &info)) return -999;
     provider_identity.file_dev = (uint64_t)info.st_dev;
@@ -34,11 +35,11 @@ int probe_callback(const char *backing, int variant, unsigned char *packet,
         return -999;
     if (nbt_lookup_reply(123, reply, sizeof(reply), &reply_length)) return -999;
     accepted = refused = 0;
-    c.msg = &msg; c.msg_max_size = 2048;
+    c.msg = msg; c.msg_max_size = 2048;
     c.info.msglen = c.info.srcmsglen = 41;
     c.status = 17;
-    msg.connect.type = _IO_CONNECT; msg.connect.subtype = _IO_CONNECT_OPEN;
-    msg.connect.path_len = 1; msg.connect.ioflag = 1;
+    msg->connect.type = _IO_CONNECT; msg->connect.subtype = _IO_CONNECT_OPEN;
+    msg->connect.path_len = 1; msg->connect.ioflag = 1;
     switch (variant) {
     case 1: c.info.msglen = 40; break;
     case 2: c.info.srcmsglen = 40; break;
@@ -47,20 +48,28 @@ int probe_callback(const char *backing, int variant, unsigned char *packet,
     case 5: c.info.srcmsglen = -1; break;
     case 6: c.offset = 1; break;
     case 7: c.msg = NULL; break;
-    case 8: msg.connect.type = 257; break;
-    case 9: msg.connect.subtype = 6; break;
-    case 10: msg.connect.ioflag = 3; break;
-    case 11: msg.connect.path[0] = 'x'; break;
-    case 12: msg.connect.eflag = 1; break;
-    case 13: msg.connect.extra_len = 1; break;
-    case 14: msg.connect.path_len = 65535; break;
+    case 8: msg->connect.type = 257; break;
+    case 9: msg->connect.subtype = 6; break;
+    case 10: msg->connect.ioflag = 3; break;
+    case 11: msg->connect.path[0] = 'x'; break;
+    case 12: msg->connect.eflag = 1; break;
+    case 13: msg->connect.extra_len = 1; break;
+    case 14: msg->connect.path_len = 65535; break;
     case 15: accepted = 32; break;
     case 16: provider_identity.file_ino++; break;
     case 17: c.msg_max_size = 0; break;
-    case 18: msg.connect.subtype = 0; msg.connect.ioflag = 0; break;
-    case 19: msg.connect.subtype = 1; msg.connect.ioflag = 0; break;
+    case 18: msg->connect.subtype = 0; msg->connect.ioflag = 0; break;
+    case 19: msg->connect.subtype = 1; msg->connect.ioflag = 0; break;
+    case 20: c.info.srcmsglen = 0; break;
+    case 21: c.info.srcmsglen = 2147483647; break;
+    case 22:
+        msg->connect.subtype = 1;
+        c.info.msglen = c.info.srcmsglen = (int)sizeof(frame);
+        memset(frame.attached, 0x5a, sizeof(frame.attached));
+        break;
+    case 23: msg->connect.ioflag = 0; break;
     }
-    rc = redirect_open(&c, &msg, NULL, NULL);
+    rc = redirect_open(&c, msg, NULL, NULL);
     values[0] = accepted; values[1] = refused;
     values[2] = (uint32_t)c.status; values[3] = c.iov[0].iov_len;
     values[4] = c.iov[0].iov_base == reply;

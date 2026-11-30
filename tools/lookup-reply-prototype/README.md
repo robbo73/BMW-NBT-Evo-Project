@@ -33,8 +33,9 @@ backing pathname is /ramdisk/mm/.nbt-lookup-redirect.PID/dummy-body.bin;
 the builder never opens or writes it.
 
 The policy accepts only empty matched-path tails, zero eflag/extra fields,
-the reviewed OPEN/COMBINE/COMBINE_CLOSE subtype values, and ioflag 0 or RD=1.
-All other flags are refused, including write/create/truncate/exclusive-open.
+ordinary OPEN (subtype 2), and exactly RD=1. COMBINE/COMBINE_CLOSE are refused
+because they may carry an attached metadata mutation. All other flags are
+refused, including write/create/truncate/exclusive-open and ioflag=0.
 Whether actual intended native callers fit this conservative subset remains
 untested. Accepting a subtype in the pure policy is not runtime support for
 combined metadata operations.

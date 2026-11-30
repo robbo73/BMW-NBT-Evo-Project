@@ -25,6 +25,7 @@ class Trial(unittest.TestCase):
                         str(ROOT / 'lookup_trial.c'),
                         str(ROOT / 'test_support/wait_faults.c'),
                         '-Wl,--wrap=waitpid', '-Wl,--wrap=kill',
+                        '-Wl,--wrap=write', '-Wl,--wrap=clock_gettime',
                         '-o', str(cls.binary)], check=True)
 
     @classmethod
@@ -38,14 +39,17 @@ class Trial(unittest.TestCase):
             shutil.rmtree(self.root)
         self.root.mkdir()
 
-    def run_trial(self, mode='--normal-expiry', case=None, fault=None):
+    def run_trial(self, mode='--normal-expiry', case=None, fault=None, clock_fault=None):
         env = dict(os.environ)
         env.pop('NBT_TEST_CASE', None)
         env.pop('NBT_TEST_WAIT', None)
+        env.pop('NBT_TEST_CLOCK', None)
         if case:
             env['NBT_TEST_CASE'] = case
         if fault:
             env['NBT_TEST_WAIT'] = fault
+        if clock_fault:
+            env['NBT_TEST_CLOCK'] = clock_fault
         r = subprocess.run([str(self.binary), mode], env=env, text=True,
                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                            timeout=6)
@@ -55,6 +59,7 @@ class Trial(unittest.TestCase):
     def assert_stop(self, result, phase=None):
         self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn('PASS:', result.stdout)
+        self.assertNotIn('RESULT candidate=complete', result.stdout)
         if phase:
             self.assertIn('STOP phase=' + phase, result.stdout)
 
@@ -77,9 +82,17 @@ class Trial(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         for token in ('HELD raw_offset=100 stdio=unbuffered', 'NEW_OPEN refused',
                       'RAW_AFTER bytes=586', 'STDIO_AFTER bytes=586',
-                      'CLEANED backing=', 'PASS: lookup-dummy-1 kind=host-standin'):
+                      'CLEANED backing=',
+                      'RESULT candidate=complete revision=lookup-dummy-2 kind=host-standin'):
             self.assertIn(token, r.stdout)
         self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_late_clock_failure_keeps_result_provisional_and_exit_nonzero(self):
+        r = self.run_trial(clock_fault='after-result')
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('RESULT candidate=complete', r.stdout)
+        self.assertIn('STOP ', r.stdout)
+        self.assertNotIn('PASS:', r.stdout)
 
     def test_forced_death_does_not_accept_a_surviving_ordinary_symlink(self):
         r = self.run_trial('--forced-death')

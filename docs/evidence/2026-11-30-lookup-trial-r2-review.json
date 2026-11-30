@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline check of owner-captured libc and SDK macro; no ARM execution",
+  "external_review": {
+    "kind": "Owner-pasted Claude review of 2f207cd",
+    "bytes": 5807,
+    "sha256": "6b0c345d722e71ee95357e652026dac5a21d7b690778a5a8b292c0036fd21f94"
+  },
+  "libc_sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf",
+  "checked_instructions": [
+    {
+      "address": "0x3086c",
+      "mnemonic": "mvn",
+      "operands": "r0, #0"
+    },
+    {
+      "address": "0x30870",
+      "mnemonic": "mov",
+      "operands": "r1, #0"
+    },
+    {
+      "address": "0x30874",
+      "mnemonic": "b",
+      "operands": "#0x15a90"
+    },
+    {
+      "address": "0x3066c",
+      "mnemonic": "ldr",
+      "operands": "r3, [r4, #0x1c]"
+    },
+    {
+      "address": "0x30670",
+      "mnemonic": "cmn",
+      "operands": "r3, #1"
+    },
+    {
+      "address": "0x30688",
+      "mnemonic": "movne",
+      "operands": "r0, #0xa"
+    },
+    {
+      "address": "0x3068c",
+      "mnemonic": "moveq",
+      "operands": "r0, #0x4a"
+    },
+    {
+      "address": "0x30690",
+      "mnemonic": "bl",
+      "operands": "#0x14f14"
+    }
+  ],
+  "resolved_calls": [
+    {
+      "PLT": "0x15a90",
+      "slot": "0x765fc",
+      "symbol": "dispatch_create_channel"
+    },
+    {
+      "PLT": "0x14f14",
+      "slot": "0x76228",
+      "symbol": "ChannelCreate"
+    }
+  ],
+  "new_channel_flags": [
+    "0x0a",
+    "0x4a"
+  ],
+  "SENDER_LEN_flag": "0x20",
+  "new_channel_flags_include_SENDER_LEN": false,
+  "field_validity_rule_source": "QNX _msg_info documentation quoted in the external review; captured-library flag absence independently checked",
+  "remediation": "Do not read or use srcmsglen; bound by valid msglen and allocated capacity",
+  "corrections": [
+    "srcmsglen not read or used for bounds",
+    "Only OPEN=2 with RD exactly 1; combined metadata excluded",
+    "No stdout from callback; post-detach summary and graceful helper SIGTERM",
+    "Candidate record plus post-write deadline check and strict external normal-expiry gate",
+    "Counts reported separately from held descriptor identity checks"
+  ],
+  "host_tests": {
+    "reply_policy": 9,
+    "callbacks": 10,
+    "control_and_faults": 15,
+    "gate_synthetic": 10,
+    "total": 44,
+    "skipped": 0,
+    "frozen_suites": {
+      "reply-tests.txt": {
+        "passed": 9,
+        "seconds": 0.047,
+        "sha256": "cc0afc1878e20aa683a3a6e2c831b695eb209a59f23ca11f5d9257a72cf36593"
+      },
+      "trial-tests.txt": {
+        "passed": 35,
+        "seconds": 5.32,
+        "sha256": "44df43f6ef9d5a24630a04414da05dfc800b736de1211365513babed5cfd1282"
+      }
+    }
+  },
+  "frozen_preparation": {
+    "file": "nbt-lookup-trial-r2-prep.tar.gz",
+    "bytes": 25722,
+    "sha256": "36b70c02499a9ec8aff7c87e0140b6c06ac682cabd1b09b58ee1149905cf8d9d",
+    "regular_files": 24,
+    "source_only": true,
+    "archive_repository_source_bytes_match": true
+  },
+  "source_pins": {
+    "PREPARATION.json": "936bd4f586a95845005ba0dd353655253345b9884268a23ca497ed2c0d597b61",
+    "README.md": "7229e56b58e0a44ef9d10586cb4b6abc99d10a5fcf34e6db17476e3b77143210",
+    "SHA256SUMS": "bbdc39ff88693abca5afc121939d049a40232f8441be2a300af8361b3d256627",
+    "tools/lookup-redirect-trial/README.md": "e1075b598e27c66b9596538362bc0516f484e65936be25d9d3fd930c9168e010",
+    "tools/lookup-redirect-trial/SHA256SUMS": "f8fd466fd2f70b64cd69db9db0fa302a19e9fb34630ce16b54a2885617938427",
+    "tools/lookup-redirect-trial/assess_trial.py": "29af31854adc95550287c5da99580c1f4e5ccb645079e495ee6f8874fd64c7ee",
+    "tools/lookup-redirect-trial/build_review.sh": "ad1ec0bde22ff9558c90d44a539123c6b14a9b94b4a13dec9a1e9aa13fd7a5a0",
+    "tools/lookup-redirect-trial/lookup_trial.c": "edf72bea81e5fec94e7e08af48d6fb2a8c72ef943b2af2103f226b2a9cd66227",
+    "tools/lookup-redirect-trial/test_assess_trial.py": "b00bd2063e845e54b6789e17af4db3e42402ea5b683e11f495be7eee28385093",
+    "tools/lookup-redirect-trial/test_callbacks.py": "5cfff9867cbea6fedb50a520c487bf6e65289a5f32cd3c98c874d5527a0bd5a1",
+    "tools/lookup-redirect-trial/test_support/callback_probe.c": "8546942f3a0ba5400c51e2f57d882012df670e3fa46b0ab908147efeee4beea2",
+    "tools/lookup-redirect-trial/test_support/include/qnx_stub.h": "f70b88e629e3e729d871ad9c75c81417656bb6328555007c0344b3f494b8b171",
+    "tools/lookup-redirect-trial/test_support/include/sys/dispatch.h": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38",
+    "tools/lookup-redirect-trial/test_support/include/sys/iofunc.h": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38",
+    "tools/lookup-redirect-trial/test_support/include/sys/iomsg.h": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38",
+    "tools/lookup-redirect-trial/test_support/wait_faults.c": "a3a3fb72c46d37ea93cdaa0048b999206c6486f0255bd1f6d41664a6bcbf368b",
+    "tools/lookup-redirect-trial/test_trial.py": "a4e1c597ffc05bc34e53acf44efcf1829613e5c402900df2ec0392c82d44a2d6",
+    "tools/lookup-reply-prototype/README.md": "f62223e0e5cbc7a91d9cb9eef5dfaf2490749ae49dbe243aa0672d07963b2b66",
+    "tools/lookup-reply-prototype/SHA256SUMS": "515e5b122e54ed96ecff70f539f4dcc399090e2254e581bfb0b9c7da4b125bd9",
+    "tools/lookup-reply-prototype/build_review.sh": "53b4ee3cc600424b62d059c813a1c06a6229301a3cf43f8c6fe5021b7c3a6563",
+    "tools/lookup-reply-prototype/redirect_reply.c": "4c5b96613419c93529678039a084346127c97fa7af4331aae7de8f4d07b54da0",
+    "tools/lookup-reply-prototype/redirect_reply.h": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa",
+    "tools/lookup-reply-prototype/sdk_contract.c": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb",
+    "tools/lookup-reply-prototype/test_reply.py": "86c9cf2ec08b9aa53294948892215a8ec502b66d30266b9add8bdd1a51d260ab"
+  },
+  "revision_2_QNX_build_verified": false,
+  "native_redirect_or_handle_survival_verified": false,
+  "vehicle_execution_package_supplied": false,
+  "milestone_7_changed": false,
+  "old_binary_superseded_for_vehicle_trial": "90e742cc796d54da2d07f23fec9cd4481291cf43bde3d19867fa9e50099396ae",
+  "live_CDS_or_RPM_verified": false
+}

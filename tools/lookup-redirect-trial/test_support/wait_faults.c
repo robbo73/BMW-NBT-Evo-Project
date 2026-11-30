@@ -5,10 +5,14 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 pid_t __real_waitpid(pid_t, int *, int);
 int __real_kill(pid_t, int);
+ssize_t __real_write(int, const void *, size_t);
+int __real_clock_gettime(clockid_t, struct timespec *);
 static int injected, collected;
+static int candidate_written;
 pid_t __wrap_waitpid(pid_t pid, int *status, int options)
 {
     const char *fault = getenv("NBT_TEST_WAIT");
@@ -33,4 +37,21 @@ int __wrap_kill(pid_t pid, int number)
     }
     fprintf(stderr, "HOST_OWNED_SIGNAL number=%d\n", number);
     return __real_kill(pid, number);
+}
+ssize_t __wrap_write(int fd, const void *buffer, size_t size)
+{
+    static const char token[] = "RESULT candidate=complete";
+    ssize_t result = __real_write(fd, buffer, size);
+    if (fd == STDOUT_FILENO && size >= sizeof(token)-1 &&
+        !memcmp(buffer, token, sizeof(token)-1) && result > 0)
+        candidate_written = 1;
+    return result;
+}
+int __wrap_clock_gettime(clockid_t clock, struct timespec *now)
+{
+    const char *fault = getenv("NBT_TEST_CLOCK");
+    if (candidate_written && fault && !strcmp(fault, "after-result")) {
+        errno = EIO; return -1;
+    }
+    return __real_clock_gettime(clock, now);
 }

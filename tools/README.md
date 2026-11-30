@@ -255,3 +255,9 @@ The [owner trial build](../docs/2026-11-30-lookup-trial-ubuntu-results.md) now
 passes all 31 tests and ELF/import inspection: libc.so.3 only, 57 strong
 imports and a matching four-byte errno COPY object. No target execution
 has occurred; a vehicle capture package remains to be prepared.
+
+Revision 2 follows the [external review and captured-libc checks](../docs/2026-11-30-lookup-trial-review-followup.md):
+no srcmsglen dependency, ordinary readonly OPEN only, no callback stdout,
+and a provisional result with a strict exit/stream/record gate. All 44 host
+checks pass; a new QNX build/import review is pending. The old executable
+is superseded for a vehicle trial.
