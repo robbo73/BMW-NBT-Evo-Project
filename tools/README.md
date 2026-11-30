@@ -214,4 +214,13 @@ The [XML-only review helper](xml-only-review/README.md) reads eight pinned miles
 
 ## Native managed-record observer
 
-The [managed-record reader](managed-app-reader/README.md) observes existing CAppManager metadata without triggering a scan or app construction. It supports the [XML-only observation/recovery plan](../docs/2026-11-30-xml-only-observation-recovery-plan.md). Sixteen synthetic checks and the unchanged 89 cache-reader tests now pass the [verified owner Ubuntu review](../docs/2026-11-30-xml-plan-ubuntu-results.md); a native baseline remains pending. It contains no exposure/restart or manifest-serving mechanism.
+The [managed-record reader](managed-app-reader/README.md) observes existing CAppManager metadata without triggering a scan or app construction. It supports the [XML-only observation/recovery plan](../docs/2026-11-30-xml-only-observation-recovery-plan.md). Sixteen synthetic checks and the unchanged 89 cache-reader tests now pass the [verified owner Ubuntu review](../docs/2026-11-30-xml-plan-ubuntu-results.md); the first native baseline now shows an empty manager vector, with both original reports verified. Nonempty record layout remains untested. It contains no exposure/restart or manifest-serving mechanism.
+
+## Lookup redirect SDK review
+
+The [lookup interface capture](lookup-redirect-review/README.md) prepares
+preprocessed declarations, macros and assembly from the owner's existing
+QNX Docker compiler. It checks header layouts and reply expressions before
+an isolated dummy redirect is designed. It has no main(), executable,
+namespace attachment, target execution or plugin operation. See the
+[preparation and limits](../docs/2026-11-30-lookup-redirect-sdk-preparation.md).

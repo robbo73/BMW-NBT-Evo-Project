@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "scope": "Source-only SDK interface capture; no redirect implementation or native executable",
+  "source_files": 4,
+  "compile_time_assertions": 12,
+  "bash_syntax_check_passed": true,
+  "host_32bit_syntax_check_using_prior_captured_QNX_declarations_passed": true,
+  "actual_QNX_compiler_run_for_new_source": false,
+  "QNX_or_BMW_execution": false,
+  "milestone_7_edits": false,
+  "frozen_preparation": {
+    "file": "nbt-lookup-api-prep.tar.gz",
+    "bytes": 4812,
+    "sha256": "ada2ca418a6631099e3a3bcca6824ffe61404abe6fcb36d922aa6a9f3704e840",
+    "regular_files": 5,
+    "exact_archive_source_match": true
+  },
+  "vehicle_exposure_ready": false
+}
