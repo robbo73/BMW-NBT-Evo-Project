@@ -1,7 +1,8 @@
 # First managed-record vehicle baseline — 30 November 2026
 
-The owner-pasted native report completed with an empty retained-record vector
-in the inspected CAppManager. The reader used the reviewed profile, passed
+The native report completed with an empty retained-record vector in the
+inspected CAppManager. Both uploaded original JSON files now match the
+preceding owner terminal results. The reader used the reviewed profile, passed
 its code/header fingerprints and manager-vtable check, and rechecked the
 observed dynamic regions. This is a successful read-only **empty-manager
 baseline**, not an app-admission, lifecycle, CDS or RPM result.
@@ -35,13 +36,28 @@ account for all 18 calls. No record pointer or record string is followed
 when the count is zero. The existing synthetic empty-manager test covers
 this branch; no new host tests were required for this evidence note.
 
-Local originals remain on the Chromebook in
-`~/bmw-idrive/nbt-managed-records.CX29A6/`: mappings.json and
-records-baseline.json. The latter original file has not yet been uploaded,
-so this note records the terminal-pasted result, not a verified archive or
-byte-for-byte comparison with that saved JSON. The derived
+## Original-file verification
+
+The uploaded `nbt-managed-records.CX29A6.tar.gz` is 741 bytes, SHA-256
+`27e52559efa3dae3fec1fff052ba9343a26b9746119984fb6172fb9c3de26e04`.
+It contains exactly one directory and two ordinary files, with no links or
+unexpected entries. Both JSON documents have unique keys and agree on PID,
+profile and mappings. The mapping JSON matches the uploaded terminal text
+byte-for-byte; every record-report field agrees with the owner-pasted
+result, and its bytes match that result transcribed as indented JSON plus
+one final newline.
+
+| Original file | Bytes | SHA-256 |
+| --- | --- | --- |
+| mappings.json | 419 | 0eb2508b7c95502b34f90789b84fbf7fcf6f6913d9ecd8c7fa1c45ab3f78c010 |
+| records-baseline.json | 970 | 4ab39612fc012c95591be5591d37c6083d898311d9289110cbc97b4af8adbd59 |
+
+The profile hash and empty-branch read accounting match the reviewed source.
+This inspection does not repeat the vehicle observation. Original vehicle
+JSON files remain outside Git; only the derived
 [audit metadata](evidence/2026-11-30-managed-record-baseline-audit.json)
-separates those evidence states.
+and this interpretation are committed. The owner copies remain under
+`~/bmw-idrive/nbt-managed-records.CX29A6/` on the Chromebook.
 
 ## Interpretation and remaining gates
 

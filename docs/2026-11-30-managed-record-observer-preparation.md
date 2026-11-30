@@ -73,4 +73,4 @@ live CDS/RPM remain unverified.
 
 Follow-up: the [uploaded owner Ubuntu review](2026-11-30-xml-plan-ubuntu-results.md) now verifies all 105 successful tests, source pins and exact plan/readiness/synthetic bytes. Native observation and exposure gates remain unresolved.
 
-Native follow-up: the [owner-pasted first vehicle baseline](2026-11-30-managed-record-vehicle-baseline.md) completed with zero records, 18 reads and 1024 bytes. This exercises the empty-manager path, not native nonempty record fields or lifecycle. Exposure gates remain unresolved.
+Native follow-up: the [original-file-verified first vehicle baseline](2026-11-30-managed-record-vehicle-baseline.md) completed with zero records, 18 reads and 1024 bytes. This exercises the empty-manager path, not native nonempty record fields or lifecycle. Exposure gates remain unresolved.
