@@ -235,3 +235,8 @@ follow the [captured-libc protocol trace](../docs/2026-11-30-lookup-redirect-pro
 Nine host checks pass. The Ubuntu helper runs those tests and emits QNX
 assembly for the builder/SDK bindings. No namespace owner, backing-file
 creation, target executable or car operation is implemented.
+
+The [corrected owner reply build](../docs/2026-11-30-lookup-reply-ubuntu-results.md)
+now passes all nine host tests and nine SDK compile-time checks; exact source
+pins and ARM IOV/status stores are verified. No repeat build is requested.
+Native redirect/lifetime behavior remains untested.

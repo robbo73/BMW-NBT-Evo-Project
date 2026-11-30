@@ -117,3 +117,9 @@ SDK source SHA-256:
 ```text
 2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb
 ```
+
+Owner follow-up: the [corrected Ubuntu output](2026-11-30-lookup-reply-ubuntu-results.md)
+now verifies all six source pins, thirteen output hashes, nine host tests and
+nine SDK compile-time checks. The actual ARM assembly confirms status/IOV
+stores and no SETIOV dependency. This resolves the build blocker above;
+native redirect and opened-file lifetime remain untested.

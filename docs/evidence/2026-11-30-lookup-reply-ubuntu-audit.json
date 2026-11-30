@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline inspection of uploaded owner host tests and QNX assembly; no fresh QNX build or ARM execution",
+  "archive": {
+    "file": "nbt-lookup-reply-review.Ur799T.tar.gz",
+    "bytes": 23532,
+    "sha256": "85cf160f83d04b0ed0767e86b443d14185a6d53252cc9a5084c1df58edd79055",
+    "ordinary_files": 14,
+    "directories": 1
+  },
+  "pins": {
+    "output_manifest_entries": 13,
+    "source_manifest_entries": 6,
+    "all_output_hashes_match": true,
+    "all_source_bytes_match_corrected_preparation_and_repository": true
+  },
+  "host_tests": {
+    "passed": 9,
+    "skipped": 0,
+    "seconds": 0.028,
+    "python": "3.8.10",
+    "all_test_names_match_pinned_source": true
+  },
+  "QNX_compiler": "arm-unknown-nto-qnx6.5.0eabi-gcc (GCC) 4.9.4",
+  "assembly_architecture": "ARMv7-A / VFPv3",
+  "SDK_compile_time_checks": 9,
+  "corrected_sdk_contract_sha256": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb",
+  "SDK_reply_assembly": {
+    "status_bits": "0x80010000",
+    "status_store_offset": 72,
+    "iov_base_store_offset": 84,
+    "iov_length_store_offset": 88,
+    "return": -1,
+    "function_calls": 0,
+    "SETIOV_dependency": false
+  },
+  "SDK_request_assembly": {
+    "minimum_fixed_header_bytes": 40,
+    "message_type_check": "0x100",
+    "path_len_offset": 34,
+    "path_offset": 40,
+    "bounds_check_precedes_policy_call": true
+  },
+  "builder_assembly": {
+    "external_calls": [
+      "snprintf",
+      "memset",
+      "memcpy"
+    ],
+    "header_zero_bytes": 20,
+    "length_store_offsets": [
+      18,
+      19
+    ],
+    "path_copy_offset": 20,
+    "fixed_dummy_path_only": true
+  },
+  "files": {
+    "README.md": {
+      "bytes": 3240,
+      "sha256": "7ece319c56ce6c43fb7d3e5224aa575b8428896c6464def7014a4020a94f6336"
+    },
+    "SHA256SUMS": {
+      "bytes": 1067,
+      "sha256": "4a5a83939d987dbb3bdc8571e774bcbdd45563bb92813c21a801d13f20d088cf"
+    },
+    "SOURCE-SHA256SUMS": {
+      "bytes": 485,
+      "sha256": "54a73cb7d9c954be4ff1f60fa60175fab6fa23c8180a110f8441f378e0fad00a"
+    },
+    "build_review.sh": {
+      "bytes": 1905,
+      "sha256": "53b4ee3cc600424b62d059c813a1c06a6229301a3cf43f8c6fe5021b7c3a6563"
+    },
+    "compiler-version.txt": {
+      "bytes": 247,
+      "sha256": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55"
+    },
+    "host-tests.txt": {
+      "bytes": 715,
+      "sha256": "1016225f3684e1fe476d57d59c9139840d4fc6ba4a623b88392d8b9831a4e181"
+    },
+    "python-version.txt": {
+      "bytes": 14,
+      "sha256": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b"
+    },
+    "redirect_reply.c": {
+      "bytes": 1969,
+      "sha256": "7441884ba7ed0e9f262b57a086c829a3ca0a5079d393a233e4fe7a216eecbd09"
+    },
+    "redirect_reply.h": {
+      "bytes": 753,
+      "sha256": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa"
+    },
+    "redirect_reply.s": {
+      "bytes": 2056,
+      "sha256": "7f2c43c12125dab53d47250619c177ee8e3311a3327b5b71fe9f12859a040091"
+    },
+    "sdk_contract.c": {
+      "bytes": 1981,
+      "sha256": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb"
+    },
+    "sdk_contract.i": {
+      "bytes": 83608,
+      "sha256": "ca18326eb8e5b5509eaaad349b1759c142f822e56529762e8937037978b34e04"
+    },
+    "sdk_contract.s": {
+      "bytes": 1457,
+      "sha256": "adbeafd2ccc6d7b03698d68c758b715a52e48a77f3149902f391e23d7ebadf2c"
+    },
+    "test_reply.py": {
+      "bytes": 4469,
+      "sha256": "6d45f6e11062884992692cf92348ca2311b495f0ceb95cdcad09a80c3f93147b"
+    }
+  },
+  "ELF_or_target_executable_present": false,
+  "namespace_owner_or_backing_file_created": false,
+  "native_redirect_or_open_handle_survival_verified": false,
+  "HMI_integration_verified": false,
+  "live_CDS_or_RPM_verified": false,
+  "vehicle_exposure_ready": false
+}

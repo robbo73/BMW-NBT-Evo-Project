@@ -220,12 +220,21 @@
       "inline_repair_matches_repository_bytes": true,
       "warning_checks_weakened": false,
       "portable_builder_policy_or_tests_changed": false,
-      "corrected_QNX_build_verified": false,
+      "corrected_QNX_build_verified": true,
       "frozen_preparation": {
         "file": "nbt-lookup-reply-iov-fix-prep.tar.gz",
         "bytes": 6019,
         "sha256": "3abe4ef01622ecc0faea632763bf5f53cf79875354c90b44940da08a440950c6",
         "regular_files": 7
+      },
+      "verified_owner_followup": {
+        "archive": "nbt-lookup-reply-review.Ur799T.tar.gz",
+        "sha256": "85cf160f83d04b0ed0767e86b443d14185a6d53252cc9a5084c1df58edd79055",
+        "source_pins": 6,
+        "output_pins": 13,
+        "host_tests_passed": 9,
+        "SDK_compile_time_checks": 9,
+        "result_note": "2026-11-30-lookup-reply-ubuntu-results.md"
       }
     }
   }
