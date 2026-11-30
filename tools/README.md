@@ -227,3 +227,11 @@ namespace attachment, target execution or plugin operation. See the
 The [owner QNX output](../docs/2026-11-30-lookup-redirect-ubuntu-results.md)
 now passes hash, layout and assembly inspection; redirect runtime behavior
 remains untested.
+
+## Lookup reply prototype
+
+The [pure reply builder and request policy](lookup-reply-prototype/README.md)
+follow the [captured-libc protocol trace](../docs/2026-11-30-lookup-redirect-protocol-review.md).
+Nine host checks pass. The Ubuntu helper runs those tests and emits QNX
+assembly for the builder/SDK bindings. No namespace owner, backing-file
+creation, target executable or car operation is implemented.

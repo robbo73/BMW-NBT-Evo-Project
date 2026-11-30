@@ -65,3 +65,8 @@ The real XML proposal, plugin loading, HMI scan/recovery path and live CDS/RPM
 remain under the existing gates. No milestone-7 input changed. Raw SDK-derived
 preprocessed files remain private; Git contains only source helper files,
 this interpretation and [derived audit metadata](evidence/2026-11-30-lookup-redirect-ubuntu-audit.json).
+
+Follow-up: the [captured-libc protocol trace and pure prototype](2026-11-30-lookup-redirect-protocol-review.md)
+now check the selected link branch and pass nine host tests. Its SDK bindings
+are prepared for a new Ubuntu assembly-only review. Native redirect behavior
+and opened-file lifetime remain untested.
