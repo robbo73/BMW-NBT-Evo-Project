@@ -89,3 +89,22 @@ recovery, UI-ID and custom-library issues remain under the existing plan.
 Derived static/build metadata is in the
 [audit](evidence/2026-11-30-lookup-redirect-protocol-audit.json); original
 libc, disassembly and SDK-derived captures stay outside Git.
+
+## Owner build correction: explicit SETIOV header
+
+The first owner prototype build stopped at sdk_contract.c: the expansion of
+`_RESMGR_PTR` required SETIOV,
+which was not declared by that translation unit's selected includes.
+The host surrogate had supplied the macro separately from the captured
+SDK and therefore did not check this header dependency. This was an input
+integration defect; no target execution occurred.
+
+The corrected source explicitly includes sys/neutrino.h and requires
+SETIOV to be defined before the reply expression. The source manifest is
+updated; all warning/error settings stay enabled. Portable builder/policy
+code and tests are unchanged. An exact-source guarded repair is available
+for the already extracted Ubuntu folder, preserving the original source
+and source manifest. The corrected SDK source SHA-256 is
+`e3b9c13c87a0bb9ea02a58026049db526781c9ba494f4cfa8fa9b9363e944c01`.
+A successful fresh QNX build remains pending; the prior host syntax check
+must not be described as verification of the complete header include set.

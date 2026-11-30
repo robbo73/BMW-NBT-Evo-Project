@@ -190,6 +190,24 @@
       "sha256": "0cafeb2cf2bfc13fcde36f533bd4abd332e7579e4df6999205482a956bd38f6e",
       "regular_files": 7,
       "archive_source_bytes_match": true
+    },
+    "include_fix": {
+      "owner_QNX_build_error": "implicit declaration of SETIOV while compiling _RESMGR_PTR in sdk_contract.c",
+      "cause": "Missing explicit QNX header dependency; host surrogate had separately supplied macros",
+      "correction": "Include sys/neutrino.h explicitly and require SETIOV at preprocessing",
+      "previous_sdk_contract_sha256": "19099e9e20c909ac0cfacd8e0ff0a953eb3576b41b8e42280117c6f01c22ffe8",
+      "corrected_sdk_contract_sha256": "e3b9c13c87a0bb9ea02a58026049db526781c9ba494f4cfa8fa9b9363e944c01",
+      "inline_repair_reproduces_repository_bytes": true,
+      "portable_builder_or_policy_changed": false,
+      "warning_checks_weakened": false,
+      "corrected_QNX_build_verified": false,
+      "new_tests_run_for_header_only_fix": false,
+      "corrected_preparation": {
+        "file": "nbt-lookup-reply-include-fix-prep.tar.gz",
+        "bytes": 6074,
+        "sha256": "56d6b17549d1198e986613de4369a6ed6e752d2660078e30e638e3d0022136be",
+        "regular_files": 7
+      }
     }
   }
 }

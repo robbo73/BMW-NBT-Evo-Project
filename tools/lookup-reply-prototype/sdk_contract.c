@@ -4,6 +4,11 @@
 #include <sys/iofunc.h>
 #include <sys/dispatch.h>
 #include <sys/iomsg.h>
+#include <sys/neutrino.h>
+
+#ifndef SETIOV
+#error "SETIOV must be provided by the QNX headers before using _RESMGR_PTR"
+#endif
 
 #define CHECK(name, expression) typedef char name[(expression) ? 1 : -1]
 CHECK(header_size, sizeof(struct _io_connect_link_reply) == NBT_LOOKUP_HEADER_BYTES);
