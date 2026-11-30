@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline source preparation and Linux host fixtures; no QNX build, ARM execution or BMW connection",
+  "frozen_preparation": {
+    "file": "nbt-lookup-trial-prep.tar.gz",
+    "bytes": 21891,
+    "sha256": "687f7745d0374d7b5f28e287e80e8bc2b30e20987e3ce0281cdb99bf1a8b31eb",
+    "regular_files": 22,
+    "source_only": true,
+    "archive_and_repository_source_bytes_match": true
+  },
+  "host_suites": {
+    "reply-tests.txt": {
+      "passed": 9,
+      "seconds": 0.064,
+      "sha256": "9260c4920875bbe8680c249a45d879e629ec34f5e30b31f53b05fcad0ba9f699"
+    },
+    "trial-tests.txt": {
+      "passed": 22,
+      "seconds": 5.221,
+      "sha256": "8b8e833adb3bed288cadf5af8ba84ca663e1d663528e3370c2b77244adeb398b"
+    }
+  },
+  "host_total_passed": 31,
+  "host_skipped": 0,
+  "new_host_tests": {
+    "callback": 8,
+    "control_flow": 14
+  },
+  "host_standin_is_QNX_emulator": false,
+  "native_time_configuration": {
+    "parent_alarm_seconds": 25,
+    "helper_alarm_seconds": 15,
+    "lease_ms": 10000,
+    "absence_wait_ms": 1000
+  },
+  "native_command_modes": [
+    "default/help creates nothing",
+    "normal expiry test",
+    "forced helper-child death test"
+  ],
+  "signal_scope": "Only the single unreaped fork child; no CLI PID or HMI operations",
+  "namespace_owner_and_bounded_client_source_prepared": true,
+  "QNX_build_verified": false,
+  "native_redirect_or_handle_survival_verified": false,
+  "milestone_7_changed": false,
+  "vehicle_execution_package_supplied": false,
+  "live_CDS_or_RPM_verified": false,
+  "source_hashes": {
+    "PREPARATION.json": "26f407ca6d32af5e932e01ffca4d0af1f921f0a79f10a8c4a833b8a213e5bba9",
+    "README.md": "9e663f8b8c95e7c1a1c321bc6683bc306320f6c1e645d791cd9c6e0ebc451f66",
+    "SHA256SUMS": "512fcacab1b64dadd8ac86b131e32f6f9751b2decedb5e4cd79b2e54b5041465",
+    "tools/lookup-redirect-trial/README.md": "8966b6ebd63e5560021063ccfc7198f568866fc2241455bdb0faf952775cc2f3",
+    "tools/lookup-redirect-trial/SHA256SUMS": "2ee6eed4291d6e143117e03c88fe981071dd0e5c397ff5aafbf5466203e73d04",
+    "tools/lookup-redirect-trial/build_review.sh": "1ff28da484644e744fe75a43550fa602cc46a9ba95b9a316a732906fa9c6cb52",
+    "tools/lookup-redirect-trial/lookup_trial.c": "b885fe4fec3eb77a78b0e69e1ca991b61974229f73cc6f852a0dea2ccd77d49e",
+    "tools/lookup-redirect-trial/test_callbacks.py": "987276da12aa1f9939e7ffbe80259da2a35b13fe5f277e7d9e3d40d5454878f4",
+    "tools/lookup-redirect-trial/test_support/callback_probe.c": "872d140237d6e24869a7324db712f6c73f2e0ee678c427908ecd815b956c7f25",
+    "tools/lookup-redirect-trial/test_support/include/qnx_stub.h": "f70b88e629e3e729d871ad9c75c81417656bb6328555007c0344b3f494b8b171",
+    "tools/lookup-redirect-trial/test_support/include/sys/dispatch.h": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38",
+    "tools/lookup-redirect-trial/test_support/include/sys/iofunc.h": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38",
+    "tools/lookup-redirect-trial/test_support/include/sys/iomsg.h": "c11264620f9f848b17407b0831c61220090fc938986a99d076b5abd980836a38",
+    "tools/lookup-redirect-trial/test_support/wait_faults.c": "e77b9ee56629cb57637791724b58346530cce6b93a919019476765d41b0371b4",
+    "tools/lookup-redirect-trial/test_trial.py": "9b16f0735105c74ca93b2a24cf8ecaf96e3616fb871eaaf9b8a62b777add05ad",
+    "tools/lookup-reply-prototype/README.md": "7ece319c56ce6c43fb7d3e5224aa575b8428896c6464def7014a4020a94f6336",
+    "tools/lookup-reply-prototype/SHA256SUMS": "54a73cb7d9c954be4ff1f60fa60175fab6fa23c8180a110f8441f378e0fad00a",
+    "tools/lookup-reply-prototype/build_review.sh": "53b4ee3cc600424b62d059c813a1c06a6229301a3cf43f8c6fe5021b7c3a6563",
+    "tools/lookup-reply-prototype/redirect_reply.c": "7441884ba7ed0e9f262b57a086c829a3ca0a5079d393a233e4fe7a216eecbd09",
+    "tools/lookup-reply-prototype/redirect_reply.h": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa",
+    "tools/lookup-reply-prototype/sdk_contract.c": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb",
+    "tools/lookup-reply-prototype/test_reply.py": "6d45f6e11062884992692cf92348ca2311b495f0ceb95cdcad09a80c3f93147b"
+  }
+}

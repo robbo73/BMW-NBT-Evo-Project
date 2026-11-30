@@ -240,3 +240,13 @@ The [corrected owner reply build](../docs/2026-11-30-lookup-reply-ubuntu-results
 now passes all nine host tests and nine SDK compile-time checks; exact source
 pins and ARM IOV/status stores are verified. No repeat build is requested.
 Native redirect/lifetime behavior remains untested.
+
+## Isolated dummy lookup helper/client
+
+The [single-child trial preparation](lookup-redirect-trial/README.md) uses
+fixed dummy RAM and /dev names, a direct-file control, raw/unbuffered stdio
+handles and bounded normal/forced-death modes. Its frozen source passes
+31 host checks including ownership and blocked-output cases. The Linux
+stand-in is not a QNX redirect. The owner script only cross-builds/captures
+metadata; no target execution, HMI operation or milestone-7 change occurs.
+See the [scope and remaining gates](../docs/2026-11-30-lookup-trial-preparation.md).
