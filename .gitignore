@@ -1,0 +1,3 @@
+# Local Python caches are never review evidence or source artifacts.
+__pycache__/
+*.py[cod]

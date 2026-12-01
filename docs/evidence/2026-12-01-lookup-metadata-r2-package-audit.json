@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "scope": "Fresh-extracted metadata revision-2 Chromebook package; offline only",
+  "archive": {
+    "file": "nbt-lookup-metadata-r2-ready.tar.gz",
+    "bytes": 29104,
+    "sha256": "886344d2440d85967557ad2163ea823fa80ffe5e28cb04f0c57feb36a3951b54",
+    "ordinary_files": 9,
+    "directories": 2,
+    "unsafe_or_linked_members": false,
+    "ARM_local_execute_bits": false
+  },
+  "fresh_check_local_passed": true,
+  "client_host_tests": 25,
+  "unchanged_reviewed_assessor_host_tests": 13,
+  "total_passed": 38,
+  "skips": 0,
+  "binary_and_gate_match_reviewed_owner_bytes": true,
+  "native_metadata_or_RPM_verified": false,
+  "ARM_execution": false,
+  "vehicle_connection": false,
+  "GitHub_push": false
+}

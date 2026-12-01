@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-01",
+  "scope": "Captured car libc static allocation path; no ARM execution or library loading",
+  "libc_sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf",
+  "instruction_checks": [
+    {
+      "address": "0x320ac",
+      "mnemonic": "ldr",
+      "operands": "ip, [r6, #4]"
+    },
+    {
+      "address": "0x320b4",
+      "mnemonic": "cmp",
+      "operands": "ip, #1"
+    },
+    {
+      "address": "0x320b8",
+      "mnemonic": "movlo",
+      "operands": "ip, #1"
+    },
+    {
+      "address": "0x320bc",
+      "mnemonic": "str",
+      "operands": "ip, [r4, #4]"
+    },
+    {
+      "address": "0x320c0",
+      "mnemonic": "ldr",
+      "operands": "lr, [r6, #8]"
+    },
+    {
+      "address": "0x320c4",
+      "mnemonic": "cmp",
+      "operands": "lr, r3"
+    },
+    {
+      "address": "0x320c8",
+      "mnemonic": "movhs",
+      "operands": "r3, lr"
+    },
+    {
+      "address": "0x320cc",
+      "mnemonic": "str",
+      "operands": "r3, [r4, #8]"
+    },
+    {
+      "address": "0x320d0",
+      "mnemonic": "add",
+      "operands": "r3, r3, #0x5c"
+    },
+    {
+      "address": "0x320d4",
+      "mnemonic": "add",
+      "operands": "r3, r3, ip, lsl #3"
+    },
+    {
+      "address": "0x320d8",
+      "mnemonic": "str",
+      "operands": "r3, [r4, #0xc]"
+    },
+    {
+      "address": "0x320dc",
+      "mnemonic": "bl",
+      "operands": "#0x1453c"
+    },
+    {
+      "address": "0x305c8",
+      "mnemonic": "ldr",
+      "operands": "r7, [r1, #0xc]"
+    },
+    {
+      "address": "0x30600",
+      "mnemonic": "cmp",
+      "operands": "ip, r7"
+    },
+    {
+      "address": "0x30604",
+      "mnemonic": "strhs",
+      "operands": "ip, [r4, #0x20]"
+    },
+    {
+      "address": "0x30608",
+      "mnemonic": "strlo",
+      "operands": "r7, [r4, #0x20]"
+    },
+    {
+      "address": "0x30748",
+      "mnemonic": "ldr",
+      "operands": "r1, [r4, #0x20]"
+    },
+    {
+      "address": "0x3074c",
+      "mnemonic": "bl",
+      "operands": "#0x14500"
+    },
+    {
+      "address": "0x30780",
+      "mnemonic": "ldr",
+      "operands": "r3, [r4, #4]"
+    },
+    {
+      "address": "0x30784",
+      "mnemonic": "lsl",
+      "operands": "r3, r3, #3"
+    },
+    {
+      "address": "0x30788",
+      "mnemonic": "add",
+      "operands": "r2, r3, #0x54"
+    },
+    {
+      "address": "0x3078c",
+      "mnemonic": "add",
+      "operands": "r2, r5, r2"
+    },
+    {
+      "address": "0x30790",
+      "mnemonic": "str",
+      "operands": "r2, [r5, #0x34]"
+    },
+    {
+      "address": "0x30794",
+      "mnemonic": "ldr",
+      "operands": "r2, [r4, #0x20]"
+    },
+    {
+      "address": "0x30798",
+      "mnemonic": "sub",
+      "operands": "r2, r2, #0x54"
+    },
+    {
+      "address": "0x3079c",
+      "mnemonic": "rsb",
+      "operands": "r3, r3, r2"
+    },
+    {
+      "address": "0x307a0",
+      "mnemonic": "str",
+      "operands": "r3, [r5, #0x44]"
+    }
+  ],
+  "instruction_check_count": 27,
+  "resolved_PLT_symbols": [
+    {
+      "PLT": "0x1453c",
+      "GOT_slot": "0x75ee0",
+      "symbol": "_dispatch_attach"
+    },
+    {
+      "PLT": "0x14500",
+      "GOT_slot": "0x75ecc",
+      "symbol": "calloc"
+    }
+  ],
+  "resource_configuration": {
+    "requested_msg_max_size": 2048,
+    "nparts_max": 1
+  },
+  "selected_path_arithmetic": {
+    "allocation_formula": "requested + 0x5c + nparts*8",
+    "allocation_bytes": 2148,
+    "message_start_offset": "0x54 + nparts*8",
+    "context_capacity_formula": "allocation - 0x54 - nparts*8",
+    "context_capacity_bytes": 2056
+  },
+  "matches_original_native_snapshot": true,
+  "limitations": [
+    "Dispatcher may choose larger allocation if other attached handlers require it; current trial uses its own dispatcher",
+    "Does not establish metadata forwarding or HMI integration",
+    "No permission to accept arbitrary capacities or variable-length requests is inferred"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-30",
+  "scope": "Synthetic Linux header-forwarding reproduction; no QNX or BMW execution",
+  "owner_pasted_failure_sha256": "69b5d7fb4da5e330fd45da17459d96ad6f4fa4bc30019309506ee924231d9bd9",
+  "owner_reported_host_passed": 68,
+  "owner_reported_host_failed": 2,
+  "owner_target_build_reached": false,
+  "header_forwarder_reproduction": {
+    "original": {
+      "exit": 0,
+      "fault_marker_present": false,
+      "metadata_stop_present": false,
+      "candidate_present": true
+    },
+    "corrected": {
+      "exit": 1,
+      "fault_marker_present": true,
+      "metadata_stop_present": true,
+      "candidate_present": false
+    }
+  },
+  "native_source_and_headers_unchanged": {
+    "tools/lookup-metadata-trial/metadata_trial.c": "b808e1327f5477e05b6b102b6a19691a90841c81f5e9eb8ee545c2aa3cd047b3",
+    "tools/lookup-metadata-trial/metadata_reply.c": "baa313b0843fcf575c03b73d2f8a6dd2aa8a99fdd7f07f4bd24915c63222dbe7",
+    "tools/lookup-metadata-trial/metadata_reply.h": "eda30577174ab1aee83b602b1b0f268bee5af1d37976e2bffbd55b728b2836fe",
+    "tools/lookup-reply-prototype/redirect_reply.c": "4c5b96613419c93529678039a084346127c97fa7af4331aae7de8f4d07b54da0",
+    "tools/lookup-reply-prototype/redirect_reply.h": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa",
+    "tools/lookup-reply-prototype/sdk_contract.c": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb",
+    "tools/lookup-stat-prototype/stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "tools/lookup-stat-prototype/stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "tools/lookup-stat-frame/stat_frame.c": "9997874d15f0849c5a62375321adc51c1f5b78c2068587932cde55f35c7f02e5",
+    "tools/lookup-stat-frame/stat_frame.h": "5d6ae3d8e5357a9a5364585785c96a241b9483b0dbed0bd1d025745e4672f573",
+    "tools/lookup-stat-frame/sdk_contract.c": "14c33e99a1346347940af39abd9372f9188926162a221060a842fe3748be33b8"
+  },
+  "exact_owner_glibc_symbol_path_observed": false,
+  "new_total_host_cases": 71,
+  "no_BMW_connection_or_ARM_execution": true,
+  "github_push_performed": false
+}

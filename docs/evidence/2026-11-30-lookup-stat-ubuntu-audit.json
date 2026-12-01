@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline review of original owner stat-policy host tests and QNX assembly; no native execution",
+  "archive": {
+    "file": "nbt-lookup-stat-review.4DnGJK.tar.gz",
+    "bytes": 46661,
+    "sha256": "ebd2a83db14813853d95cbd9530949f6d6c58c11a4df39cdc13f7ee16132a76d",
+    "ordinary_files": 17,
+    "directories": 1,
+    "unexpected_members_or_links": false
+  },
+  "source_pins": {
+    "README.md": "e38d83ea6a4e06771172e8b45ea7a74f085984a0bc880938c48df9de4414cde4",
+    "DESIGN.md": "af484c524e8b5cc8fd38aced49a8538460d0e2167244cff447e36687544aa12d",
+    "PREPARATION.json": "b1635ff4da8b14b21f96ab59ae0d469d5bae089b5a0032c6c6bc981b077bb7f5",
+    "stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "sdk_contract.c": "fc08787dd9e7e08fdbb2e46cde713cd53d1ef1619e5f67d82dcbb14f60ed38c0",
+    "test_policy.py": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b",
+    "build_review.sh": "f9620515618a43ec252bde3ae9aa9a71a3951e40c48478fe4c235d374c6aa463"
+  },
+  "output_pins": {
+    "README.md": "e38d83ea6a4e06771172e8b45ea7a74f085984a0bc880938c48df9de4414cde4",
+    "DESIGN.md": "af484c524e8b5cc8fd38aced49a8538460d0e2167244cff447e36687544aa12d",
+    "PREPARATION.json": "b1635ff4da8b14b21f96ab59ae0d469d5bae089b5a0032c6c6bc981b077bb7f5",
+    "stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "sdk_contract.c": "fc08787dd9e7e08fdbb2e46cde713cd53d1ef1619e5f67d82dcbb14f60ed38c0",
+    "test_policy.py": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b",
+    "build_review.sh": "f9620515618a43ec252bde3ae9aa9a71a3951e40c48478fe4c235d374c6aa463",
+    "SOURCE-SHA256SUMS": "85c3235a17c471e8e92f114af85c61330af04d3514474d2a264add1b4476cde6",
+    "python-version.txt": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b",
+    "host-tests.txt": "0a8f3e7a72539025d70698e9edc82e8ce769b04bb43685cc1c5c0d105c2c55bf",
+    "compiler-version.txt": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55",
+    "stat_policy.s": "c6cc92037c433ff9dffdf8caa9b1939c7a4067736d7c896260aaca42a5a9571f",
+    "sdk_contract.s": "ee390754d37f88f9e13427a71131e8a4c8970b0db8873db150668a7e2df7dc3e",
+    "sdk_contract.i": "55fa5c6a14ea99483b3957cc2b113ee116b8f6951da9794ed1181bba61d052c6",
+    "sdk_contract.macros.txt": "47e9a915287f66400189870d7d1fb7584708c8065f5b7ff1fd49453d82df7e95"
+  },
+  "all_hashes_match": true,
+  "all_source_bytes_match_frozen_preparation_and_repository": true,
+  "host_tests": {
+    "passed": 12,
+    "skipped": 0,
+    "seconds": 0.032,
+    "names_match_source": true
+  },
+  "python": "3.8.10",
+  "compiler": "arm-unknown-nto-qnx6.5.0eabi-gcc (GCC) 4.9.4",
+  "SDK_compile_time_checks": 14,
+  "SDK_constants": [
+    260,
+    8,
+    0,
+    2,
+    4,
+    1,
+    2,
+    40,
+    38,
+    8,
+    32768,
+    2048,
+    128,
+    2176
+  ],
+  "typed_stat_example": {
+    "bytes": 8,
+    "hex": "0401080000000000"
+  },
+  "policy_assembly_checks": {
+    "target": "ARMv7-a / vfpv3",
+    "function_calls": 0,
+    "subtype_exactly": 1,
+    "flags_exactly": "0x880",
+    "eflag_extra_type_zero_and_extra_length_eight": true,
+    "path_length_checked_before_path_byte": true,
+    "tail_length_checked_before_tail_bytes": true,
+    "operation_reads_bytewise_offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "input_buffer_writes": false
+  },
+  "files": {
+    "SOURCE-SHA256SUMS": {
+      "bytes": 639,
+      "sha256": "85c3235a17c471e8e92f114af85c61330af04d3514474d2a264add1b4476cde6"
+    },
+    "sdk_contract.macros.txt": {
+      "bytes": 68633,
+      "sha256": "47e9a915287f66400189870d7d1fb7584708c8065f5b7ff1fd49453d82df7e95"
+    },
+    "PREPARATION.json": {
+      "bytes": 717,
+      "sha256": "b1635ff4da8b14b21f96ab59ae0d469d5bae089b5a0032c6c6bc981b077bb7f5"
+    },
+    "compiler-version.txt": {
+      "bytes": 247,
+      "sha256": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55"
+    },
+    "stat_policy.c": {
+      "bytes": 1210,
+      "sha256": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30"
+    },
+    "sdk_contract.i": {
+      "bytes": 94074,
+      "sha256": "55fa5c6a14ea99483b3957cc2b113ee116b8f6951da9794ed1181bba61d052c6"
+    },
+    "host-tests.txt": {
+      "bytes": 929,
+      "sha256": "0a8f3e7a72539025d70698e9edc82e8ce769b04bb43685cc1c5c0d105c2c55bf"
+    },
+    "python-version.txt": {
+      "bytes": 14,
+      "sha256": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b"
+    },
+    "sdk_contract.c": {
+      "bytes": 1599,
+      "sha256": "fc08787dd9e7e08fdbb2e46cde713cd53d1ef1619e5f67d82dcbb14f60ed38c0"
+    },
+    "stat_policy.s": {
+      "bytes": 1670,
+      "sha256": "c6cc92037c433ff9dffdf8caa9b1939c7a4067736d7c896260aaca42a5a9571f"
+    },
+    "README.md": {
+      "bytes": 2922,
+      "sha256": "e38d83ea6a4e06771172e8b45ea7a74f085984a0bc880938c48df9de4414cde4"
+    },
+    "test_policy.py": {
+      "bytes": 4875,
+      "sha256": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b"
+    },
+    "stat_policy.h": {
+      "bytes": 699,
+      "sha256": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92"
+    },
+    "sdk_contract.s": {
+      "bytes": 775,
+      "sha256": "ee390754d37f88f9e13427a71131e8a4c8970b0db8873db150668a7e2df7dc3e"
+    },
+    "SHA256SUMS": {
+      "bytes": 1308,
+      "sha256": "75de3171285332f4e6d3582efe017a5943e5146c7c857ea9047d88ba816435d5"
+    },
+    "build_review.sh": {
+      "bytes": 2079,
+      "sha256": "f9620515618a43ec252bde3ae9aa9a71a3951e40c48478fe4c235d374c6aa463"
+    },
+    "DESIGN.md": {
+      "bytes": 3419,
+      "sha256": "af484c524e8b5cc8fd38aced49a8538460d0e2167244cff447e36687544aa12d"
+    }
+  },
+  "target_ELF_present": false,
+  "ARM_or_QNX_library_execution_by_review": false,
+  "complete_message_framing_implemented": false,
+  "native_stat_through_redirect_verified": false,
+  "HMI_integration_or_live_RPM_verified": false,
+  "milestone_7_or_proven_lookup_binary_changed": false,
+  "private_SDK_outputs_kept_outside_git": true,
+  "github_push_performed": false
+}

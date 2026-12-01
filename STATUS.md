@@ -1,4 +1,6 @@
-# Project status — 30 November 2026
+# Project status — 1 December 2026
+
+For the latest consolidated handover, see [1 December checkpoint](docs/2026-12-01-checkpoint.md).
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
 in normal use. **Live RPM has not been demonstrated.**
@@ -33,7 +35,8 @@ is not a completed mechanism.
 | Native managed-record baseline | Uploaded original reports verified against terminal results: empty manager vector, 18 reads / 1024 bytes. Fingerprints/manager checks passed; nonempty record layout and lifecycle remain untested | [Vehicle baseline](docs/2026-11-30-managed-record-vehicle-baseline.md) |
 | Lookup-only redirect interface | Uploaded QNX GCC 4.9.4 capture verified: source/output hashes, 12 compile-time checks and 27 ARM constants agree. Redirect protocol/runtime remain unverified; no executable | [Ubuntu results](docs/2026-11-30-lookup-redirect-ubuntu-results.md) |
 | Lookup reply protocol / pure prototype | Captured libc: 25 instruction sites and three call relocations checked. Corrected owner build verified: six source pins, 13 output hashes, nine host tests and nine SDK compile-time checks pass. ARM assembly confirms direct IOV stores with no SETIOV dependency. Namespace owner, backing file and runtime lifetime behavior are not implemented | [Owner build](docs/2026-11-30-lookup-reply-ubuntu-results.md), [protocol](docs/2026-11-30-lookup-redirect-protocol-review.md) |
-| Isolated dummy lookup helper/client | Revision-1 owner build verified historically; external review found invalid srcmsglen bound, combined-operation forwarding and callback-output coupling. Revision-2 owner build verified: all 44 host tests pass; ARM corrections, libc-only dependencies and 57 strong import names checked. Native redirect/handle survival untested | [Revision-2 build](docs/2026-11-30-lookup-trial-r2-ubuntu-results.md), [Review/fixes](docs/2026-11-30-lookup-trial-review-followup.md), [historical build](docs/2026-11-30-lookup-trial-ubuntu-results.md) |
+| Isolated dummy lookup helper/client | Revision-1 owner build verified historically; external review found invalid srcmsglen bound, combined-operation forwarding and callback-output coupling. Revision-2 owner build verified. Native normal expiry passed in 10117 ms: new open ENOENT, both held raw/unbuffered stdio handles still read/seek/close, exact cleanup and program/SSH 0; original capture reassesses ACCEPT. Forced death untested | [Vehicle result](docs/2026-11-30-lookup-redirect-vehicle-results.md), [Revision-2 build](docs/2026-11-30-lookup-trial-r2-ubuntu-results.md), [Review/fixes](docs/2026-11-30-lookup-trial-review-followup.md), [historical build](docs/2026-11-30-lookup-trial-ubuntu-results.md) |
+| Dummy metadata revision 2 | New clean capture accepted in 10119 ms; original four files verified, including zero-byte stderr. Unchanged gate/client reproduce ACCEPT; metadata identity, helper expiry, new open/stat ENOENT, held raw/unbuffered access and exact cleanup pass. Earlier captures remain REJECT; no HMI/RPM proof | [Accepted capture](docs/2026-12-01-lookup-metadata-auth-vehicle-results.md), [prior qualified record](docs/2026-12-01-lookup-metadata-r2-vehicle-results.md) |
 | Native creation / XML-only control | 37 static instruction checks find no mismatch in the selected existing factory/constructor call contract. Exact `{xmlOnly}` branch bypasses custom library loading; owner local review output now verified byte-for-byte against frozen output. No vehicle staging/trial | [Owner review](docs/2026-11-30-xml-only-ubuntu-review-results.md), [contract/preparation](docs/2026-11-30-native-host-contract-and-xml-only-review.md) |
 | Runtime-binding observer | First owner terminal-pasted native snapshot completed: 27 slots / seven storage words, 78 reads / 808 bytes. GNU stream references/COPY and HMI allocation targets observed; nine PLT targets remain. Both original JSON files verified against the terminal report; initialization order and plugin stability unverified | [Vehicle snapshot](docs/2026-11-30-runtime-binding-vehicle-results.md), [Ubuntu preparation](docs/2026-11-27-runtime-binding-ubuntu-results.md) |
 | Earlier native framework/probe crashes | Core establishes mixed C++ stream destruction fault. Eight captured libraries now close the focused dependency graph: BMWOTFapi requires QNX libecpp; named imports are covered. Actual bindings, initialization context and unit restarts remain unresolved | [Runtime-library review](docs/2026-11-27-runtime-libraries-review.md), [core checkpoint](docs/2026-11-17-checkpoint.md) |
@@ -58,9 +61,33 @@ is not a completed mechanism.
    [runtime-context investigation](docs/2026-11-26-runtime-context-review.md),
    with the [eight-library collection and dependency audit now complete](docs/2026-11-27-runtime-libraries-review.md). The [Python binding observer](docs/2026-11-27-runtime-binding-observer-preparation.md) now passes the [verified owner Ubuntu check](docs/2026-11-27-runtime-binding-ubuntu-results.md); selected [vehicle bindings are now observed](docs/2026-11-30-runtime-binding-vehicle-results.md), while initialization order and plugin execution remain open. No repeat inert rehearsal
    or milestone-7 edit is required now.
-2. Continue the unresolved runtime/restart investigation before any HMI load.
-   The [native contract/XML-only review](docs/2026-11-30-native-host-contract-and-xml-only-review.md) identifies a stock-base control that avoids a custom shared library. The [owner local assembly](docs/2026-11-30-xml-only-ubuntu-review-results.md) is now verified; no existing source or binary change is requested. The [plan and managed-record observer](docs/2026-11-30-managed-record-observer-preparation.md) now pass the [verified owner Ubuntu review](docs/2026-11-30-xml-plan-ubuntu-results.md), and the [first native empty-manager baseline](docs/2026-11-30-managed-record-vehicle-baseline.md) now completed, with both original JSON files verified against the terminal results. Nonempty record type/layout checks remain untested. Actual exposure remains gated by stable opened-file lifetime and established scan/recovery behavior. A [focused lookup-redirect SDK capture](docs/2026-11-30-lookup-redirect-sdk-preparation.md) now passes the [verified owner QNX capture](docs/2026-11-30-lookup-redirect-ubuntu-results.md); the [captured-client protocol review and pure reply prototype](docs/2026-11-30-lookup-redirect-protocol-review.md) now pass 25 instruction checks and nine host tests. The [corrected owner host/SDK build](docs/2026-11-30-lookup-reply-ubuntu-results.md) now passes; no repeat is needed. The [isolated helper/client preparation](docs/2026-11-30-lookup-trial-preparation.md) now passes 31 host checks. The [revision-1 owner build](docs/2026-11-30-lookup-trial-ubuntu-results.md) passed, then [external review and captured-libc checks](docs/2026-11-30-lookup-trial-review-followup.md) identified three corrections. The [revision-2 owner QNX build/import review](docs/2026-11-30-lookup-trial-r2-ubuntu-results.md) now passes: all 44 host checks, exact source/output pins and compiled corrections are verified. No repeat build is needed. Next prepare pinned RAM copy/help checks and a capture of the first normal-expiry dummy trial. The old executable is superseded for a vehicle trial. Native redirect/lifetime remains untested; no vehicle execution package is supplied.
-   Endpoint expiry is a discovery constraint, not a crash fix or an unload.
+2. Continue the unresolved runtime/restart and XML-only admission review
+   offline before any HMI load. The [1 December consolidated handover](docs/2026-12-01-checkpoint.md)
+   links all findings since the last GitHub update. The [XML-only native contract](docs/2026-11-30-native-host-contract-and-xml-only-review.md),
+   [owner payload review](docs/2026-11-30-xml-only-ubuntu-review-results.md) and
+   [empty native managed-record baseline](docs/2026-11-30-managed-record-vehicle-baseline.md)
+   remain supporting evidence; nonempty record layout, admission, a supported
+   scan trigger and recovery are not verified.
+
+   The [ordinary-open lookup control](docs/2026-11-30-lookup-redirect-vehicle-results.md)
+   now has verified original-file ACCEPT in 10117 ms. The separate
+   [metadata correction and owner build](docs/2026-12-01-lookup-metadata-capacity-ubuntu-results.md)
+   verify the bounded 2056-byte context cap, exact 56-byte frame, all 77 owner
+   host checks and 27 SDK assertions. The [clean metadata capture](docs/2026-12-01-lookup-metadata-auth-vehicle-results.md)
+   now has four original files verified and unchanged gate/client ACCEPT in
+   10119 ms: stat identity, helper expiry/reaping, new open/stat ENOENT, held
+   raw/unbuffered access and exact cleanup. Program/SSH both 0; stderr empty.
+   The earlier capacity refusal and authentication-contaminated capture remain
+   REJECT as distinct historical records.
+
+   The [client-only authentication update](docs/2026-12-01-lookup-metadata-auth-client.md)
+   limits each SSH connection to one password attempt without filtering stderr;
+   native binary/assessor bytes are unchanged and the owner Chromebook passed
+   all 44 offline checks. No repeat of the accepted controls or Ubuntu rebuild
+   is requested. Review the remaining XML/resource admission, supported
+   scan/trigger and recovery gates offline. Forced-death/emergency paths and
+   HMI behavior remain unverified. Endpoint expiry is a discovery constraint,
+   not a crash fix or an unload.
 3. Consider a separate bounded stock-screen observation after fingerprints,
    offsets and the script are reviewed. Valid power/torque proxies would
    support those channels, not prove that only an RPM bind is missing.

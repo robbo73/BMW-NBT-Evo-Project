@@ -7,7 +7,26 @@ For the concise verified/offline/unverified table and current priorities, see **
 
 ## Current status
 
-**Vehicle library-loading tests and HMI activation are paused following observed head-unit restarts.** Continue with offline investigation on Ubuntu.
+**Live B58 RPM has not been demonstrated. Vehicle library-loading tests and HMI activation remain paused following observed head-unit restarts.**
+
+The [1 December handover](docs/2026-12-01-checkpoint.md) consolidates the findings
+since the previous GitHub update. Two separate C-only dummy controls now have
+verified accepted original captures: ordinary-open lookup expiry on 30 November
+(10117 ms), and metadata plus held-file access on 1 December (10119 ms).
+The metadata correction accounts for QNX reporting a 2056-byte context capacity
+from a requested size of 2048. A client-only authentication update limits each
+SSH connection to one password attempt while retaining strict stderr checks.
+Earlier rejected captures remain unchanged.
+
+The final [metadata vehicle result](docs/2026-12-01-lookup-metadata-auth-vehicle-results.md)
+verifies stat identity, refusal of new open/stat after normal helper expiry,
+continued access through held raw/unbuffered-stdio handles and exact cleanup.
+These are dummy-file results; they do not validate XML parsing, HMI creation,
+CDS callbacks, forced-death recovery or RPM. Next work is offline review of
+resource admission, discovery/scan triggering and recovery using the captured
+files; no repeat of these successful dummy controls is needed.
+
+## Earlier investigation and context
 
 - QNX SSH access and external Python identification/VIN requests to the NBT Evo diagnostic service have been demonstrated. Direct DME communication remains unverified.
 - The QNX ARM plugin builds with the GCC 4.9.4 Docker image. Source fixes remove the unsupported exception relocation, make system logging optional and remove two unused `<iostream>` includes. The 17 November rebuild removes both stream-initialization imports without adding required imports.
@@ -27,7 +46,7 @@ A [separate larger-body preparation](docs/2026-11-25-larger-body-preparation.md)
 
 The [26 November open-handle expiry assessment](docs/2026-11-26-open-handle-expiry-assessment.md) reviews the owner-supplied Claude proposal against the tested source. It accepts a separate raw-descriptor reader with release after confirmed provider exit, while tightening readiness, signal races, deadlines, output capture and verdicts. The owner subsequently passed all 22 host checks and cross-built the separate reader; its [ELF/import/SDK/control-flow review](docs/2026-11-26-open-handle-reader-build-review.md) passes. The later C supervisor and frozen bundle now pass the [native normal-expiry trial](docs/2026-11-26-held-expiry-vehicle-results.md): a held raw descriptor fails read/seek promptly after confirmed provider exit, and fixture cleanup and status-plus-assessor acceptance pass.
 
-See the [17 November checkpoint and handover](docs/2026-11-17-checkpoint.md) for the current evidence, candidate fingerprints and where to resume. Source changes are preserved as [reviewable patches](patches/README.md).
+See the [1 December checkpoint](docs/2026-12-01-checkpoint.md) for the current handover; the [17 November checkpoint](docs/2026-11-17-checkpoint.md) preserves the earlier candidate and crash context. Source changes are preserved as [reviewable patches](patches/README.md).
 
 The [16 November checkpoint](docs/2026-11-16-checkpoint.md), [15 November checkpoint](docs/2026-11-15-checkpoint.md), [vehicle preflight](docs/2026-11-15-vehicle-preflight.md) and staging-only helper are historical records. Their vehicle activation plans are superseded by the current pause. The [tools guide](tools/README.md) also documents the guarded source-cleanup helper already used on Ubuntu.
 
@@ -73,11 +92,11 @@ The [XML-only observation/recovery plan](docs/2026-11-30-xml-only-observation-re
 - **NBT Evo** is the native QNX 6.5.0 ARM target, using BMW RHMI for the screen and CDS as the candidate telemetry route. `HmiMain3D` runs on `hu-omap`: two Cortex-A15 cores, approximately 1.5 GHz, 4 GB RAM. The `hu-jacinto` SSH node has a Cortex-A8 and 256 MB RAM; it is separate from the HMI host.
 - **Chromebook** provides SSH access after Bavarian activation. Access survives closing Bavarian but needs activation again after the car's shutdown/sleep cycle. **Windows** holds the earlier Python ENET diagnostic scripts and transfers files to Ubuntu.
 
-This repository currently preserves documentation and patches. The complete modified source, Docker image, BMW libraries and candidate package are held separately; this checkout alone cannot reproduce the build.
+This repository preserves documentation, patches, and source/tests for the isolated review tools. The complete modified milestone-7 application, QNX SDK/Docker image, BMW libraries and candidate binaries are held separately; this checkout alone cannot reproduce the full native application build.
 
 ## Next milestone
 
-1. Continue on Ubuntu with the captured core and libraries: investigate the real HMI's runtime binding/initialization context and plugin-discovery behavior. The stream cleanup is verified statically; no further rebuild is needed to validate those two source edits.
+1. Review the remaining XML/resource admission, supported scan/trigger and recovery paths offline. The accepted dummy lookup/metadata controls close only the tested normal-expiry file-access questions; they do not establish an HMI exposure mechanism.
 2. Establish a reviewed HMI initialization and recovery procedure after assessing the unresolved runtime failure. Do not use another standalone car probe to validate the cleanup.
 3. Verify genuine changing `engine.RPMSpeed` payloads against the instrument cluster, then add an RPM screen and validate operation without external adapters.
 4. Expand to other signals and Even Realities G2 only after the native RPM feed works reliably.

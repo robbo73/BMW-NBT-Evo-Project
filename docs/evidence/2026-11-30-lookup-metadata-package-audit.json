@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "scope": "Fresh extracted Chromebook package; offline only",
+  "archive": {
+    "file": "nbt-lookup-metadata-ready.tar.gz",
+    "bytes": 28079,
+    "sha256": "0ded8679330e02ee254e103edd2e863ec47bc7f5b4a22ac06b1193933927e3e2",
+    "ordinary_files": 9,
+    "directories": 2
+  },
+  "client_tests_passed": 23,
+  "unchanged_assessor_tests_passed": 11,
+  "skips": 0,
+  "ARM_execution": false,
+  "vehicle_connection": false,
+  "github_push": false,
+  "native_metadata_or_RPM_verified": false
+}

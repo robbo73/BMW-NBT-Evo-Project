@@ -167,3 +167,35 @@ its profile/tests and the unchanged cache-reader dependency/tests. The host
 runner verifies pins, runs synthetic tests and writes a labelled local
 review archive. It has no real SSH or activation operation. No new QNX
 compile or change to milestone-7 is needed for this preparation.
+
+## Follow-up after the normal-expiry lookup trial
+
+The [original native dummy capture](2026-11-30-lookup-redirect-vehicle-results.md)
+now verifies ordinary backing-file access through held raw/unbuffered stdio
+handles after normal lookup-helper expiry. Forced death and emergency paths
+remain unverified, so the broader lifetime gate is not closed. The
+[metadata/scan follow-up](2026-11-30-xml-discovery-metadata-followup.md)
+also confirms that HMI stat uses a separate combined request profile, which
+the proven OPEN-only helper refuses. A bounded pure stat policy is prepared
+for Ubuntu SDK assembly review; complete-message framing and native metadata
+behavior are not implemented. The internal addPlugins scan path has no
+established supported external trigger. Exposure/activation stays paused.
+
+
+## 1 December follow-up: accepted metadata control
+
+The [new clean revision-2 capture](2026-12-01-lookup-metadata-auth-vehicle-results.md)
+now verifies the normal-expiry dummy stat/open/held-file/cleanup controls with
+all four original files and unchanged strict gate/client ACCEPT. The first
+capacity refusal and the later authentication-contaminated capture remain
+REJECT. The [bounded correction and owner build](2026-12-01-lookup-metadata-capacity-ubuntu-results.md)
+validate the 2056-byte context cap; the resource request remains 2048 and the
+complete metadata frame remains exactly 56 bytes.
+
+This supplies the tested normal-path metadata and opened-file lifetime
+evidence. It does not establish directory enumeration, manifest/resource
+parsing, a supported external scan trigger, forced provider death, guard
+recovery or safe HMI loading. The historical preliminary statements above
+about an unimplemented stat parser describe the earlier 30 November step;
+its implementation and qualified native result are now recorded separately.
+No exposure/activation command or further dummy rerun follows from this result.

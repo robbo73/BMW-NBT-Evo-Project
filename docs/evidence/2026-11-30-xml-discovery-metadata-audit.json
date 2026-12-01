@@ -1,0 +1,253 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline static scan/metadata follow-up; no native execution",
+  "inputs": {
+    "HmiMain3D-car": {
+      "bytes": 58795504,
+      "sha256": "027cf939eb503cb55048fba575b4155d28acfaec62020d40d6ea1caa3204b8cf"
+    },
+    "libc.so.3": {
+      "bytes": 490310,
+      "sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf"
+    }
+  },
+  "instruction_assertions": 34,
+  "instructions": [
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439c2c",
+      "mnemonic": "bl",
+      "operands": "#0x24f7718"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439c34",
+      "mnemonic": "bne",
+      "operands": "#0x2439dd8"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439c3c",
+      "mnemonic": "and",
+      "operands": "r3, r3, #0xf000"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439c40",
+      "mnemonic": "cmp",
+      "operands": "r3, #0x4000"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439678",
+      "mnemonic": "bl",
+      "operands": "#0x24f7718"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x24396b4",
+      "mnemonic": "bne",
+      "operands": "#0x24397f4"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x100e308",
+      "mnemonic": "bl",
+      "operands": "#0x2439f5c"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439f68",
+      "mnemonic": "b",
+      "operands": "#0x2439ee0"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x2439f1c",
+      "mnemonic": "bl",
+      "operands": "#0x2439860"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x100e944",
+      "mnemonic": "bl",
+      "operands": "#0x2439860"
+    },
+    {
+      "module": "HmiMain3D",
+      "address": "0x100e940",
+      "mnemonic": "mov",
+      "operands": "r2, #0"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d7c",
+      "mnemonic": "mov",
+      "operands": "r2, #0"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d80",
+      "mnemonic": "b",
+      "operands": "#0x19d10"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d20",
+      "mnemonic": "mov",
+      "operands": "r1, r2"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d24",
+      "mnemonic": "mov",
+      "operands": "r2, #0x880"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d2c",
+      "mnemonic": "mov",
+      "operands": "ip, #0x104"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d34",
+      "mnemonic": "strh",
+      "operands": "ip, [sp, #0x18]"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d28",
+      "mnemonic": "mov",
+      "operands": "lr, #8"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d3c",
+      "mnemonic": "mov",
+      "operands": "ip, #0"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d4c",
+      "mnemonic": "str",
+      "operands": "ip, [sp, #0x1c]"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d50",
+      "mnemonic": "str",
+      "operands": "lr, [sp, #8]"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d58",
+      "mnemonic": "strh",
+      "operands": "lr, [sp, #0x1a]"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x19d60",
+      "mnemonic": "bl",
+      "operands": "#0x148b4"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x60b58",
+      "mnemonic": "mov",
+      "operands": "lr, #1"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x60b5c",
+      "mnemonic": "str",
+      "operands": "lr, [sp, #4]"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x60b6c",
+      "mnemonic": "mov",
+      "operands": "ip, #0"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x60b7c",
+      "mnemonic": "str",
+      "operands": "ip, [sp, #0xc]"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x60b9c",
+      "mnemonic": "bl",
+      "operands": "#0x14530"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x61af0",
+      "mnemonic": "add",
+      "operands": "r2, sb, #1"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x61af4",
+      "mnemonic": "bic",
+      "operands": "r3, sb, #0x2000"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x61af8",
+      "mnemonic": "and",
+      "operands": "r1, r1, #3"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x61afc",
+      "mnemonic": "bic",
+      "operands": "r3, r3, #3"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x61b00",
+      "mnemonic": "and",
+      "operands": "r2, r1, r2"
+    },
+    {
+      "module": "libc.so.3",
+      "address": "0x61b04",
+      "mnemonic": "orr",
+      "operands": "r2, r2, r3"
+    }
+  ],
+  "relocation_resolved_calls": [
+    {
+      "PLT": "0x148b4",
+      "slot": "0x76008",
+      "symbol": "_connect_combine"
+    },
+    {
+      "PLT": "0x14530",
+      "slot": "0x75edc",
+      "symbol": "_connect"
+    }
+  ],
+  "scan_path": [
+    "0x100e308 -> 0x2439f5c",
+    "0x2439f68 -> 0x2439ee0",
+    "0x2439f1c -> 0x2439860"
+  ],
+  "additional_internal_addPlugins_path": "0x100e8e0 -> 0x2439860 at 0x100e944",
+  "addPlugins_diagnostic_string_verified": true,
+  "supported_external_scan_or_HMI_restart_trigger_established": false,
+  "stat_constructor": {
+    "subtype": 1,
+    "operation_type": "0x104",
+    "operation_bytes": 8,
+    "operation_reserved_word": 0,
+    "input_flags": "0x880",
+    "requested_access": 0
+  },
+  "ordinary_open_policy_left_unchanged": true,
+  "complete_stat_message_framing_implemented": false,
+  "native_stat_through_redirect_verified": false,
+  "HMI_or_RPM_verified": false
+}

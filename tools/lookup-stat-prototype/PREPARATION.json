@@ -1,0 +1,14 @@
+{
+  "name": "nbt-lookup-stat-prep",
+  "date": "2026-11-30",
+  "scope": "Pure field/stat-tail policy and SDK assembly only; no complete-message parser or target executable",
+  "original_hmi_sha256": "027cf939eb503cb55048fba575b4155d28acfaec62020d40d6ea1caa3204b8cf",
+  "car_libc_sha256": "7d1199d75bd1187dc3e1842fa89320e9eb82d7215ccf4ce251edcf033cf46baf",
+  "prior_normal_expiry_executable_unchanged": "3ab588a80bb6db5b197b9b4af29d03d3933adf16ce88e094904726ee39073fe6",
+  "host_checks": 12,
+  "SDK_compile_time_checks": 14,
+  "new_QNX_compile_verified": false,
+  "no_BMW_connection_or_ARM_execution": true,
+  "native_metadata_or_XML_or_RPM_verified": false,
+  "github_update": "local until end-of-day consolidation"
+}

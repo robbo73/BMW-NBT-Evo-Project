@@ -1,0 +1,26 @@
+{
+  "file": "nbt-lookup-stat-prep.tar.gz",
+  "bytes": 7664,
+  "sha256": "3f782cac8395ae18227c083ace998e4a98b6ad42a17dafc7735553442f3883f7",
+  "ordinary_files": 9,
+  "directories": 1,
+  "all_source_bytes_match": true,
+  "source_only_no_target_ELF": true,
+  "frozen_source_pins": {
+    "README.md": "e38d83ea6a4e06771172e8b45ea7a74f085984a0bc880938c48df9de4414cde4",
+    "DESIGN.md": "af484c524e8b5cc8fd38aced49a8538460d0e2167244cff447e36687544aa12d",
+    "PREPARATION.json": "b1635ff4da8b14b21f96ab59ae0d469d5bae089b5a0032c6c6bc981b077bb7f5",
+    "stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "sdk_contract.c": "fc08787dd9e7e08fdbb2e46cde713cd53d1ef1619e5f67d82dcbb14f60ed38c0",
+    "test_policy.py": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b",
+    "build_review.sh": "f9620515618a43ec252bde3ae9aa9a71a3951e40c48478fe4c235d374c6aa463"
+  },
+  "host_checks_from_fresh_archive": {
+    "passed": 12,
+    "skipped": 0,
+    "seconds": 0.046
+  },
+  "build_script_bash_syntax_checked": true,
+  "owner_QNX_assembly_review_pending": true
+}

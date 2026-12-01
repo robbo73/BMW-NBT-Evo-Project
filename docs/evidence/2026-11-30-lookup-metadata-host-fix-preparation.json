@@ -1,0 +1,65 @@
+{
+  "file": "nbt-lookup-metadata-host-fix-prep.tar.gz",
+  "bytes": 32554,
+  "sha256": "210e10996ed32fced5e3a513a3aea9ecca0eed96bea17a04b5a72c838cd5dc8b",
+  "ordinary_files": 34,
+  "directories": 9,
+  "source_pins": 33,
+  "all_frozen_bytes_match": true,
+  "source_only_no_target_ELF": true,
+  "frozen_source_pins": {
+    "PREPARATION.json": "1445e177c7c9104549b9f8c5c5783b853a3861df73dabb86f41564e3956e7fb8",
+    "README.md": "0cd454c04dc392b3b1b322a27a7c8cf8ddb1fae39f3d9ced645c31641d272c89",
+    "tools/lookup-metadata-trial/README.md": "95133b7b8945d54811a63134c4ce52f23708c1e3cb107fa14759f9d4e0976f11",
+    "tools/lookup-metadata-trial/assess_metadata.py": "3b6ad12fe41ba28bb5653e75291e3705c7d343c4fe9fac35c8b44a799133fb1c",
+    "tools/lookup-metadata-trial/build_review.sh": "ed9cefa50c8f7702ea2e58dc14e9d1ea70f4331a95dc0ef66bdf69a4bc12ee84",
+    "tools/lookup-metadata-trial/metadata_reply.c": "baa313b0843fcf575c03b73d2f8a6dd2aa8a99fdd7f07f4bd24915c63222dbe7",
+    "tools/lookup-metadata-trial/metadata_reply.h": "eda30577174ab1aee83b602b1b0f268bee5af1d37976e2bffbd55b728b2836fe",
+    "tools/lookup-metadata-trial/metadata_trial.c": "b808e1327f5477e05b6b102b6a19691a90841c81f5e9eb8ee545c2aa3cd047b3",
+    "tools/lookup-metadata-trial/test_assess_metadata.py": "88e00b12cd0df8793adf7c82871c680e50eeefcdd1520918630498bb14bcc8aa",
+    "tools/lookup-metadata-trial/test_callbacks.py": "2516699ca33fe205324f5e207946eb580d6722804c99965d3e4b938710208c10",
+    "tools/lookup-metadata-trial/test_reply.py": "b7b430380d93761000ba8e8584346cdb854a21c08de63428b44e08c6d04a8e8f",
+    "tools/lookup-metadata-trial/test_support/callback_probe.c": "ca048209da69bde3e0e2533fcce6fab548e85f55e9b8086cb8b0df2187346ca9",
+    "tools/lookup-metadata-trial/test_support/host_trial.c": "3c0c95593257cb4451df81bbd3f848bdbf1b11f341eaf97a8004b16ab9804728",
+    "tools/lookup-metadata-trial/test_support/include/qnx_stub.h": "f70b88e629e3e729d871ad9c75c81417656bb6328555007c0344b3f494b8b171",
+    "tools/lookup-metadata-trial/test_support/include/sys/dispatch.h": "96a49dea1764a3d590b48cc75ec23b40480ccbc735eaddbf3046a18dd60ae160",
+    "tools/lookup-metadata-trial/test_support/include/sys/iofunc.h": "96a49dea1764a3d590b48cc75ec23b40480ccbc735eaddbf3046a18dd60ae160",
+    "tools/lookup-metadata-trial/test_support/include/sys/iomsg.h": "96a49dea1764a3d590b48cc75ec23b40480ccbc735eaddbf3046a18dd60ae160",
+    "tools/lookup-metadata-trial/test_support/include/sys/neutrino.h": "96a49dea1764a3d590b48cc75ec23b40480ccbc735eaddbf3046a18dd60ae160",
+    "tools/lookup-metadata-trial/test_support/include/sys/resmgr.h": "96a49dea1764a3d590b48cc75ec23b40480ccbc735eaddbf3046a18dd60ae160",
+    "tools/lookup-metadata-trial/test_support/stat_forward.c": "de9b7fc154c53c18547f6bb281e6e0b0402061b570e26f5a415951041e582386",
+    "tools/lookup-metadata-trial/test_support/stat_forward.h": "efa1f235f843a92c7fb0a7530068c198ea9c64c1de0e9dbe08ffddd57ec5ce45",
+    "tools/lookup-metadata-trial/test_support/wait_faults.c": "be3d82fb3353a9f0b5afc2a7809dd40ba151c4c7c1c51787b62b2df517cc51da",
+    "tools/lookup-metadata-trial/test_trial.py": "92198f297e330d129bc3633dcc4b01374d896ce42028db9624616eb5251d26cd",
+    "tools/lookup-reply-prototype/redirect_reply.c": "4c5b96613419c93529678039a084346127c97fa7af4331aae7de8f4d07b54da0",
+    "tools/lookup-reply-prototype/redirect_reply.h": "bee0bc48e9404a0484a91656c9ef0ec10f6a66292c31edff0c42d28f3d4805aa",
+    "tools/lookup-reply-prototype/sdk_contract.c": "2e16800687ccbe97cd36308a80e2bd86be9ef7b0b65a441f944e3b0505eafefb",
+    "tools/lookup-stat-frame/sdk_contract.c": "14c33e99a1346347940af39abd9372f9188926162a221060a842fe3748be33b8",
+    "tools/lookup-stat-frame/stat_frame.c": "9997874d15f0849c5a62375321adc51c1f5b78c2068587932cde55f35c7f02e5",
+    "tools/lookup-stat-frame/stat_frame.h": "5d6ae3d8e5357a9a5364585785c96a241b9483b0dbed0bd1d025745e4672f573",
+    "tools/lookup-stat-frame/test_frame.py": "d204c35d745a9c4db6c6d432b66403a7b1670b6551815a4177d280b5536105c5",
+    "tools/lookup-stat-prototype/stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "tools/lookup-stat-prototype/stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "tools/lookup-stat-prototype/test_policy.py": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b"
+  },
+  "fresh_archive_host_suites": {
+    "operation_policy": {
+      "passed": 12,
+      "skipped": 0,
+      "seconds": 0.052
+    },
+    "frame_context": {
+      "passed": 17,
+      "skipped": 0,
+      "seconds": 0.077
+    },
+    "metadata_integration": {
+      "passed": 42,
+      "skipped": 0,
+      "seconds": 5.737
+    }
+  },
+  "host_total_passed": 71,
+  "build_script_bash_syntax_checked": true,
+  "owner_corrected_QNX_build_pending": true
+}

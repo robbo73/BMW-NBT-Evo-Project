@@ -1,0 +1,14 @@
+{
+  "evidence": "Owner terminal-pasted first metadata frame, original capture not yet uploaded",
+  "frame_bytes": 56,
+  "reported_receive_capacity": 2056,
+  "requested_receive_size_in_source": 2048,
+  "unchanged_host_policy_actual_capacity": 7,
+  "unchanged_host_policy_counterfactual_capacity_2048": 0,
+  "connect_type": 256,
+  "subtype": 1,
+  "flags": 2176,
+  "stat_tail_hex": "0401080000000000",
+  "native_metadata_forwarding_verified": false,
+  "source_or_target_modified": false
+}

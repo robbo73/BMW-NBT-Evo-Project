@@ -1,0 +1,74 @@
+{
+  "archive": {
+    "file": "nbt-metadata-r2-results-djpx6iil.tar.gz",
+    "bytes": 1248,
+    "sha256": "a25a65774789021fbd9df30145939a0ba26ab8b9d7bba733687ec713c3a0a4de",
+    "ordinary_files": 4,
+    "directories": 1,
+    "unexpected_members_or_links": false
+  },
+  "files": {
+    "result.json": {
+      "bytes": 784,
+      "sha256": "06ed487e55abbc61a1d72823d322e9cd9586d03d2313efa446da629c1e4ed76c"
+    },
+    "capture.log": {
+      "bytes": 935,
+      "sha256": "0ddc69c3513d073c7ea1191c0298a4511289e088d34fc1910ef30690e38b5287"
+    },
+    "ssh.stdout.raw": {
+      "bytes": 970,
+      "sha256": "fc1942d601425fbb0cf0b398b80a55062e6f634c6e76f4cbaa2b481678e2a370"
+    },
+    "ssh.stderr.raw": {
+      "bytes": 76,
+      "sha256": "90fb271d1e76bc7e1d689f3f1d606d84419efa7725da7f51e3838319a84d9671"
+    }
+  },
+  "all_saved_raw_hashes_and_lengths_match": true,
+  "stdout_exactly_body_plus_exit_trailer": true,
+  "date": "2026-12-01",
+  "scope": "Exact original capture review: native records examined; capture acceptance unchanged",
+  "started_utc": "2026-11-30T21:42:26.475243+00:00",
+  "started_Sydney": "2026-12-01 08:42:26 AEDT",
+  "unchanged_gate_sha256": "c87037dd9b9e4cf9eee230fa21df4edbeb2716cb1534cb4cc218be2b892bad6a",
+  "actual_stderr_supplied_to_unchanged_gate": true,
+  "actual_capture_assessment": {
+    "decision": "REJECT",
+    "reasons": [
+      "Separate byte streams and empty stderr required"
+    ],
+    "scope": "native lookup-metadata-2 normal expiry only",
+    "live_RPM_or_HMI_verified": false
+  },
+  "original_capture_decision_unchanged": "REJECT",
+  "original_files_redacted_or_modified": false,
+  "program_status": 0,
+  "SSH_status": 0,
+  "shell_exit_trailer_agrees": true,
+  "stderr_exactly_two_authentication_retry_messages": true,
+  "stderr_bytes": 76,
+  "separate_native_record_review": {
+    "all_13_ordered_records_match_reviewed_profile": true,
+    "parent_pid": 18665588,
+    "provider_pid": 18669685,
+    "elapsed_ms": 10021,
+    "capacity": 2056,
+    "first_stat_frame_bytes": 56,
+    "first_stat_frame_header_and_tail_match": true,
+    "accepted_lookups": 3,
+    "open_lookups": 2,
+    "stat_lookups": 1,
+    "refused_lookups": 0,
+    "metadata_before_identity_reported": true,
+    "new_open_and_stat_after_expiry_ENOENT_reported": true,
+    "held_raw_and_unbuffered_stdio_586_read_seek_close_reported": true,
+    "exact_cleanup_reported": true,
+    "counts_are_not_descriptor_identity_proof": true,
+    "this_record_review_is_not_capture_ACCEPT": true
+  },
+  "new_BMW_execution_or_rerun": false,
+  "native_source_or_assessor_changed": false,
+  "GitHub_push": false,
+  "HMI_integration_or_RPM_verified": false
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-01",
+  "scope": "Python/OpenSSH capture-client update only; fresh-extraction offline verification",
+  "client_revision": "metadata-capture-auth-1",
+  "archive": {
+    "file": "nbt-lookup-metadata-auth-ready.tar.gz",
+    "bytes": 30563,
+    "sha256": "837adae9c6b79122bbb55dd8b1b2d6d952e28d59f302e6ae6468f81a65e06209",
+    "ordinary_files": 9,
+    "directories": 2,
+    "links_or_ELF_execution": false
+  },
+  "client_tests_passed": 31,
+  "unchanged_assessor_tests_passed": 13,
+  "total_passed": 44,
+  "skips": 0,
+  "real_OpenSSH_G_config_check_without_connection": true,
+  "maximum_password_prompts_per_connection": 1,
+  "preferred_authentication_methods": [
+    "password"
+  ],
+  "connection_attempts": 1,
+  "multiplexing": false,
+  "SSH_status_retained_without_program_trailer": true,
+  "no_automatic_retry": true,
+  "native_binary_gate_tests_and_owner_audit_byte_identical": true,
+  "old_rejected_capture_not_modified_or_reclassified": true,
+  "stderr_never_suppressed_or_filtered": true,
+  "new_native_build_or_execution": false,
+  "BMW_connection": false,
+  "GitHub_push": false
+}

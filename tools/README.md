@@ -239,7 +239,7 @@ creation, target executable or car operation is implemented.
 The [corrected owner reply build](../docs/2026-11-30-lookup-reply-ubuntu-results.md)
 now passes all nine host tests and nine SDK compile-time checks; exact source
 pins and ARM IOV/status stores are verified. No repeat build is requested.
-Native redirect/lifetime behavior remains untested.
+Native normal-expiry redirect/held-file behavior is now recorded in the [ordinary-open vehicle result](../docs/2026-11-30-lookup-redirect-vehicle-results.md); the pure prototype itself still creates no namespace.
 
 ## Isolated dummy lookup helper/client
 
@@ -261,3 +261,33 @@ no srcmsglen dependency, ordinary readonly OPEN only, no callback stdout,
 and a provisional result with a strict exit/stream/record gate. All 44 host
 checks pass; a new QNX build/import review is pending. The old executable
 is superseded for a vehicle trial.
+
+
+## Current lookup and metadata results — 1 December
+
+The [revision-2 ordinary-open owner build](../docs/2026-11-30-lookup-trial-r2-ubuntu-results.md)
+subsequently passed review, then the [original native capture](../docs/2026-11-30-lookup-redirect-vehicle-results.md)
+passed strict reassessment in 10117 ms. Its [capture client](lookup-trial-client/README.md)
+is preserved as the older separate control; no repeat is requested.
+
+The [stat operation policy](lookup-stat-prototype/README.md) and
+[complete-frame/SDK wrapper](lookup-stat-frame/README.md) feed the separate
+[dummy metadata trial](lookup-metadata-trial/README.md). The first native
+request exposed the 2048-versus-2056 context-capacity assumption. The
+[bounded revision-2 correction and owner build](../docs/2026-12-01-lookup-metadata-capacity-ubuntu-results.md)
+now pass all 77 host checks and compiled/import review. The exact frame is
+still 56 bytes, with unchanged operation/identity/lifecycle requirements.
+
+The [authentication-updated client](lookup-metadata-client/README.md) has
+31 host checks and uses the unchanged 13-test assessor (44 combined). It
+limits each SSH connection to one password prompt without filtering stderr.
+The [new accepted native capture](../docs/2026-12-01-lookup-metadata-auth-vehicle-results.md)
+now passes original-file verification in 10119 ms, including zero-byte stderr.
+Both previous rejected captures are retained as distinct evidence. The pure
+host tests do not themselves validate QNX or establish live RPM.
+
+No QNX ELF, SDK output, BMW library or raw vehicle capture is published in
+these source directories. A frozen ready package requires the separately
+reviewed owner binary and audit; this checkout is not an installer for HMI.
+Actual HMI/CDS/RPM work remains paused pending the remaining gates in
+[STATUS.md](../STATUS.md). No successful dummy control needs repeating.

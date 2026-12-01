@@ -1,0 +1,244 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline owner complete-stat-frame host/assembly review; no native execution",
+  "archive": {
+    "file": "nbt-lookup-stat-frame-review.RzPQ3W.tar.gz",
+    "bytes": 44875,
+    "sha256": "5290d8a2c8271c9ee8270c9f42c95c1ad6d573dd8fff027ce99ecdf2047d7d2f",
+    "ordinary_files": 22,
+    "directories": 5,
+    "unexpected_members_or_links": false
+  },
+  "source_pins": {
+    "PREPARATION.json": "a98de9691a94c741d887d876acb50e81705c4192f7602590a8b35f00f813ac34",
+    "README.md": "684c66eca87c401adb5d72a750e1077674e94a09fae93cfe810862dff96d31a8",
+    "tools/lookup-stat-frame/README.md": "b447703062e9bf2f9a7966580d665938d8acf97c065aba3267fa3e6a78c116f3",
+    "tools/lookup-stat-frame/build_review.sh": "97aaa25cb36bc9c38be1c12cde96c92d1f1fb9242f3b705a84f52c31f9a0cc8e",
+    "tools/lookup-stat-frame/sdk_contract.c": "14c33e99a1346347940af39abd9372f9188926162a221060a842fe3748be33b8",
+    "tools/lookup-stat-frame/stat_frame.c": "9997874d15f0849c5a62375321adc51c1f5b78c2068587932cde55f35c7f02e5",
+    "tools/lookup-stat-frame/stat_frame.h": "5d6ae3d8e5357a9a5364585785c96a241b9483b0dbed0bd1d025745e4672f573",
+    "tools/lookup-stat-frame/test_frame.py": "d204c35d745a9c4db6c6d432b66403a7b1670b6551815a4177d280b5536105c5",
+    "tools/lookup-stat-prototype/stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "tools/lookup-stat-prototype/stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "tools/lookup-stat-prototype/test_policy.py": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b"
+  },
+  "output_pins": {
+    "PREPARATION.json": "a98de9691a94c741d887d876acb50e81705c4192f7602590a8b35f00f813ac34",
+    "README.md": "684c66eca87c401adb5d72a750e1077674e94a09fae93cfe810862dff96d31a8",
+    "SOURCE-SHA256SUMS": "7cd3e383cfaeddca722aef2052463bba66b656aad39f4dac39cbee8a1f5b5278",
+    "build-qnx/sdk_contract.i": "dd6c6013cbf7294d0bbb5d86230e27fe2bdeb29ee9c63e380741f5be67d36eab",
+    "build-qnx/sdk_contract.macros.txt": "a44896b21cdaa12e31afa64b7710ebc1e1720bf67a340772b5b7af8956beac34",
+    "build-qnx/sdk_contract.s": "250acfa7426f913ac279e74f074941def69c3e14ce427d73361941092c9732a2",
+    "build-qnx/stat_frame.s": "8a06a14af1ea59a69e2aedea6ad612d17a67e28bdeff9f6a96ecdf0313aceb47",
+    "build-qnx/stat_policy.s": "c6cc92037c433ff9dffdf8caa9b1939c7a4067736d7c896260aaca42a5a9571f",
+    "compiler-version.txt": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55",
+    "lookup-stat-frame-tests.txt": "023e502e36213f8a5589fc4ee963b5136a9bda6c6454f7f0c960b3e70f364d7d",
+    "lookup-stat-prototype-tests.txt": "ccbbc51b4c671c70c0800b488be817b168a6c0ba06c890cb5a2f3d99b0cd6701",
+    "python-version.txt": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b",
+    "tools/lookup-stat-frame/README.md": "b447703062e9bf2f9a7966580d665938d8acf97c065aba3267fa3e6a78c116f3",
+    "tools/lookup-stat-frame/build_review.sh": "97aaa25cb36bc9c38be1c12cde96c92d1f1fb9242f3b705a84f52c31f9a0cc8e",
+    "tools/lookup-stat-frame/sdk_contract.c": "14c33e99a1346347940af39abd9372f9188926162a221060a842fe3748be33b8",
+    "tools/lookup-stat-frame/stat_frame.c": "9997874d15f0849c5a62375321adc51c1f5b78c2068587932cde55f35c7f02e5",
+    "tools/lookup-stat-frame/stat_frame.h": "5d6ae3d8e5357a9a5364585785c96a241b9483b0dbed0bd1d025745e4672f573",
+    "tools/lookup-stat-frame/test_frame.py": "d204c35d745a9c4db6c6d432b66403a7b1670b6551815a4177d280b5536105c5",
+    "tools/lookup-stat-prototype/stat_policy.c": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30",
+    "tools/lookup-stat-prototype/stat_policy.h": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92",
+    "tools/lookup-stat-prototype/test_policy.py": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b"
+  },
+  "all_hashes_match": true,
+  "source_bytes_match_frozen_preparation_and_repository": true,
+  "host_suites": {
+    "lookup-stat-prototype": {
+      "passed": 12,
+      "seconds": 0.034,
+      "skipped": 0,
+      "names_match_pinned_source": true
+    },
+    "lookup-stat-frame": {
+      "passed": 17,
+      "seconds": 0.047,
+      "skipped": 0,
+      "names_match_pinned_source": true
+    }
+  },
+  "host_total_passed": 29,
+  "python": "3.8.10",
+  "compiler": "arm-unknown-nto-qnx6.5.0eabi-gcc (GCC) 4.9.4",
+  "SDK_compile_time_checks": 23,
+  "SDK_constant_words": [
+    4,
+    0,
+    2,
+    4,
+    20,
+    24,
+    28,
+    30,
+    32,
+    34,
+    36,
+    37,
+    38,
+    40,
+    256,
+    260,
+    8,
+    1,
+    8,
+    32,
+    52,
+    68,
+    76
+  ],
+  "assembly_checks": {
+    "capacity_null_and_exact_copied_size_checks_precede_header_loads": true,
+    "complete_copied_bytes": 56,
+    "capacity_must_exceed_copied_bytes": true,
+    "capacity_limit": 2048,
+    "header_read_offsets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "path_pointer_offset": 40,
+    "operation_pointer_offset": 48,
+    "operation_bytes": 8,
+    "policy_call_targets": [
+      "nbt_stat_policy"
+    ],
+    "input_buffer_writes": false,
+    "SDK_wrapper_context_offsets": {
+      "received_msglen": 32,
+      "message_pointer": 52,
+      "capacity": 68,
+      "offset": 76
+    },
+    "SDK_wrapper_srcmsglen_dependency": false,
+    "SDK_wrapper_null_guard": true,
+    "context_pointer_offset_and_negative_count_checks": true,
+    "tail_policy_assembly_byte_identical_to_previous_owner_review": true
+  },
+  "files": {
+    "SOURCE-SHA256SUMS": {
+      "bytes": 1105,
+      "sha256": "7cd3e383cfaeddca722aef2052463bba66b656aad39f4dac39cbee8a1f5b5278"
+    },
+    "PREPARATION.json": {
+      "bytes": 759,
+      "sha256": "a98de9691a94c741d887d876acb50e81705c4192f7602590a8b35f00f813ac34"
+    },
+    "tools/lookup-stat-frame/stat_frame.h": {
+      "bytes": 735,
+      "sha256": "5d6ae3d8e5357a9a5364585785c96a241b9483b0dbed0bd1d025745e4672f573"
+    },
+    "tools/lookup-stat-frame/stat_frame.c": {
+      "bytes": 2145,
+      "sha256": "9997874d15f0849c5a62375321adc51c1f5b78c2068587932cde55f35c7f02e5"
+    },
+    "tools/lookup-stat-frame/test_frame.py": {
+      "bytes": 7397,
+      "sha256": "d204c35d745a9c4db6c6d432b66403a7b1670b6551815a4177d280b5536105c5"
+    },
+    "tools/lookup-stat-frame/sdk_contract.c": {
+      "bytes": 2999,
+      "sha256": "14c33e99a1346347940af39abd9372f9188926162a221060a842fe3748be33b8"
+    },
+    "tools/lookup-stat-frame/README.md": {
+      "bytes": 3935,
+      "sha256": "b447703062e9bf2f9a7966580d665938d8acf97c065aba3267fa3e6a78c116f3"
+    },
+    "tools/lookup-stat-frame/build_review.sh": {
+      "bytes": 2671,
+      "sha256": "97aaa25cb36bc9c38be1c12cde96c92d1f1fb9242f3b705a84f52c31f9a0cc8e"
+    },
+    "tools/lookup-stat-prototype/stat_policy.c": {
+      "bytes": 1210,
+      "sha256": "e239360ae5e66852a6736d2ebbf9d4d3deb7127706700aa7c82bc46514afab30"
+    },
+    "tools/lookup-stat-prototype/test_policy.py": {
+      "bytes": 4875,
+      "sha256": "11c47092d141bce57b9111a115ebf0c337859af96adb68b0d529d1963d7daf3b"
+    },
+    "tools/lookup-stat-prototype/stat_policy.h": {
+      "bytes": 699,
+      "sha256": "8e8f1d5810e961672544dbe38bec16c943d2b00b7edd7f8b89b079882ba10e92"
+    },
+    "compiler-version.txt": {
+      "bytes": 247,
+      "sha256": "3880a9760aca57eb5e4d6664429d39e190ffb63f159578cddd5f2fe33b517b55"
+    },
+    "python-version.txt": {
+      "bytes": 14,
+      "sha256": "1768b773a9f4cf27074d0947ae9522c8b945e47a260081b46cddd5dcadd14a9b"
+    },
+    "README.md": {
+      "bytes": 500,
+      "sha256": "684c66eca87c401adb5d72a750e1077674e94a09fae93cfe810862dff96d31a8"
+    },
+    "build-qnx/sdk_contract.macros.txt": {
+      "bytes": 56119,
+      "sha256": "a44896b21cdaa12e31afa64b7710ebc1e1720bf67a340772b5b7af8956beac34"
+    },
+    "build-qnx/sdk_contract.i": {
+      "bytes": 85745,
+      "sha256": "dd6c6013cbf7294d0bbb5d86230e27fe2bdeb29ee9c63e380741f5be67d36eab"
+    },
+    "build-qnx/stat_frame.s": {
+      "bytes": 3256,
+      "sha256": "8a06a14af1ea59a69e2aedea6ad612d17a67e28bdeff9f6a96ecdf0313aceb47"
+    },
+    "build-qnx/stat_policy.s": {
+      "bytes": 1670,
+      "sha256": "c6cc92037c433ff9dffdf8caa9b1939c7a4067736d7c896260aaca42a5a9571f"
+    },
+    "build-qnx/sdk_contract.s": {
+      "bytes": 1214,
+      "sha256": "250acfa7426f913ac279e74f074941def69c3e14ce427d73361941092c9732a2"
+    },
+    "lookup-stat-prototype-tests.txt": {
+      "bytes": 965,
+      "sha256": "ccbbc51b4c671c70c0800b488be817b168a6c0ba06c890cb5a2f3d99b0cd6701"
+    },
+    "SHA256SUMS": {
+      "bytes": 2014,
+      "sha256": "90d899868f049a1ed0ee09b091f4f775532632ecfd0a2658c3f0b38a11bf1392"
+    },
+    "lookup-stat-frame-tests.txt": {
+      "bytes": 1338,
+      "sha256": "023e502e36213f8a5589fc4ee963b5136a9bda6c6454f7f0c960b3e70f364d7d"
+    }
+  },
+  "target_ELF_present": false,
+  "no_ARM_or_QNX_library_execution_by_review": true,
+  "actual_native_stat_frame_observed": false,
+  "native_metadata_forwarding_verified": false,
+  "HMI_integration_or_live_RPM_verified": false,
+  "milestone_7_or_proven_lookup_binary_changed": false,
+  "SDK_raw_outputs_kept_outside_git": true,
+  "github_push_performed": false
+}

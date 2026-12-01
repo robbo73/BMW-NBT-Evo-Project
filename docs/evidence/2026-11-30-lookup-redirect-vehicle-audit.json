@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-30",
+  "scope": "Offline reassessment of original owner native normal-expiry capture; no new vehicle execution",
+  "archive": {
+    "file": "nbt-lookup-vehicle-results.tar.gz",
+    "bytes": 1141,
+    "sha256": "b09d0ebafcbd9b66f09b4d6f532f7c991b3fda8172ed496f43215fd664c2d0d2",
+    "ordinary_files": 4,
+    "directories": 1,
+    "unexpected_members_or_links": false
+  },
+  "files": {
+    "result.json": {
+      "bytes": 922,
+      "sha256": "200e9e0a25ba9f6874e22a21d5901ae3bfe0a88b43aa1afc4ceb3e24425f42be"
+    },
+    "capture.log": {
+      "bytes": 648,
+      "sha256": "ae40c540405ce90c7ee264aab750399cb6f6f65133f3add26dc3ed71bd177424"
+    },
+    "ssh.stdout.raw": {
+      "bytes": 681,
+      "sha256": "f136068ab598424640d1ac6e1d8d32de10816bebb06f9ad972582a533c2211bd"
+    },
+    "ssh.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "metadata_and_terminal_report_agree": true,
+  "raw_stream_hashes_and_counts_match": true,
+  "exact_capture_body_and_single_status_trailer_match": true,
+  "gate_sha256": "29af31854adc95550287c5da99580c1f4e5ccb645079e495ee6f8874fd64c7ee",
+  "client_sha256": "cc1b87136a48988ab377972798f08551116e7fdfc89504499f6208ed703cab75",
+  "gate_and_client_match_delivered_package": true,
+  "offline_client_reassessment": {
+    "decision": "ACCEPT",
+    "reasons": [],
+    "scope": "native lookup-dummy-2 normal expiry only",
+    "native_RPM_or_HMI_verified": false,
+    "parent_pid": 15294581,
+    "provider_pid": 15298678,
+    "elapsed_ms": 10117,
+    "accepted_lookups": 2,
+    "exactly_two_lookups_observed": true,
+    "lookup_count_is_not_descriptor_identity_proof": true,
+    "program_exit": 0,
+    "ssh_exit": 0,
+    "transport_status_agrees": true
+  },
+  "offline_direct_gate_reassessment": {
+    "decision": "ACCEPT",
+    "reasons": [],
+    "scope": "native lookup-dummy-2 normal expiry only",
+    "native_RPM_or_HMI_verified": false,
+    "parent_pid": 15294581,
+    "provider_pid": 15298678,
+    "elapsed_ms": 10117,
+    "accepted_lookups": 2,
+    "exactly_two_lookups_observed": true,
+    "lookup_count_is_not_descriptor_identity_proof": true
+  },
+  "shell_program_status_from_raw_trailer": 0,
+  "ssh_status_recorded_by_owner_client": 0,
+  "new_vehicle_connection_or_ARM_execution_by_review": false,
+  "vehicle_observation": {
+    "started_utc": "2026-11-30T05:49:16.847107+00:00",
+    "elapsed_ms": 10117,
+    "body_bytes": 586,
+    "accepted_lookups": 2,
+    "refused_lookups": 0,
+    "last_policy": 0,
+    "last_subtype": 2,
+    "last_flags": 1,
+    "last_msglen": 41,
+    "helper_normal_exit": 0,
+    "new_open_errno_after_exit": 2,
+    "raw_seek_read_close_after_exit_passed": true,
+    "unbuffered_stdio_seek_tell_read_close_after_exit_passed": true,
+    "stdio_tell_after_exit": 586,
+    "exact_owned_backing_cleanup_passed": true
+  },
+  "forced_death_and_emergency_signal_paths_verified": false,
+  "XML_or_HMI_integration_verified": false,
+  "earlier_restart_cause_resolved": false,
+  "live_CDS_or_RPM_verified": false,
+  "raw_vehicle_files_kept_outside_git": true
+}

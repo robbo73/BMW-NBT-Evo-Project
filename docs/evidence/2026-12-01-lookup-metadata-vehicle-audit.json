@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-01",
+  "scope": "Original uploaded failed metadata trial capture; offline reassessment",
+  "archive": {
+    "file": "nbt-metadata-results-e81mne8b.tar.gz",
+    "bytes": 1040,
+    "sha256": "1c6f96ba269a792cb1bada94cdb5b82125da53a0fd0331af999f21ff11278895",
+    "ordinary_files": 4,
+    "directories": 1,
+    "unsafe_or_linked_members": false
+  },
+  "files": {
+    "capture.log": {
+      "bytes": 560,
+      "sha256": "0811834ca1adfbb07112ee6318a1216f0e554b517698e2d66620db612101f5ca"
+    },
+    "result.json": {
+      "bytes": 774,
+      "sha256": "6a5e34599a1b1b45fc0ab0b7909102cd119c4a3041d4c16ea260c0157bc13fec"
+    },
+    "ssh.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ssh.stdout.raw": {
+      "bytes": 595,
+      "sha256": "1fb518a8682a2138c8a8f82fab84d6ef0b554865296c9b1ebfe09c9b3d017c2f"
+    }
+  },
+  "started_utc": "2026-11-30T21:02:18.019008+00:00",
+  "owner_result_hashes_match": true,
+  "raw_trailer_and_capture_agree": true,
+  "native_program_status": 1,
+  "SSH_status": 1,
+  "stderr_empty": true,
+  "unchanged_assessor": {
+    "decision": "REJECT",
+    "reasons": [
+      "Program and transport must both exit 0"
+    ],
+    "scope": "native lookup-metadata-1 normal expiry only",
+    "live_RPM_or_HMI_verified": false
+  },
+  "native_metadata_forwarding_verified": false,
+  "HMI_or_RPM_verified": false,
+  "github_push": false
+}
