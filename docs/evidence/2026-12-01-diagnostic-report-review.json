@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-01",
+  "scope": "Documentation review of owner-supplied Claude report; no car operation",
+  "source": {
+    "file": "2026-12-01-diagnostic-reads-vehicle-results.md",
+    "bytes": 6252,
+    "sha256": "5ce3f08826a64ccbcc2d56fafd16a01e822a63f2a42cd4e0a6a9fab83868324b",
+    "preserved_as": "docs/evidence/2026-12-01-claude-diagnostic-reads-report.md",
+    "received_and_hash_verified": true,
+    "provenance": "Owner supplied a Claude report and follow-up commentary"
+  },
+  "primary_diagnostic_captures_scripts_and_DSI_libraries_received": false,
+  "new_vehicle_claims_independently_replayed_or_verified": false,
+  "reported_external_result": {
+    "platform": "Chromebook over ENET/HSFZ",
+    "gateway": "192.168.16.102:6801",
+    "SSH_head_unit": "192.168.16.101",
+    "DME_address": "0x12",
+    "EGS_address": "0x18 candidate from earlier project notes, not specified in supplied MD or verified from a new raw frame",
+    "engine": "parked warm idle about 670 rpm",
+    "OBD_RPM_range": [
+      667.5,
+      669.5
+    ],
+    "native_head_unit_or_MOST_read_performed": false
+  },
+  "reported_primary_file_hashes_not_independently_verified": [
+    {
+      "description": "First bm3 packet capture",
+      "bytes": 262376,
+      "sha256": "571ba5be5f96828f07811d4b531fd24c4beb9f9f4adc0fc5cf00f8902b0de23b"
+    },
+    {
+      "description": "Second bm3 packet capture",
+      "bytes": 102300,
+      "sha256": "867de1631245083ddcbb65befd69f6b8fdf780827ad5a1a46b03d56cce948f93"
+    },
+    {
+      "description": "bm3_read_test.py",
+      "sha256": "d46436a3263922330da6af31eb78fdf1fbc2ced4dea44a96aa0af32209e73a99"
+    },
+    {
+      "description": "b58_did_check.py",
+      "sha256": "3a5963e8ec315a084ba5468d55b2572c61d15f5e14ce87804b2a27ed3fc5f8c2"
+    },
+    {
+      "description": "libsys_dsi_base.cpp-ne.so.4",
+      "bytes": 38776,
+      "sha256": "70f2182907599850094b013cd5794853cbc6517be4c24203659b73ec46d20896"
+    },
+    {
+      "description": "libsys_dsi_base.gpp.so.4",
+      "bytes": 38792,
+      "sha256": "6a25bdb99fdfabccf5a8189c1fc21b5f74083229d8db179110357f64300871ed"
+    }
+  ],
+  "offline_crosschecks": {
+    "CDS_registered_names": 263,
+    "no_explicit_requested_boost_lambda_AFR_ethanol_gearbox_temperature_property_name": true,
+    "does_not_prove_all_CDS_payloads_or_firmware_unsupported": true,
+    "cached_upstream_reference_commit": "8567abaadd1305965b3ad39e3222575cd49c507d",
+    "DSI_binding_names": [
+      "DSIInit",
+      "DSIClientInit",
+      "DSIClientRun",
+      "DSIClientStop",
+      "DSIClientFree",
+      "DSIClientSendRegister",
+      "DSIClientSetNotification",
+      "DSIClientSendRequest",
+      "DSICreateId",
+      "DSIOpen",
+      "DSIClose",
+      "DSIWrite",
+      "DSIRead",
+      "DSIWriteString2"
+    ],
+    "binding_name_count": 14,
+    "DSI_car_export_matches_independently_verified": false,
+    "upstream_assumed_client_bytes": 460,
+    "upstream_interface_version": [
+      4,
+      5
+    ],
+    "assumptions_are_not_car_ABI_proof": true,
+    "cached_reference_hashes": {
+      "most/dsi_bind.c": "f4b44c46d65bc2e14fcf2c55c439792c1d4569a816d0d72f085bfb72010f4613",
+      "most/dsi_abi.h": "d78d1308178488bbcd231b5b1f87702e277b9fb8e85398d7988e1500d0f7b0e5",
+      "most/dsi_client.c": "3f6d08285d0260007feaa3b9e1798e79f6ff204d220c7d07502829f70c988536",
+      "gauge_core.c": "d01256e5f5721b10fba98c050e67efcaea84c2be7c0d12bcfa0215709fb17173"
+    },
+    "prior_framework_corrections_consistent_with_existing_27_November_assessment": true
+  },
+  "qualifications": [
+    "Lambda is not a calibrated AFR result",
+    "Pressure near ambient at idle does not determine sensor location",
+    "0..9000 is current application policy, not the full native publisher range",
+    "Memory addresses and map decoding remain ROM-specific reported observations",
+    "2017 report year differs from earlier 2018 baseline; no vehicle identity change inferred",
+    "Gateway .102 is session-reported; earlier notes used .102 for a laptop address",
+    "The available MOST tunnel is DME-only; EGS success via HSFZ does not establish EGS over MOST"
+  ],
+  "code_vehicle_coding_or_HMI_changes": false,
+  "native_adapter_free_RPM_verified": false,
+  "GitHub_update_requested_by_owner": true
+}

@@ -7,7 +7,7 @@ For the concise verified/offline/unverified table and current priorities, see **
 
 ## Current status
 
-**Live B58 RPM has not been demonstrated. Vehicle library-loading tests and HMI activation remain paused following observed head-unit restarts.**
+**Head-unit-native/adapter-free B58 RPM has not been demonstrated. Vehicle library-loading tests and HMI activation remain paused following observed head-unit restarts.**
 
 The [1 December handover](docs/2026-12-01-checkpoint.md) consolidates the findings
 since the previous GitHub update. Two separate C-only dummy controls now have
@@ -26,9 +26,19 @@ CDS callbacks, forced-death recovery or RPM. Next work is offline review of
 resource admission, discovery/scan triggering and recovery using the captured
 files; no repeat of these successful dummy controls is needed.
 
+A subsequent [owner-supplied diagnostic report](docs/2026-12-01-diagnostic-reads-vehicle-results.md)
+adds **reported Chromebook-side DME/EGS reads over ENET/HSFZ**, including about
+668 RPM, candidate gauge channels and ROM-specific map/ethanol values. The
+report's scripts, packet captures and DSI libraries have not been supplied
+for independent verification here. Head-unit MOST reads, live CDS callbacks
+and adapter-free operation remain unverified. Diagnostics is a stronger
+coverage candidate for the desired gauges; it does not remove the HMI pause.
+The assessment preserves the report and qualifies AFR, pressure, ROM,
+runtime and EGS-routing assumptions.
+
 ## Earlier investigation and context
 
-- QNX SSH access and external Python identification/VIN requests to the NBT Evo diagnostic service have been demonstrated. Direct DME communication remains unverified.
+- QNX SSH access and external Python identification/VIN requests to the NBT Evo diagnostic service have been demonstrated. Those earlier tests did not establish DME access; see the new reported external diagnostic result above.
 - The QNX ARM plugin builds with the GCC 4.9.4 Docker image. Source fixes remove the unsupported exception relocation, make system logging optional and remove two unused `<iostream>` includes. The 17 November rebuild removes both stream-initialization imports without adding required imports.
 - The previous candidate loads and exposes `pluginAppInfo` in a standalone QNX probe, then crashes during exit. Loading stock `AppFramework` alone also faults. An existing probe core now identifies a cross-runtime shutdown path: QNX's stream destructor calls GNU's stream destructor, which passes address `8` to the allocator. Binding/initialization ordering and the associated unit restarts remain unresolved.
 - The latest full RPM candidate is **reviewed offline only**: 112212 bytes, SHA-256 `a1e5bd912a24984bac48d420bb711beecce83d87ad6678f7c1c322e46881faf3`. Its initial RPM async-get adds one required import, exported by the actual car's AppFramework, and retains the earlier relocation/stream cleanup. It has not been executed on the car or activated in HMI. The earlier candidate was rolled back to its hidden, disabled stage. HMI initialization, live `engine.RPMSpeed` updates and an RPM display remain unverified. See the [20 November build review](docs/2026-11-20-initial-get-build-review.md).

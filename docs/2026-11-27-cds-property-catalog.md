@@ -377,3 +377,15 @@ atm.atmSettings
 ```text
 cds.apiRegistry
 ```
+
+
+## Later diagnostic-route context — 1 December
+
+The [owner-supplied external diagnostic report](2026-12-01-diagnostic-reads-vehicle-results.md)
+now describes additional DME/EGS measurements over ENET/HSFZ. None of the 263
+registered names explicitly identifies boost, lambda/AFR, ethanol or gearbox
+temperature. That supports investigating diagnostics for the extended gauge
+coverage. It does not establish that every payload, dynamic property or BMW
+firmware lacks such data; this catalogue is names from one captured factory.
+External diagnostic RPM is separate from the still-unverified live native
+`engine.RPMSpeed` callback.

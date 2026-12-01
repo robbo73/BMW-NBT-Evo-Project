@@ -1,8 +1,9 @@
 # Consolidated handover — 1 December 2026
 
-This update covers the findings since the last published commit,
+The initial 1 December consolidation covered findings after commit
 `22b416db80fe8a9c711cf9bba2c07067b1b59d78` (verified revision-2 ordinary-open
-lookup build). It preserves both progress and rejected evidence. **Live B58
+lookup build). The subsequent owner-supplied diagnostic report is added below.
+This handover preserves both progress and rejected evidence. **Head-unit-native/adapter-free B58
 RPM has not been demonstrated; HMI activation/custom-library trials remain
 paused.** The accepted experiments below are separate C-only dummy controls.
 
@@ -49,8 +50,8 @@ Neither earlier rejected capture was sanitised, reclassified or overwritten.
 - The earlier framework/stream shutdown fault and reported whole-unit restarts
   remain unresolved. Do not resume standalone dlopen probes or alter BMW
   watchdog/startup/configuration processes on the strength of dummy results.
-- RPM, DME access, MOST telemetry scaling/cadence and cluster agreement remain
-  unverified. Preserve the existing Android Auto path and staged candidates.
+- Head-unit RPM/DME access, MOST telemetry scaling/cadence and cluster
+  agreement remain unverified. A later external diagnostic report is qualified below. Preserve the existing Android Auto path and staged candidates.
 
 Next work is offline review of XML/resource admission, a supported scan/trigger
 and recovery gates using the existing captures and libraries. No repeat of
@@ -83,3 +84,24 @@ captures and Python caches remain outside the published change. The complete
 milestone-7 application and QNX SDK/image remain separate. An ordinary clone
 can run the documented host suites; it cannot rebuild or certify the whole
 native dashboard without those separately held inputs.
+
+
+## Subsequent owner-supplied diagnostic report
+
+After commit `790d4f2`, the owner supplied [Claude's reported diagnostic
+results and follow-up](2026-12-01-diagnostic-reads-vehicle-results.md).
+The report describes successful Chromebook ENET/HSFZ DME/EGS reads, RPM around
+668, ROM-specific map/ethanol candidates and MOST/DSI prerequisites. The
+primary captures/scripts/libraries are not supplied here; status is reported
+external success with independent primary review pending. The original note
+and its hash are retained, with our qualifications rather than an unqualified
+native or adapter-free success claim.
+
+The follow-up agrees with the existing 27 November static framework/renderer
+assessment, but 0..9000 is our parser policy (not the publisher's full range),
+passive invalid cache does not rule out active CDS, and absence of explicit
+catalogue names does not exhaust all payloads/firmware. Lambda-to-AFR, pressure
+location/scaling, ROM-specific addresses, DSI car ABI and EGS over MOST remain
+open. No code, car action or native execution accompanies this report update.
+The 173 checks above belong to the preceding publication; this follow-up is
+documentation/provenance only and adds no new runtime test result.

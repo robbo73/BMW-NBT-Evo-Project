@@ -3,7 +3,7 @@
 For the latest consolidated handover, see [1 December checkpoint](docs/2026-12-01-checkpoint.md).
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
-in normal use. **Live RPM has not been demonstrated.**
+in normal use. **Head-unit-native/adapter-free live RPM has not been demonstrated.**
 
 **Actual plugin loading and HMI activation/restart trials remain paused.**
 The C-only endpoint/file rehearsals below are separate inert experiments.
@@ -16,7 +16,9 @@ is not a completed mechanism.
 | QNX SSH; external HU identification/VIN | Demonstrated; HU responses do not establish DME access | [Project README](README.md) |
 | CDS-to-ShiftDeck host experiment | 24 synthetic checks pass in cloud and owner Ubuntu GCC 9.4; exact uploaded demo matches cloud. No native callback/screen or producer freshness proof | [Ubuntu results](docs/2026-11-27-cds-shift-ubuntu-results.md), [assessment](docs/2026-11-27-shiftdeck-integration-assessment.md) |
 | Existing native gauge reference | Linked iDriveDeck releases BoostDeck/ShiftDeck; exact car framework pair listed; packaged ShiftDeck passes 50 function-prefix/vtable audit. MOST OBD RPM and stable execution on this car unverified | [27 November review](docs/2026-11-27-frezzzer-id6-review.md) |
-| Direct DME communication | Unverified | [Project README](README.md) |
+| External DME/EGS diagnostics | Newly reported successful from Chromebook over ENET/HSFZ, including OBD RPM 667.5–669.5 and EGS temperature. Source is the owner-supplied Claude note; primary scripts/captures not yet independently reviewed. Head-unit/MOST reads remain unverified | [Reported vehicle reads and assessment](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
+| ROM-specific map/ethanol | Reported UDS memory reads: map index 3/display Map 4 and two ethanol candidates at 49. Exact ROM/profile gating and authoritative ethanol field unverified; no generic B58 address profile adopted | [Report and limits](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
+| MOST/DSI prerequisites | Process/library presence and export/offset checks reported; cached upstream's 14 binding names and reconstructed constants checked locally. Actual new DSI libraries not supplied here; no native MOST read, car ABI proof or adapter-free EGS path established | [DSI review limits](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
 | Existing RPM cache, engine off/idle | Read-only observations completed; invalid cache and no RPM property in the inspected provider snapshots | [Vehicle observations](docs/2026-11-19-property-state-vehicle-results.md) |
 | Native subscription versus initial async-get | Distinct paths traced offline; full RPM candidate built/reviewed, not run | [API trace](docs/2026-11-20-cds-async-get-review.md), [build](docs/2026-11-20-initial-get-build-review.md) |
 | Shared per-property delegate map | Offline: same-key assignment replaces one two-word value; not a callback-count proof | [25 November map check](docs/2026-11-25-delegate-map-review.md) |
@@ -42,6 +44,19 @@ is not a completed mechanism.
 | Earlier native framework/probe crashes | Core establishes mixed C++ stream destruction fault. Eight captured libraries now close the focused dependency graph: BMWOTFapi requires QNX libecpp; named imports are covered. Actual bindings, initialization context and unit restarts remain unresolved | [Runtime-library review](docs/2026-11-27-runtime-libraries-review.md), [core checkpoint](docs/2026-11-17-checkpoint.md) |
 | Stock Sports Displays comparison | Uploaded closed/open RPM reports checked against pasted values: same provider, RPM entry absent and cache invalid in both. Engine running; about 600 RPM owner-reported with open result. Separate power/torque proxies not observed | [RPM comparison](docs/2026-11-27-sports-displays-rpm-observation.md), [stock-screen trace](docs/2026-11-20-sports-displays-requests.md) |
 
+## New external diagnostic report
+
+The [owner-supplied 1 December Claude report](docs/2026-12-01-diagnostic-reads-vehicle-results.md)
+adds reported external DME/EGS responses, candidate ROM-specific map/ethanol
+reads and MOST library prerequisites. It is preserved as reported evidence;
+no raw capture, diagnostic script or new DSI library was supplied for this
+review. Diagnostics is the stronger coverage candidate for the extended
+gauges; a native MOST worker and any HMI integration remain unverified.
+Lambda is not calibrated AFR, pressure location/scaling needs validation,
+and the DME-only tunnel does not establish EGS access. The 263-name CDS
+catalogue does not exhaust all possible fields/firmware. Preserve the native
+execution pause and existing Android Auto path.
+
 ## Next focused work
 
 1. The [ShiftDeck integration review and isolated host experiment](docs/2026-11-27-shiftdeck-integration-assessment.md)
@@ -57,7 +72,7 @@ is not a completed mechanism.
    return types from its declarations alone. Keep Android Auto untouched.
    The [existing upstream gauge audit](docs/2026-11-27-frezzzer-id6-review.md)
    remains supporting static evidence, not a safe-loading result; the MOST
-   OBD-RPM path is unverified and deferred. Continue the separate
+   OBD-RPM path is still unverified. The new external diagnostic report motivates offline MOST/DSI review, not native execution. Continue the separate
    [runtime-context investigation](docs/2026-11-26-runtime-context-review.md),
    with the [eight-library collection and dependency audit now complete](docs/2026-11-27-runtime-libraries-review.md). The [Python binding observer](docs/2026-11-27-runtime-binding-observer-preparation.md) now passes the [verified owner Ubuntu check](docs/2026-11-27-runtime-binding-ubuntu-results.md); selected [vehicle bindings are now observed](docs/2026-11-30-runtime-binding-vehicle-results.md), while initialization order and plugin execution remain open. No repeat inert rehearsal
    or milestone-7 edit is required now.
