@@ -1,5 +1,46 @@
 # Consolidated handover — 1 December 2026
 
+## End-of-day stopping point
+
+This single end-of-day update consolidates the work after `17f9245`.
+The earlier same-day updates and chronological notes below remain intact.
+Original owner archives now verify all three new host reviews, with **72
+checks passed and no skips** (32 protocol/model, 14 SDK helper, 26 worker
+queue/containment). The QNX SDK capture is compile-only; no target executable
+or DSI library was run. Head-unit-native RPM remains unverified and HMI/
+custom-library execution remains paused.
+
+| Today's additional result | Verified scope | Reference |
+| --- | --- | --- |
+| Primary scripts and DSI bases | DID script and both base hashes match; memory-script hash differs. Fixed source requests, fourteen exports each and selected ABI paths checked; original ECU responses absent | [Primary review](2026-12-01-diagnostic-primary-review.md) |
+| Broker/runtime dependencies | Both coherent families have required named-import coverage with the explicit socket provider. No variant selected or runtime loading proof | [Dependency review](2026-12-01-dsi-dependencies-review.md) |
+| Fixed RPM protocol/lifecycle | Original owner source pins and 32 tests verified; ten synthetic replays equal cloud bytes | [Ubuntu result](2026-12-01-most-rpm-host-ubuntu-results.md) |
+| Public QNX interfaces | Owner GCC 4.9.4 compile-only capture, 14 helper checks, 22 signatures, four assertions, 39 constants/layouts; all 24 referenced names exported by captured libc | [SDK result](2026-12-01-most-worker-sdk-ubuntu-results.md) |
+| Callback queue and containment | Owner 26 Linux tests pass, source pins match and three synthetic fixture results equal cloud bytes. Actual Linux joins, child ownership and timer faults are exercised | [Worker-host result](2026-12-01-most-worker-host-ubuntu-results.md) |
+
+**Resume on Ubuntu tomorrow.** No repeat tests, new file collection or BMW
+connection are needed at this stopping point. Next, trace the actual DSI
+callback/event/stream metadata into the host-tested policy, confirming which
+correlation fields really exist rather than adopting the synthetic profile.
+Then review native storage/lifetime, atomic lowering, selected coherent library
+family, stop/join-before-free and independent containment before a target
+build/test package. Preserve the existing Android Auto path and HMI pause.
+
+This publication contains source, documentation, hashes and derived audits.
+BMW binaries, diagnostic scripts supplied for private review, raw vehicle
+captures, SDK preprocessing/assembly, compiled fixtures and package archives
+stay outside Git. Statements in stage notes/audits and frozen package READMEs
+about pending execution/publication describe their capture time; the summary
+above and STATUS.md give the final current state.
+
+Publication verification checks 49 changed/source files, all 26 source-manifest
+pins, eleven JSON files and 213 relative Markdown links. No captured binary,
+SDK dump, archive or private key is included. The 72 passing checks come from
+the already verified original owner reviews and unchanged pinned sources;
+publication does not claim a fresh SDK or vehicle run.
+
+## Earlier same-day handover and evidence
+
 The initial 1 December consolidation covered findings after commit
 `22b416db80fe8a9c711cf9bba2c07067b1b59d78` (verified revision-2 ordinary-open
 lookup build). The subsequent owner-supplied diagnostic report is added below.
@@ -105,3 +146,104 @@ location/scaling, ROM-specific addresses, DSI car ABI and EGS over MOST remain
 open. No code, car action or native execution accompanies this report update.
 The 173 checks above belong to the preceding publication; this follow-up is
 documentation/provenance only and adds no new runtime test result.
+
+
+## Subsequent diagnostic primary files
+
+The [source/ELF follow-up](2026-12-01-diagnostic-primary-review.md) now verifies
+both DSI base libraries and b58_did_check.py against their reported hashes.
+The memory script is a different byte version. Static source inspection
+confirms thirteen signal reads (nine UDS 22, four OBD 01) and five fixed
+single-byte UDS 23 reads. Original response output remains absent.
+Each DSI library exports all fourteen required API names. Direct matching
+service-broker dependencies and cpp-ne's distinct libcpp runtime are now
+confirmed, while those dependency files remain unreviewed. Fifty-two selected
+ABI pattern checks support callback offsets and storage operations, not a
+complete car/server ABI. Stop queues an event; cleanup/join still matters.
+No worker/variant is selected or built. All findings stay local for the next
+requested GitHub update; no new BMW or Ubuntu operation is requested now.
+
+
+## Subsequent broker/runtime closure
+
+The [new verified dependency archive](2026-12-01-dsi-dependencies-review.md)
+supplies both matching service brokers and full libcpp-ne. Each coherent DSI
+family now has named providers for all required imports when libsocket.so.3
+is explicitly retained: five cpp-ne files or six gpp files. The brokers use
+five socket functions without listing that dependency in DT_NEEDED. No further
+library collection is needed for this focused check. Next is offline bounded
+worker/protocol/lifecycle design before Ubuntu SDK/build review; no library
+load, worker or MOST request is performed and no runtime success is inferred.
+
+## Subsequent host-only RPM preparation
+
+The [fixed protocol/lifecycle preparation](2026-12-01-most-rpm-host-preparation.md)
+now passes 32 host checks with no skips, and ten synthetic replays. A second
+complete run from the frozen archive's fresh extraction passes and matches
+the first replay bytes. Source, manifest and delivery hashes are recorded in
+the derived audit. Owner Ubuntu review is the next step; no SDK/Docker or
+vehicle connection is needed. The model is not a native worker, watchdog or
+callback-quiescence mechanism. Receive metadata remains synthetic and native
+RPM remains unverified. Publication waits for the end-of-day request.
+
+## Subsequent owner Ubuntu host result
+
+The [original uploaded host archive](2026-12-01-most-rpm-host-ubuntu-results.md)
+now verifies owner reproducibility: Python 3.8.10, Ubuntu GCC 9.4.0, 32 tests
+passed with no skips. All fifteen output-manifest entries and nine original
+source pins match; all ten synthetic replay records equal the cloud bytes.
+No repeat is needed. Next is offline SDK/interface and standalone worker
+design review on Ubuntu. No QNX/native worker execution or vehicle operation
+occurred, and HMI loading remains paused. This finding is held locally for
+the requested end-of-day GitHub update.
+
+## Subsequent public-SDK capture preparation
+
+The [Ubuntu SDK preparation](2026-12-01-most-worker-sdk-preparation.md) is
+frozen and read-back verified, with fourteen helper host checks passed and
+no skips. It captures 22 public signatures, four ARM32 assertions and 39
+layout/constants through preprocessing/macros/assembly only. Actual owner
+SDK compilation is pending. No target link/run, private DSI proof, vehicle
+connection or native worker accompanies the package. The separate design
+records ownership, callback-copy/join and containment gates. Publication
+continues to wait for the end-of-day request.
+
+## Subsequent verified owner SDK result
+
+The [original SDK review archive](2026-12-01-most-worker-sdk-ubuntu-results.md)
+now verifies all six source pins and nineteen output hashes. QNX GCC 4.9.4
+compiled 22 public signatures and four assertions without warnings; all 39
+layout/constants and three wrapper bodies agree with captured SDK headers.
+Fourteen helper host tests passed with no skips. All 24 referenced API names
+are exported by the captured car libc, which is name coverage rather than
+loading/relocation proof. No target link/run or DSI library load occurred.
+The owner capture is complete; next is offline adapter queue/containment work
+and host faults, with private DSI metadata/lifetime and native timing still
+gated. No BMW connection or HMI operation is requested. Publication remains
+deferred to the requested end-of-day update.
+
+## Subsequent callback and process-containment host preparation
+
+The [new Linux-only package](2026-12-01-most-worker-host-preparation.md)
+implements eight-event bounded callback copies, atomic sticky failures,
+producer join/destruction contracts, exact-PID ownership and a bounded child
+result/output path. Twenty-six tests pass without skips or root/namespaces/
+/proc, including real threads, child containment, orphan self-stop, blocked
+stdout and a frozen-clock kernel stop. The complete helper passes again from
+the frozen archive's fresh extraction, and three saved synthetic fixture
+results match byte-for-byte. Owner Ubuntu reproduction is the next step;
+Docker/SDK and a BMW connection are unnecessary. Actual private DSI metadata,
+quiescence and native timing remain gates, and headers refuse QNX compilation.
+No new native RPM or HMI result is inferred. Publication remains deferred.
+
+## Subsequent verified owner callback/containment host run
+
+The [original Ubuntu archive](2026-12-01-most-worker-host-ubuntu-results.md)
+now verifies all eleven source pins and seventeen output hashes. Twenty-six
+tests passed without skips under Python 3.8.10 / GCC 9.4.0, and the three
+saved fixture results equal the cloud bytes: synthetic good completes with
+exit 0, queue-full and stuck fail with exit 1; all children are collected and
+only the stuck child requires an owned-PID kill. No native/vehicle result is
+inferred. Next is offline actual DSI event/stream mapping and native-port
+review; no repeat host test or BMW connection is requested. Findings remain
+local for the end-of-day GitHub update.

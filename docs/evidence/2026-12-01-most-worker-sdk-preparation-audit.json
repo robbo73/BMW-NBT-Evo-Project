@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "kind": "public_QNX_SDK_capture_preparation_delivery",
+  "archive": {
+    "name": "nbt-most-worker-sdk-prep.tar.gz",
+    "bytes": 11312,
+    "sha256": "0396db7a65c50d39c8010add51338b7354efa0c5dd3605fea8dcc452746ced7e",
+    "ordinary_files": 7,
+    "links_or_ELFs": false
+  },
+  "source_sha256": {
+    "DESIGN.md": "6bc2d718ac6ab1f61f0db70904ccba5d81f301906cabf66f9a6cd4c2b5aa0b1d",
+    "PROVENANCE.json": "fcbe63f2d09bb5935d66e3429216ddcb850191a6d76e85e3422d48f355583799",
+    "README.md": "3bca23cc3b1ab97dc3226bbb69615450a6d6ed9ea96ea86049a7851b63dc2019",
+    "review_sdk.py": "6978264a80e5e1f55cd7c871c7a222cf681e60830821beb8c8c98605f15de00e",
+    "sdk_boundary.c": "79e0ac4388bdd5a953796f7dfd12f1b77f719274c4883fd70acdb31c0dcdc6a6",
+    "test_review.py": "029279dcb43cc8fe90d57e7b6a0fe5640e1ff8bfa807902294b014e07a9a521d"
+  },
+  "fresh_extraction_source_equal": true,
+  "fresh_source_verification_passed": true,
+  "capture_helper_host_tests_passed": 14,
+  "skipped": 0,
+  "actual_QNX_SDK_run_verified": false,
+  "target_ELF_linked_or_executed": false,
+  "DSI_or_BMW_library_loaded": false,
+  "vehicle_connection": false,
+  "native_worker_implemented": false,
+  "live_RPM_verified": false,
+  "GitHub_pushed": false
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-01",
+  "kind": "Linux_only_callback_queue_and_child_containment_preparation",
+  "prior_model": {
+    "path": "tools/most-rpm-host",
+    "unchanged_files": {
+      "rpm_policy.c": "0f9cac0253400e7cb58d742914e6ad58396a437f533230d3f827810a9b8834ff",
+      "rpm_policy.h": "fb3997ee9c17b44ee75d3b490cd2b3eaefa40ed1a769a83e69bcb009058ddcbc",
+      "LICENSE": "24df2844c820d956a289637d518974a2baf1dedbebf2d6973307f8be999f6b81"
+    },
+    "upstream_protocol_reference": "https://github.com/inotbarnacle/ID6_apps_prerelease",
+    "upstream_commit": "8567abaadd1305965b3ad39e3222575cd49c507d",
+    "license_notice": "MIT; Copyright (c) 2026 ID6 Apps contributors"
+  },
+  "supporting_review": "docs/2026-12-01-most-worker-sdk-ubuntu-results.md",
+  "new_code": ["worker_host.h", "worker_host.c", "host_fixture.c"],
+  "GCC_atomic_builtin_native_lowering_verified": false,
+  "QNX_compilation_refused": true,
+  "actual_Linux_threads_processes_and_timers_exercised": true,
+  "DSI_or_network_or_BMW_library_used": false,
+  "packet_and_session_metadata_synthetic": true,
+  "native_worker_implemented": false,
+  "native_QNX_execution": false,
+  "live_RPM_verified": false
+}

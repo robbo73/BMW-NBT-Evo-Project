@@ -1,6 +1,7 @@
 # Project status — 1 December 2026
 
-For the latest consolidated handover, see [1 December checkpoint](docs/2026-12-01-checkpoint.md).
+For the end-of-day stopping point and tomorrow's work, see
+[1 December checkpoint](docs/2026-12-01-checkpoint.md).
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
 in normal use. **Head-unit-native/adapter-free live RPM has not been demonstrated.**
@@ -16,9 +17,12 @@ is not a completed mechanism.
 | QNX SSH; external HU identification/VIN | Demonstrated; HU responses do not establish DME access | [Project README](README.md) |
 | CDS-to-ShiftDeck host experiment | 24 synthetic checks pass in cloud and owner Ubuntu GCC 9.4; exact uploaded demo matches cloud. No native callback/screen or producer freshness proof | [Ubuntu results](docs/2026-11-27-cds-shift-ubuntu-results.md), [assessment](docs/2026-11-27-shiftdeck-integration-assessment.md) |
 | Existing native gauge reference | Linked iDriveDeck releases BoostDeck/ShiftDeck; exact car framework pair listed; packaged ShiftDeck passes 50 function-prefix/vtable audit. MOST OBD RPM and stable execution on this car unverified | [27 November review](docs/2026-11-27-frezzzer-id6-review.md) |
-| External DME/EGS diagnostics | Newly reported successful from Chromebook over ENET/HSFZ, including OBD RPM 667.5–669.5 and EGS temperature. Source is the owner-supplied Claude note; primary scripts/captures not yet independently reviewed. Head-unit/MOST reads remain unverified | [Reported vehicle reads and assessment](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
-| ROM-specific map/ethanol | Reported UDS memory reads: map index 3/display Map 4 and two ethanol candidates at 49. Exact ROM/profile gating and authoritative ethanol field unverified; no generic B58 address profile adopted | [Report and limits](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
-| MOST/DSI prerequisites | Process/library presence and export/offset checks reported; cached upstream's 14 binding names and reconstructed constants checked locally. Actual new DSI libraries not supplied here; no native MOST read, car ABI proof or adapter-free EGS path established | [DSI review limits](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
+| External DME/EGS diagnostics | Newly reported successful from Chromebook over ENET/HSFZ, including OBD RPM 667.5–669.5 and EGS temperature. Owner-supplied Claude note; uploaded scripts now reviewed as read-only normal paths, but original responses/captures are absent. Head-unit/MOST reads remain unverified | [Reported vehicle reads and assessment](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
+| ROM-specific map/ethanol | Reported UDS memory values: map index 3/display Map 4 and two ethanol candidates at 49. Uploaded memory reader has a different hash from the report, lacks ROM/positive-length gating; values and authoritative ethanol field remain unverified | [Report and limits](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
+| MOST/DSI prerequisites | Both supplied DSI base ELFs and hashes verified; 14 API exports each, direct dependencies and 26 ABI patterns per variant checked. Matching brokers/full libcpp now verified; explicit captured socket provider closes all required import names (5-file cpp-ne or 6-file gpp family). No chosen variant, library loading, native MOST read, full ABI proof or adapter-free EGS path established | [DSI review limits](docs/2026-12-01-diagnostic-reads-vehicle-results.md) |
+| Fixed MOST RPM host preparation | Original owner Ubuntu archive verified: all nine source pins match, 32 checks pass with no skips and ten synthetic replays equal cloud bytes. Exact request/parser policy and desired lifecycle only; no native worker, DSI library load, real watchdog or callback-quiescence proof | [Ubuntu results](docs/2026-12-01-most-rpm-host-ubuntu-results.md), [preparation](docs/2026-12-01-most-rpm-host-preparation.md) |
+| MOST worker public-SDK capture | Owner QNX GCC 4.9.4 capture verified: six source pins, 19 output hashes, 14 helper tests, 22 signatures, four assertions and 39 layout/constants agree. All 24 referenced names exist in captured libc. No target link/run, real native behavior or private DSI ABI proof | [Ubuntu SDK results](docs/2026-12-01-most-worker-sdk-ubuntu-results.md), [preparation](docs/2026-12-01-most-worker-sdk-preparation.md) |
+| Worker callback/containment host code | Original owner Ubuntu archive verified: all eleven source pins and seventeen output hashes match, 26 tests pass without skips and three fixture results equal cloud bytes. Real Linux queue/join/ownership/kernel-timer faults use synthetic packets; no QNX build, DSI worker or native timing proof | [Ubuntu host results](docs/2026-12-01-most-worker-host-ubuntu-results.md), [preparation](docs/2026-12-01-most-worker-host-preparation.md) |
 | Existing RPM cache, engine off/idle | Read-only observations completed; invalid cache and no RPM property in the inspected provider snapshots | [Vehicle observations](docs/2026-11-19-property-state-vehicle-results.md) |
 | Native subscription versus initial async-get | Distinct paths traced offline; full RPM candidate built/reviewed, not run | [API trace](docs/2026-11-20-cds-async-get-review.md), [build](docs/2026-11-20-initial-get-build-review.md) |
 | Shared per-property delegate map | Offline: same-key assignment replaces one two-word value; not a callback-count proof | [25 November map check](docs/2026-11-25-delegate-map-review.md) |
@@ -47,10 +51,14 @@ is not a completed mechanism.
 ## New external diagnostic report
 
 The [owner-supplied 1 December Claude report](docs/2026-12-01-diagnostic-reads-vehicle-results.md)
-adds reported external DME/EGS responses, candidate ROM-specific map/ethanol
-reads and MOST library prerequisites. It is preserved as reported evidence;
-no raw capture, diagnostic script or new DSI library was supplied for this
-review. Diagnostics is the stronger coverage candidate for the extended
+adds reported external DME/EGS responses and candidate ROM-specific values.
+The [subsequent primary-file review](docs/2026-12-01-diagnostic-primary-review.md)
+now verifies two DSI base libraries and the DID script; the memory script
+hash differs. Read-only source request lists, API exports and selected ABI
+paths are checked; the [subsequent dependency review](docs/2026-12-01-dsi-dependencies-review.md)
+closes required name coverage for both coherent families with an explicit
+socket provider. Original responses/pcaps, full ABI and live MOST remain
+unverified. No further dependency collection is requested for this stage. Diagnostics is the stronger coverage candidate for the extended
 gauges; a native MOST worker and any HMI integration remain unverified.
 Lambda is not calibrated AFR, pressure location/scaling needs validation,
 and the DME-only tunnel does not establish EGS access. The 263-name CDS
@@ -58,6 +66,17 @@ catalogue does not exhaust all possible fields/firmware. Preserve the native
 execution pause and existing Android Auto path.
 
 ## Next focused work
+
+The [owner MOST RPM host run](docs/2026-12-01-most-rpm-host-ubuntu-results.md)
+is verified and needs no repeat. The [subsequent owner SDK capture](docs/2026-12-01-most-worker-sdk-ubuntu-results.md)
+is also verified and needs no repeat. The [callback/containment host package](docs/2026-12-01-most-worker-host-preparation.md)
+now has [verified owner Ubuntu reproduction](docs/2026-12-01-most-worker-host-ubuntu-results.md),
+including all 26 Linux tests and identical fixture results. No repeat is needed.
+Next is offline mapping of actual DSI callback/event/stream fields into the
+tested boundary, then native-port/containment review before any target package.
+Native call bounds, callback lifetime, stop/join ordering,
+receive metadata and private DSI storage remain gates before a worker build.
+No BMW connection or HMI loading is requested.
 
 1. The [ShiftDeck integration review and isolated host experiment](docs/2026-11-27-shiftdeck-integration-assessment.md)
    now pass 24 synthetic checks, with original draw/easing/digit methods and

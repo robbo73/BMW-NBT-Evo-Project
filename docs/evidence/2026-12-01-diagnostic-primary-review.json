@@ -1,0 +1,964 @@
+{
+  "date": "2026-12-01",
+  "scope": "Static primary-source/ELF review only; Python scripts not imported/executed, libraries not loaded",
+  "scripts": {
+    "bm3_read_test.py": {
+      "bytes": 2530,
+      "sha256": "795bc5aa4ddf39639bed606ab39607f2a25ead6961ceeaa3dbd5dfd26f929e85",
+      "report_claimed_sha256": "d46436a3263922330da6af31eb78fdf1fbc2ced4dea44a96aa0af32209e73a99",
+      "report_hash_matches": false,
+      "analysis": "AST/source inspection only; not imported or executed",
+      "sendall_call_sites": 1,
+      "main_request_services": [
+        "0x23"
+      ],
+      "tester": "0xF4",
+      "DME": "0x12",
+      "fixed_memory_reads": [
+        {
+          "address": "0x4005e006",
+          "size": 1,
+          "UDS_hex": "23 14 40 05 e0 06 01"
+        },
+        {
+          "address": "0x4005e096",
+          "size": 1,
+          "UDS_hex": "23 14 40 05 e0 96 01"
+        },
+        {
+          "address": "0x4005e140",
+          "size": 1,
+          "UDS_hex": "23 14 40 05 e1 40 01"
+        },
+        {
+          "address": "0x4005e14a",
+          "size": 1,
+          "UDS_hex": "23 14 40 05 e1 4a 01"
+        },
+        {
+          "address": "0x4005e141",
+          "size": 1,
+          "UDS_hex": "23 14 40 05 e1 41 01"
+        }
+      ],
+      "ROM_identification_before_reads": false,
+      "positive_response_payload_length_checked": false,
+      "all_reads_single_byte": true,
+      "production_limits": [
+        "No maximum HSFZ frame length",
+        "Wall-clock request deadline is not monotonic or a whole-process bound",
+        "Per-socket timeout can restart across partial reads; no hard whole-trial deadline",
+        "Not adopted unchanged as a native worker"
+      ]
+    },
+    "b58_did_check.py": {
+      "bytes": 4073,
+      "sha256": "3a5963e8ec315a084ba5468d55b2572c61d15f5e14ce87804b2a27ed3fc5f8c2",
+      "report_claimed_sha256": "3a5963e8ec315a084ba5468d55b2572c61d15f5e14ce87804b2a27ed3fc5f8c2",
+      "report_hash_matches": true,
+      "analysis": "AST/source inspection only; not imported or executed",
+      "sendall_call_sites": 1,
+      "main_request_services": [
+        "0x22",
+        "0x01"
+      ],
+      "tester": "0xF4",
+      "DME": "0x12",
+      "EGS": "0x18",
+      "signals": [
+        {
+          "label": "Ambient pressure",
+          "ECU": "0x12",
+          "request_hex": "22 42 01",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: (r / 256.0, 'kPa')"
+        },
+        {
+          "label": "Manifold absolute",
+          "ECU": "0x12",
+          "request_hex": "22 42 05",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: (r / 128.0, 'kPa')"
+        },
+        {
+          "label": "Lambda",
+          "ECU": "0x12",
+          "request_hex": "22 58 89",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: (r * 16.0 / 65535.0, '')"
+        },
+        {
+          "label": "Ignition timing",
+          "ECU": "0x12",
+          "request_hex": "22 4a 49",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: None if r == 65535 else (s16(r) / 10.0, 'deg')"
+        },
+        {
+          "label": "Intake air temp",
+          "ECU": "0x12",
+          "request_hex": "22 58 0f",
+          "expected_payload_bytes": 1,
+          "decoder_expression": "lambda r: None if r == 255 else (r * 0.75 - 48, 'C')"
+        },
+        {
+          "label": "Rail pressure",
+          "ECU": "0x12",
+          "request_hex": "22 56 d7",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: None if r == 65535 else (r / 50.0, 'bar')"
+        },
+        {
+          "label": "Oil pressure",
+          "ECU": "0x12",
+          "request_hex": "22 58 6f",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: None if r == 65535 else (r / 1000.0, 'bar')"
+        },
+        {
+          "label": "Oil temp (DID)",
+          "ECU": "0x12",
+          "request_hex": "22 43 00",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: None if r == 65535 else (r / 10.0 - 273.15, 'C')"
+        },
+        {
+          "label": "Gearbox temp",
+          "ECU": "0x18",
+          "request_hex": "22 da 12",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: (r - 48.0, 'C')"
+        },
+        {
+          "label": "RPM (OBD 0C)",
+          "ECU": "0x12",
+          "request_hex": "01 0c",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: (r * 0.25, 'rpm')"
+        },
+        {
+          "label": "Coolant (OBD 05)",
+          "ECU": "0x12",
+          "request_hex": "01 05",
+          "expected_payload_bytes": 1,
+          "decoder_expression": "lambda r: (r - 40.0, 'C')"
+        },
+        {
+          "label": "Oil temp (OBD 5C)",
+          "ECU": "0x12",
+          "request_hex": "01 5c",
+          "expected_payload_bytes": 1,
+          "decoder_expression": "lambda r: (r - 40.0, 'C')"
+        },
+        {
+          "label": "Voltage (OBD 42)",
+          "ECU": "0x12",
+          "request_hex": "01 42",
+          "expected_payload_bytes": 2,
+          "decoder_expression": "lambda r: (r / 1000.0, 'V')"
+        }
+      ],
+      "request_count_per_round": 13,
+      "positive_header_and_exact_payload_length_checked": true,
+      "responses_saved_by_script": false,
+      "production_limits": [
+        "No maximum HSFZ frame length",
+        "Wall-clock request deadline is not monotonic or a whole-process bound",
+        "Per-socket timeout can restart across partial reads; no hard whole-trial deadline",
+        "Not adopted unchanged as a native worker"
+      ]
+    }
+  },
+  "libraries": {
+    "libsys_dsi_base.cpp-ne.so.4": {
+      "bytes": 38776,
+      "sha256": "70f2182907599850094b013cd5794853cbc6517be4c24203659b73ec46d20896",
+      "ELF": {
+        "class": 32,
+        "little_endian": true,
+        "machine": "ARM",
+        "type": "DYN",
+        "flags": "0x5000002"
+      },
+      "NEEDED": [
+        "libsys_dsi_servicebroker.cpp-ne.so.4",
+        "libcpp-ne.so.4",
+        "libc.so.3"
+      ],
+      "SONAME": [
+        "libsys_dsi_base.cpp-ne.so.4"
+      ],
+      "required_API_exports": {
+        "DSIInit": {
+          "address": "0x2be4",
+          "bytes": 260
+        },
+        "DSIClientInit": {
+          "address": "0x4c40",
+          "bytes": 112
+        },
+        "DSIClientRun": {
+          "address": "0x47c8",
+          "bytes": 1144
+        },
+        "DSIClientStop": {
+          "address": "0x3ce0",
+          "bytes": 60
+        },
+        "DSIClientFree": {
+          "address": "0x3e58",
+          "bytes": 20
+        },
+        "DSIClientSendRegister": {
+          "address": "0x41a0",
+          "bytes": 308
+        },
+        "DSIClientSetNotification": {
+          "address": "0x4524",
+          "bytes": 208
+        },
+        "DSIClientSendRequest": {
+          "address": "0x42d4",
+          "bytes": 204
+        },
+        "DSICreateId": {
+          "address": "0x2ce8",
+          "bytes": 32
+        },
+        "DSIOpen": {
+          "address": "0x2dd0",
+          "bytes": 20
+        },
+        "DSIClose": {
+          "address": "0x2d38",
+          "bytes": 48
+        },
+        "DSIWrite": {
+          "address": "0x3780",
+          "bytes": 208
+        },
+        "DSIRead": {
+          "address": "0x2e04",
+          "bytes": 144
+        },
+        "DSIWriteString2": {
+          "address": "0x38cc",
+          "bytes": 128
+        }
+      },
+      "strong_imports": [
+        "calloc",
+        "open",
+        "getenv",
+        "fwrite",
+        "SBDetachInterface",
+        "_slogfd",
+        "memcpy",
+        "realloc",
+        "pthread_mutex_init",
+        "MsgRead",
+        "netmgr_remote_nd",
+        "SBUnregisterInterface",
+        "_Stdout",
+        "malloc",
+        "__get_errno_ptr",
+        "strlen",
+        "pthread_mutex_lock",
+        "gettid",
+        "pthread_once",
+        "strtol",
+        "delay",
+        "pthread_mutexattr_setrecursive",
+        "atomic_add_value",
+        "ChannelDestroy",
+        "MsgReceive",
+        "__slog_mux",
+        "__assert",
+        "getpid",
+        "pthread_mutex_destroy",
+        "memmove",
+        "fopen",
+        "ConnectDetach",
+        "write",
+        "ConnectAttach",
+        "close",
+        "pthread_mutexattr_init",
+        "SBAttachInterface",
+        "pthread_self",
+        "SBRegisterInterface",
+        "ChannelCreate",
+        "MsgReply",
+        "MsgSendPulse",
+        "MsgSend",
+        "MsgSendv",
+        "ThreadCreate",
+        "fflush",
+        "memset",
+        "pthread_atfork",
+        "SBClearNotification",
+        "SBSetServerAvailableNotification",
+        "vsnprintf",
+        "sprintf",
+        "SchedCtl",
+        "SBSetClientDetachNotification",
+        "pthread_setname_np",
+        "__stackavail",
+        "MsgError",
+        "pthread_getschedparam",
+        "pthread_mutex_unlock",
+        "free",
+        "SBOpen",
+        "strdup",
+        "TimerTimeout",
+        "__slog_once",
+        "strcpy",
+        "ThreadJoin_r",
+        "SBSetServerDisconnectNotification"
+      ]
+    },
+    "libsys_dsi_base.gpp.so.4": {
+      "bytes": 38792,
+      "sha256": "6a25bdb99fdfabccf5a8189c1fc21b5f74083229d8db179110357f64300871ed",
+      "ELF": {
+        "class": 32,
+        "little_endian": true,
+        "machine": "ARM",
+        "type": "DYN",
+        "flags": "0x5000002"
+      },
+      "NEEDED": [
+        "libsys_dsi_servicebroker.gpp.so.4",
+        "libstdc++.so.6",
+        "libm.so.2",
+        "libc.so.3"
+      ],
+      "SONAME": [
+        "libsys_dsi_base.gpp.so.4"
+      ],
+      "required_API_exports": {
+        "DSIInit": {
+          "address": "0x2be8",
+          "bytes": 260
+        },
+        "DSIClientInit": {
+          "address": "0x4c44",
+          "bytes": 112
+        },
+        "DSIClientRun": {
+          "address": "0x47cc",
+          "bytes": 1144
+        },
+        "DSIClientStop": {
+          "address": "0x3ce4",
+          "bytes": 60
+        },
+        "DSIClientFree": {
+          "address": "0x3e5c",
+          "bytes": 20
+        },
+        "DSIClientSendRegister": {
+          "address": "0x41a4",
+          "bytes": 308
+        },
+        "DSIClientSetNotification": {
+          "address": "0x4528",
+          "bytes": 208
+        },
+        "DSIClientSendRequest": {
+          "address": "0x42d8",
+          "bytes": 204
+        },
+        "DSICreateId": {
+          "address": "0x2cec",
+          "bytes": 32
+        },
+        "DSIOpen": {
+          "address": "0x2dd4",
+          "bytes": 20
+        },
+        "DSIClose": {
+          "address": "0x2d3c",
+          "bytes": 48
+        },
+        "DSIWrite": {
+          "address": "0x3784",
+          "bytes": 208
+        },
+        "DSIRead": {
+          "address": "0x2e08",
+          "bytes": 144
+        },
+        "DSIWriteString2": {
+          "address": "0x38d0",
+          "bytes": 128
+        }
+      },
+      "strong_imports": [
+        "calloc",
+        "open",
+        "getenv",
+        "fwrite",
+        "SBDetachInterface",
+        "_slogfd",
+        "memcpy",
+        "realloc",
+        "pthread_mutex_init",
+        "MsgRead",
+        "netmgr_remote_nd",
+        "SBUnregisterInterface",
+        "_Stdout",
+        "malloc",
+        "__get_errno_ptr",
+        "strlen",
+        "pthread_mutex_lock",
+        "gettid",
+        "pthread_once",
+        "strtol",
+        "delay",
+        "pthread_mutexattr_setrecursive",
+        "atomic_add_value",
+        "ChannelDestroy",
+        "MsgReceive",
+        "__slog_mux",
+        "__assert",
+        "getpid",
+        "pthread_mutex_destroy",
+        "memmove",
+        "fopen",
+        "ConnectDetach",
+        "write",
+        "ConnectAttach",
+        "close",
+        "pthread_mutexattr_init",
+        "SBAttachInterface",
+        "pthread_self",
+        "SBRegisterInterface",
+        "ChannelCreate",
+        "MsgReply",
+        "MsgSendPulse",
+        "MsgSend",
+        "MsgSendv",
+        "ThreadCreate",
+        "fflush",
+        "memset",
+        "pthread_atfork",
+        "SBClearNotification",
+        "SBSetServerAvailableNotification",
+        "vsnprintf",
+        "sprintf",
+        "SchedCtl",
+        "SBSetClientDetachNotification",
+        "pthread_setname_np",
+        "__stackavail",
+        "MsgError",
+        "pthread_getschedparam",
+        "pthread_mutex_unlock",
+        "free",
+        "SBOpen",
+        "strdup",
+        "TimerTimeout",
+        "__slog_once",
+        "strcpy",
+        "ThreadJoin_r",
+        "SBSetServerDisconnectNotification"
+      ]
+    }
+  },
+  "selected_ABI_checks": {
+    "libsys_dsi_base.cpp-ne.so.4": {
+      "instruction_checks": [
+        {
+          "function": "DSIClientInit",
+          "mnemonic": "mov",
+          "operands": "r2, #0xe0",
+          "addresses": [
+            "0x4c74"
+          ]
+        },
+        {
+          "function": "DSIClientInit",
+          "mnemonic": "str",
+          "operands": "r8, [r6, #0xa0]",
+          "addresses": [
+            "0x4c98"
+          ]
+        },
+        {
+          "function": "DSIClientInit",
+          "mnemonic": "str",
+          "operands": "r3, [r6, #0xa4]",
+          "addresses": [
+            "0x4c9c"
+          ]
+        },
+        {
+          "function": "DSIClientFree",
+          "mnemonic": "mov",
+          "operands": "r2, #0xe0",
+          "addresses": [
+            "0x3e64"
+          ]
+        },
+        {
+          "function": "DSIOpen",
+          "mnemonic": "mov",
+          "operands": "r2, #0x40",
+          "addresses": [
+            "0x2ddc"
+          ]
+        },
+        {
+          "function": "DSIClientRun",
+          "mnemonic": "ldr",
+          "operands": "r3, [r4, #0xd0]",
+          "addresses": [
+            "0x491c"
+          ]
+        },
+        {
+          "function": "DSIClientRun",
+          "mnemonic": "ldr",
+          "operands": "r3, [r4, #0xdc]",
+          "addresses": [
+            "0x4968"
+          ]
+        },
+        {
+          "function": "DSIClientRun",
+          "mnemonic": "add",
+          "operands": "r7, r4, #0xb0",
+          "addresses": [
+            "0x47e4"
+          ]
+        },
+        {
+          "function": "DSIClientHandleServerAvailable",
+          "mnemonic": "ldr",
+          "operands": "r3, [r5, #0xcc]",
+          "addresses": [
+            "0x477c"
+          ]
+        },
+        {
+          "function": "DSIClientHandleServerAvailable",
+          "mnemonic": "blx",
+          "operands": "r3",
+          "addresses": [
+            "0x478c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "ldr",
+          "operands": "r3, [r5, #0xd4]",
+          "addresses": [
+            "0x3d38",
+            "0x3d98"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, #0x10",
+          "addresses": [
+            "0x3d54"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "cmp",
+          "operands": "r0, #0x10",
+          "addresses": [
+            "0x3d68"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, sp",
+          "addresses": [
+            "0x3d9c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "blx",
+          "operands": "r3",
+          "addresses": [
+            "0x3da8"
+          ]
+        },
+        {
+          "function": "DSIClientStop",
+          "mnemonic": "mov",
+          "operands": "r3, r1",
+          "addresses": [
+            "0x3cf8"
+          ]
+        },
+        {
+          "function": "DSIClientStop",
+          "mnemonic": "mvn",
+          "operands": "r2, #9",
+          "addresses": [
+            "0x3d00"
+          ]
+        },
+        {
+          "function": "DSIClientStop",
+          "mnemonic": "ldr",
+          "operands": "r0, [r0, #0xb0]",
+          "addresses": [
+            "0x3cfc"
+          ]
+        },
+        {
+          "function": "DSIClientHandleInternalEvent",
+          "mnemonic": "cmn",
+          "operands": "r2, #0xa",
+          "addresses": [
+            "0x3ac0"
+          ]
+        },
+        {
+          "function": "DSIClientHandleInternalEvent",
+          "mnemonic": "str",
+          "operands": "r1, [r0, #0xc]",
+          "addresses": [
+            "0x3aec"
+          ]
+        },
+        {
+          "function": "DSIClientHandleInternalEvent",
+          "mnemonic": "str",
+          "operands": "r2, [r0, #0xac]",
+          "addresses": [
+            "0x3af0"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r6, [sp, #0x20]",
+          "addresses": [
+            "0x4344"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r3, #0x100",
+          "addresses": [
+            "0x4348"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r3, [sp, #0x1c]",
+          "addresses": [
+            "0x4354"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r2, [r4, #0x14]",
+          "addresses": [
+            "0x2e20"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r1, [r4, #0x10]",
+          "addresses": [
+            "0x2e2c"
+          ]
+        }
+      ],
+      "distinct_pattern_checks": 26,
+      "strong_imports": 67,
+      "strong_import_names_without_export_in_captured_libc": [
+        "SBAttachInterface",
+        "SBClearNotification",
+        "SBDetachInterface",
+        "SBOpen",
+        "SBRegisterInterface",
+        "SBSetClientDetachNotification",
+        "SBSetServerAvailableNotification",
+        "SBSetServerDisconnectNotification",
+        "SBUnregisterInterface"
+      ],
+      "remaining_names_are_servicebroker_symbols": true
+    },
+    "libsys_dsi_base.gpp.so.4": {
+      "instruction_checks": [
+        {
+          "function": "DSIClientInit",
+          "mnemonic": "mov",
+          "operands": "r2, #0xe0",
+          "addresses": [
+            "0x4c78"
+          ]
+        },
+        {
+          "function": "DSIClientInit",
+          "mnemonic": "str",
+          "operands": "r8, [r6, #0xa0]",
+          "addresses": [
+            "0x4c9c"
+          ]
+        },
+        {
+          "function": "DSIClientInit",
+          "mnemonic": "str",
+          "operands": "r3, [r6, #0xa4]",
+          "addresses": [
+            "0x4ca0"
+          ]
+        },
+        {
+          "function": "DSIClientFree",
+          "mnemonic": "mov",
+          "operands": "r2, #0xe0",
+          "addresses": [
+            "0x3e68"
+          ]
+        },
+        {
+          "function": "DSIOpen",
+          "mnemonic": "mov",
+          "operands": "r2, #0x40",
+          "addresses": [
+            "0x2de0"
+          ]
+        },
+        {
+          "function": "DSIClientRun",
+          "mnemonic": "ldr",
+          "operands": "r3, [r4, #0xd0]",
+          "addresses": [
+            "0x4920"
+          ]
+        },
+        {
+          "function": "DSIClientRun",
+          "mnemonic": "ldr",
+          "operands": "r3, [r4, #0xdc]",
+          "addresses": [
+            "0x496c"
+          ]
+        },
+        {
+          "function": "DSIClientRun",
+          "mnemonic": "add",
+          "operands": "r7, r4, #0xb0",
+          "addresses": [
+            "0x47e8"
+          ]
+        },
+        {
+          "function": "DSIClientHandleServerAvailable",
+          "mnemonic": "ldr",
+          "operands": "r3, [r5, #0xcc]",
+          "addresses": [
+            "0x4780"
+          ]
+        },
+        {
+          "function": "DSIClientHandleServerAvailable",
+          "mnemonic": "blx",
+          "operands": "r3",
+          "addresses": [
+            "0x4790"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "ldr",
+          "operands": "r3, [r5, #0xd4]",
+          "addresses": [
+            "0x3d3c",
+            "0x3d9c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, #0x10",
+          "addresses": [
+            "0x3d58"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "cmp",
+          "operands": "r0, #0x10",
+          "addresses": [
+            "0x3d6c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, sp",
+          "addresses": [
+            "0x3da0"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "blx",
+          "operands": "r3",
+          "addresses": [
+            "0x3dac"
+          ]
+        },
+        {
+          "function": "DSIClientStop",
+          "mnemonic": "mov",
+          "operands": "r3, r1",
+          "addresses": [
+            "0x3cfc"
+          ]
+        },
+        {
+          "function": "DSIClientStop",
+          "mnemonic": "mvn",
+          "operands": "r2, #9",
+          "addresses": [
+            "0x3d04"
+          ]
+        },
+        {
+          "function": "DSIClientStop",
+          "mnemonic": "ldr",
+          "operands": "r0, [r0, #0xb0]",
+          "addresses": [
+            "0x3d00"
+          ]
+        },
+        {
+          "function": "DSIClientHandleInternalEvent",
+          "mnemonic": "cmn",
+          "operands": "r2, #0xa",
+          "addresses": [
+            "0x3ac4"
+          ]
+        },
+        {
+          "function": "DSIClientHandleInternalEvent",
+          "mnemonic": "str",
+          "operands": "r1, [r0, #0xc]",
+          "addresses": [
+            "0x3af0"
+          ]
+        },
+        {
+          "function": "DSIClientHandleInternalEvent",
+          "mnemonic": "str",
+          "operands": "r2, [r0, #0xac]",
+          "addresses": [
+            "0x3af4"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r6, [sp, #0x20]",
+          "addresses": [
+            "0x4348"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r3, #0x100",
+          "addresses": [
+            "0x434c"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r3, [sp, #0x1c]",
+          "addresses": [
+            "0x4358"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r2, [r4, #0x14]",
+          "addresses": [
+            "0x2e24"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r1, [r4, #0x10]",
+          "addresses": [
+            "0x2e30"
+          ]
+        }
+      ],
+      "distinct_pattern_checks": 26,
+      "strong_imports": 67,
+      "strong_import_names_without_export_in_captured_libc": [
+        "SBAttachInterface",
+        "SBClearNotification",
+        "SBDetachInterface",
+        "SBOpen",
+        "SBRegisterInterface",
+        "SBSetClientDetachNotification",
+        "SBSetServerAvailableNotification",
+        "SBSetServerDisconnectNotification",
+        "SBUnregisterInterface"
+      ],
+      "remaining_names_are_servicebroker_symbols": true
+    }
+  },
+  "hash_summary": {
+    "DSI_variants_and_DID_script_match_report": true,
+    "bm3_memory_script_matches_report": false,
+    "memory_script_difference_explained": false
+  },
+  "ABI_findings": {
+    "callback_offsets_supported": [
+      "0xCC",
+      "0xD0",
+      "0xD4",
+      "0xDC"
+    ],
+    "DSIOpen_clear_bytes": 64,
+    "DSIClientInit_and_Free_clear_bytes": 224,
+    "upstream_client_allocation_460_verified_as_required_size": false,
+    "ClientStop_second_argument_forwarded_to_stop_result": true,
+    "ClientStop_is_synchronous_join": false,
+    "DataResponse_16_byte_header_read_shortfall_calls_assert": true,
+    "response_event_and_payload_ownership_lifetime_verified": false,
+    "actual_server_version_4_5_negotiated": false
+  },
+  "missing_dependencies": {
+    "cpp-ne": [
+      "libsys_dsi_servicebroker.cpp-ne.so.4",
+      "libcpp-ne.so.4"
+    ],
+    "gpp": [
+      "libsys_dsi_servicebroker.gpp.so.4"
+    ]
+  },
+  "pending_primary_evidence": [
+    "saved actual diagnostic response output or packet captures",
+    "original script version matching d46436a3263922330da6af31eb78fdf1fbc2ced4dea44a96aa0af32209e73a99 if historical byte-identity is required"
+  ],
+  "MOST_transport_qualification": "Cached upstream carries an outer 31 01 0F0B routine envelope. An inner read-only OBD request does not make the whole registration/tunnel sequence a passive or routine-free operation; no such sequence was executed here.",
+  "variant_selected_or_worker_built": false,
+  "native_head_unit_or_MOST_RPM_verified": false,
+  "vehicle_measurements_verified_from_original_outputs": false,
+  "car_connection_or_source_script_execution": false,
+  "HMI_or_Android_Auto_changed": false,
+  "GitHub_push": false
+}

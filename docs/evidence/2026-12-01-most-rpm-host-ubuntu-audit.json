@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "kind": "owner_Ubuntu_host_review_original_archive_verification",
+  "archive": {
+    "name": "nbt-most-rpm-host-review.qeax4upw.tar.gz",
+    "bytes": 18048,
+    "sha256": "2f503c83050ac51a4978de0535e301ccd39e8f485a2fe3d88254bf5281cdb57a",
+    "ordinary_files": 16,
+    "links_or_ELFs": false
+  },
+  "all_15_output_manifest_entries_verified": true,
+  "all_nine_source_files_equal_frozen_package": true,
+  "source_sha256": {
+    "DESIGN.md": "ace23558d30e24ba6328e2c393597eae1ba8952e83439a7e5b03159572d9153f",
+    "LICENSE": "24df2844c820d956a289637d518974a2baf1dedbebf2d6973307f8be999f6b81",
+    "PROVENANCE.json": "362f0449f3fc3e8ae9e0d3421650a35d4f3cc2781d868d55be611ed96ad9252e",
+    "README.md": "89baa5b1a0e29f47a1cd3b9523d11795c352a48b011cf36c315e3e649fff462b",
+    "host_replay.c": "cbb2e9cf5f2dc0737026ad758cfd8d6998ec1f5be14c9334c20777ae1604b24f",
+    "rpm_policy.c": "0f9cac0253400e7cb58d742914e6ad58396a437f533230d3f827810a9b8834ff",
+    "rpm_policy.h": "fb3997ee9c17b44ee75d3b490cd2b3eaefa40ed1a769a83e69bcb009058ddcbc",
+    "run_host_review.py": "fc4096b8fe1414b13ae68e3945f0d016420df510c9e1b842dfabd65d688d8643",
+    "test_policy.py": "dc9c00dd1c0a7e65e7c1fc8dd9ae0b5a37b3b69a30c14be79b6b3bd06ce1eff0"
+  },
+  "host": {
+    "python": "3.8.10",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "compiler_first_line": "cc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+  "host_tests_passed": 32,
+  "skipped": 0,
+  "host_tests_seconds": 0.149,
+  "synthetic_replays": 10,
+  "replay_bytes_equal_cloud": true,
+  "replay_sha256": "3c8d989a5d3a812f1905c78e1a4893301cc8beabbd7a0cd036f761958ea3323a",
+  "DSI_or_BMW_library_loaded": false,
+  "QNX_build_or_execution": false,
+  "vehicle_connection": false,
+  "native_worker_implemented": false,
+  "real_watchdog_or_callback_quiescence_verified": false,
+  "live_RPM_verified": false,
+  "GitHub_pushed": false
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-01",
+  "kind": "compile_only_public_QNX_SDK_boundary_capture_and_design",
+  "supporting_reviews": [
+    "docs/2026-12-01-most-rpm-host-ubuntu-results.md",
+    "docs/2026-12-01-diagnostic-primary-review.md",
+    "docs/2026-12-01-dsi-dependencies-review.md",
+    "docs/2026-11-26-supervisor-r2-build-review.md"
+  ],
+  "third_party_worker_source_copied": false,
+  "BMW_or_DSI_library_in_package": false,
+  "private_DSI_ABI_asserted_as_SDK_fact": false,
+  "compiler": "arm-unknown-nto-qnx6.5.0eabi-gcc",
+  "Docker_image": "qnx65-armv7-toolchain:4.9",
+  "allowed_target_outputs": ["sdk_boundary.i", "sdk_boundary.macros.txt", "sdk_boundary.s"],
+  "target_object_or_link_or_execution": false,
+  "milestone_7_modified": false,
+  "vehicle_connection": false,
+  "live_RPM_verified": false
+}

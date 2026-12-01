@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-01",
+  "kind": "host_only_protocol_and_desired_lifecycle_fixture",
+  "upstream_reference": {
+    "repository": "https://github.com/inotbarnacle/ID6_apps_prerelease",
+    "commit": "8567abaadd1305965b3ad39e3222575cd49c507d",
+    "license": "MIT, Copyright (c) 2026 ID6 Apps contributors",
+    "files": {
+      "most_proto.c": "72d4d1d92cefe803105269d8e9553b9ac90bc76f17c5c13e8551de67d06e7a91",
+      "most_proto.h": "5f30588a53121905a04fbe8715370854b536625e430da23882a48f3a27edfdc5",
+      "most_link.c": "b5fc6c5d5c1a4fdcad23b968b0a4a674036fd32fbee32d35b5b804b57668ebf7"
+    },
+    "reuse": "Wire field order/constants inform a new fixed-RPM validator; no upstream runtime implementation is compiled"
+  },
+  "supporting_review_documents": [
+    "docs/2026-12-01-diagnostic-primary-review.md",
+    "docs/2026-12-01-dsi-dependencies-review.md"
+  ],
+  "QNX_or_BMW_file_used_at_build_or_run": false,
+  "request_candidate_hex": "63f031010f0b120002010c",
+  "receive_example": {
+    "key": "0x06F0",
+    "function": "0x0050",
+    "device": "0x1234",
+    "operation": 12,
+    "source": "0xF0",
+    "destination": "0x63",
+    "session": 7,
+    "native_profile_or_DSI_metadata_mapping_verified": false
+  },
+  "guard": "Header rejects __QNX__ and __QNXNTO__",
+  "claims_excluded": [
+    "Actual DSI ABI or service availability",
+    "Actual OS clock/watchdog/blocking-output protection",
+    "Native callback delivery/quiescence",
+    "Live or adapter-free RPM",
+    "HMI activation or crash fix"
+  ]
+}

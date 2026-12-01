@@ -28,13 +28,31 @@ files; no repeat of these successful dummy controls is needed.
 
 A subsequent [owner-supplied diagnostic report](docs/2026-12-01-diagnostic-reads-vehicle-results.md)
 adds **reported Chromebook-side DME/EGS reads over ENET/HSFZ**, including about
-668 RPM, candidate gauge channels and ROM-specific map/ethanol values. The
-report's scripts, packet captures and DSI libraries have not been supplied
-for independent verification here. Head-unit MOST reads, live CDS callbacks
+668 RPM, candidate gauge channels and ROM-specific map/ethanol values. The [subsequent primary-file review](docs/2026-12-01-diagnostic-primary-review.md)
+verifies both supplied DSI libraries and the DID script; the memory script's
+hash differs. The [broker/runtime review](docs/2026-12-01-dsi-dependencies-review.md)
+now closes named import coverage with an explicit socket dependency; original
+responses/pcaps and runtime ABI behavior remain pending. Head-unit MOST reads, live CDS callbacks
 and adapter-free operation remain unverified. Diagnostics is a stronger
 coverage candidate for the desired gauges; it does not remove the HMI pause.
 The assessment preserves the report and qualifies AFR, pressure, ROM,
 runtime and EGS-routing assumptions.
+
+Three original owner Ubuntu review archives now verify **72 host checks**:
+the [fixed protocol/lifecycle model](docs/2026-12-01-most-rpm-host-ubuntu-results.md)
+(32), [public-SDK capture helper](docs/2026-12-01-most-worker-sdk-ubuntu-results.md)
+(14), and [callback/containment host code](docs/2026-12-01-most-worker-host-ubuntu-results.md)
+(26). All source/output pins match; synthetic replays and fixture results
+match cloud bytes. The SDK capture additionally verifies QNX GCC 4.9.4
+compilation of 22 public signatures, four assertions and 39 constants.
+No target was linked/run and no DSI library was loaded. The queue/containment
+code exercises real Linux threads, processes and timers with synthetic packets;
+a native DSI adapter and live MOST RPM remain unverified.
+
+**Resume tomorrow on Ubuntu:** map the actual DSI callback/event/stream fields
+into the tested boundary, then review the native port and containment before
+any target package. No repeat of today's accepted reviews or BMW connection
+is needed. See the [end-of-day stopping point](docs/2026-12-01-checkpoint.md).
 
 ## Earlier investigation and context
 

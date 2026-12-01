@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-01",
+  "kind": "owner_Linux_callback_containment_original_archive_verification",
+  "archive": {
+    "name": "nbt-most-worker-host-review.i2zazm80.tar.gz",
+    "bytes": 21239,
+    "sha256": "7d680d0de2bc25c0507fba1c7cd7b6394216fe43353d0181037478c2e07666ec",
+    "ordinary_files": 18,
+    "links_or_ELFs": false
+  },
+  "all_17_output_manifest_entries_verified": true,
+  "all_eleven_source_files_equal_frozen_preparation": true,
+  "source_sha256": {
+    "DESIGN.md": "4e24b1a97cb764af7cb00a2dc4aae2b59749b406b7a75f6720a262527272592c",
+    "LICENSE": "24df2844c820d956a289637d518974a2baf1dedbebf2d6973307f8be999f6b81",
+    "PROVENANCE.json": "9e8236e5a5078156078a3c800fd48d85b4fe02500e122eee6f9a20c42fadc1c0",
+    "README.md": "acbc2df3f8ee673cb5b6cdcec923d5fbe9a0487faca740f5004db59370d4f9a2",
+    "host_fixture.c": "1380ca3b3caadf6938be96aa97f8e8c9a6bb536971e4dc58605fe92842415651",
+    "review_host.py": "06d3a6feda37d4bc8ea198d0bc3d4c5b43dba63649903f62d53c75207987f807",
+    "rpm_policy.c": "0f9cac0253400e7cb58d742914e6ad58396a437f533230d3f827810a9b8834ff",
+    "rpm_policy.h": "fb3997ee9c17b44ee75d3b490cd2b3eaefa40ed1a769a83e69bcb009058ddcbc",
+    "test_worker.py": "55c24fff9dd848fbfbad84df8012941286eb8cdeae4c2ae8612a8782d0ca1298",
+    "worker_host.c": "a6fb2f4035cfa3a31ae4f19c16cfeaf4dd24d24954bccbe7f1b0f3140d5a7aa9",
+    "worker_host.h": "63a8310cf93bc555491f30c479f8ac1864a05ee75fb5051bf80af00a52ab0cf4"
+  },
+  "host": {
+    "python": "3.8.10",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "compiler_first_line": "cc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+  "host_tests_passed": 26,
+  "skipped": 0,
+  "host_tests_seconds": 3.599,
+  "three_fixture_results_equal_cloud_bytes": true,
+  "fixture_results_sha256": "295e6cff4fc0139038f75d9282cf19ab318a17451a219cc86826efec7c60fcec",
+  "fixture_results": [
+    {
+      "process_exit": 0,
+      "fixture": {
+        "kind": "host_worker_fixture",
+        "scenario": "good",
+        "fixture_complete": true,
+        "rpm": 668.0,
+        "child_collected": true,
+        "owned_child_kill": false,
+        "overflow": false,
+        "synthetic_packet": true,
+        "native_execution": false,
+        "live_RPM_verified": false
+      }
+    },
+    {
+      "process_exit": 1,
+      "fixture": {
+        "kind": "host_worker_fixture",
+        "scenario": "queue-full",
+        "fixture_complete": false,
+        "rpm": null,
+        "child_collected": true,
+        "owned_child_kill": false,
+        "overflow": false,
+        "synthetic_packet": true,
+        "native_execution": false,
+        "live_RPM_verified": false
+      }
+    },
+    {
+      "process_exit": 1,
+      "fixture": {
+        "kind": "host_worker_fixture",
+        "scenario": "stuck",
+        "fixture_complete": false,
+        "rpm": null,
+        "child_collected": true,
+        "owned_child_kill": true,
+        "overflow": false,
+        "synthetic_packet": true,
+        "native_execution": false,
+        "live_RPM_verified": false
+      }
+    }
+  ],
+  "actual_Linux_threads_processes_and_timers_tested": true,
+  "QNX_build_or_execution": false,
+  "DSI_or_BMW_library_loaded": false,
+  "vehicle_or_network_connection": false,
+  "native_callback_quiescence_or_remote_cleanup_verified": false,
+  "producer_freshness_verified": false,
+  "live_RPM_verified": false,
+  "native_DSI_worker_implemented": false,
+  "GitHub_pushed": false
+}

@@ -31,6 +31,23 @@ session topology, not a general replacement for earlier addressing notes:
 older notes used `.102` as a laptop address. The note says 2017; the earlier
 handover said 2018. No change of vehicle identity/year is inferred here.
 
+## Subsequent primary-file review
+
+The owner has now supplied both scripts and both DSI base libraries. The
+[static primary-file review](2026-12-01-diagnostic-primary-review.md) verifies
+the two library hashes and the DID-script hash, both sets of fourteen exports,
+direct dependencies and selected ABI instruction paths. The memory script's
+hash differs from the original claim; its current source still constructs the
+five stated single-byte reads. Source inspection confirms the normal read
+request lists and EGS address 18; it does not verify actual responses.
+
+The initial missing-file statements above record the earlier report-only
+stage. Original response output and packet captures remain absent; actual
+vehicle values and ROM remain reported. The [later broker/runtime archive](2026-12-01-dsi-dependencies-review.md) now
+closes both named dependency families when the captured socket provider is
+explicitly retained. No worker variant is selected or runtime ABI certified.
+No original report/hash is overwritten or silently reclassified.
+
 ## Reported diagnostic channels
 
 The following values are transcribed from the report, not calibrated or
