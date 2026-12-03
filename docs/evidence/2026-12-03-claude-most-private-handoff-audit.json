@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "kind": "private_Claude_MOST_followup_delivery",
+  "archive": "nbt-claude-most-followup-private-20261203.zip",
+  "bytes": 51068,
+  "sha256": "1eff486ab2e0a0a894b650919a11449397de61a4de68e7c4e012684d61589a2d",
+  "ordinary_files": 8,
+  "includes_two_private_owner_DSI_ELFs": true,
+  "DSI_sha256": {
+    "libsys_dsi_base.cpp-ne.so.4": "70f2182907599850094b013cd5794853cbc6517be4c24203659b73ec46d20896",
+    "libsys_dsi_base.gpp.so.4": "6a25bdb99fdfabccf5a8189c1fc21b5f74083229d8db179110357f64300871ed"
+  },
+  "readback_verified": true,
+  "binaries_committed_to_Git": false,
+  "external_message_sent": false,
+  "CDS_remains_main_priority": true,
+  "vehicle_or_library_execution": false,
+  "GitHub_pushed": false
+}

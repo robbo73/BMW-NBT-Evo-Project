@@ -1,0 +1,468 @@
+{
+  "date": "2026-12-03",
+  "kind": "independent_static_check_of_owner_supplied_Claude_MOST_report",
+  "report": {
+    "file": "2026-12-03-most-schema-correlation-review.md",
+    "bytes": 10241,
+    "sha256": "262048352c95286bfa7044b612cf8720020ee2b3aa2f6c0de415a12bcc45bce4"
+  },
+  "HmiMain3D_sha256": "027cf939eb503cb55048fba575b4155d28acfaec62020d40d6ea1caa3204b8cf",
+  "selected_pattern_count": 46,
+  "instruction_checks": [
+    {
+      "range": "InformationProcessMessageStub",
+      "mnemonic": "ldr",
+      "operands": "r0, [r0, #0x1a8]",
+      "addresses": [
+        "0x2423cac"
+      ]
+    },
+    {
+      "range": "InformationProcessMessageStub",
+      "mnemonic": "b",
+      "operands": "#0x2423b48",
+      "addresses": [
+        "0x2423cb4"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldrb",
+      "operands": "r3, [r4, #0x14]",
+      "addresses": [
+        "0x2423b7c",
+        "0x2423c14"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "sub",
+      "operands": "r3, r3, #0xa",
+      "addresses": [
+        "0x2423b80"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "cmp",
+      "operands": "r3, #1",
+      "addresses": [
+        "0x2423b88"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldr",
+      "operands": "r3, [r4, #0x1c]",
+      "addresses": [
+        "0x2423b9c",
+        "0x2423c2c"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "moveq",
+      "operands": "r5, #0xc",
+      "addresses": [
+        "0x2423ba8"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "addne",
+      "operands": "r5, r5, #0xc",
+      "addresses": [
+        "0x2423bb0"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "uxthne",
+      "operands": "r5, r5",
+      "addresses": [
+        "0x2423bb4"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r5, [r0, #1]",
+      "addresses": [
+        "0x2423bc0"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "lsr",
+      "operands": "r3, r5, #8",
+      "addresses": [
+        "0x2423bc4"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0]",
+      "addresses": [
+        "0x2423bc8"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "mov",
+      "operands": "r3, #2",
+      "addresses": [
+        "0x2423bcc"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #2]",
+      "addresses": [
+        "0x2423bd0"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "mvn",
+      "operands": "r3, #0x24",
+      "addresses": [
+        "0x2423bd4"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #3]",
+      "addresses": [
+        "0x2423bd8"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldrh",
+      "operands": "r3, [r4, #0xe]",
+      "addresses": [
+        "0x2423bdc",
+        "0x2423be8"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #4]",
+      "addresses": [
+        "0x2423be4"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #5]",
+      "addresses": [
+        "0x2423bec"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldrb",
+      "operands": "r3, [r4, #0x10]",
+      "addresses": [
+        "0x2423bf0"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #6]",
+      "addresses": [
+        "0x2423bf4"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldrb",
+      "operands": "r3, [r4, #0x11]",
+      "addresses": [
+        "0x2423bf8"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #7]",
+      "addresses": [
+        "0x2423bfc"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldrh",
+      "operands": "r3, [r4, #0x12]",
+      "addresses": [
+        "0x2423c00",
+        "0x2423c0c"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #8]",
+      "addresses": [
+        "0x2423c08"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #9]",
+      "addresses": [
+        "0x2423c10"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #0xa]",
+      "addresses": [
+        "0x2423c18"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldr",
+      "operands": "r3, [r4]",
+      "addresses": [
+        "0x2423c1c"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "movne",
+      "operands": "r3, #1",
+      "addresses": [
+        "0x2423c24"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "strb",
+      "operands": "r3, [r0, #0xb]",
+      "addresses": [
+        "0x2423c28"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "add",
+      "operands": "r1, r3, #8",
+      "addresses": [
+        "0x2423c3c"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "add",
+      "operands": "r0, r0, #0xc",
+      "addresses": [
+        "0x2423c4c"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldr",
+      "operands": "r3, [r7, #0xec]",
+      "addresses": [
+        "0x2423c54"
+      ]
+    },
+    {
+      "range": "notification_forwarding_helper",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0x18]",
+      "addresses": [
+        "0x2423c64"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "bl",
+      "operands": "#0x24f75c0",
+      "addresses": [
+        "0x2423d24"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "ldr",
+      "operands": "r0, [fp, #-0x20]",
+      "addresses": [
+        "0x2423dc0"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "ldrb",
+      "operands": "r3, [r0, #0x14]",
+      "addresses": [
+        "0x2423dc8",
+        "0x2423dec"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "tst",
+      "operands": "r3, #4",
+      "addresses": [
+        "0x2423dcc",
+        "0x2423df0"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "bl",
+      "operands": "#0x24f8180",
+      "addresses": [
+        "0x2423de4",
+        "0x2423e04"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "bl",
+      "operands": "#0x24f75b8",
+      "addresses": [
+        "0x2423db4"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "bl",
+      "operands": "#0x24f7898",
+      "addresses": [
+        "0x2423e0c"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "str",
+      "operands": "r0, [r5, #0x6fc]",
+      "addresses": [
+        "0x2423dbc"
+      ]
+    },
+    {
+      "range": "unrelated_probe_timer_routine",
+      "mnemonic": "str",
+      "operands": "r0, [r5, #0x700]",
+      "addresses": [
+        "0x2423e3c"
+      ]
+    },
+    {
+      "range": "ResponseMOSTClient_helper",
+      "mnemonic": "str",
+      "operands": "r5, [r4, #0x2e0]",
+      "addresses": [
+        "0x2423a78"
+      ]
+    },
+    {
+      "range": "ResponseMOSTClient_helper",
+      "mnemonic": "strh",
+      "operands": "r7, [r4, r3]",
+      "addresses": [
+        "0x2423a80"
+      ]
+    },
+    {
+      "range": "ResponseMOSTClient_helper",
+      "mnemonic": "mov",
+      "operands": "r3, #0x2e4",
+      "addresses": [
+        "0x2423a74",
+        "0x2423a88"
+      ]
+    }
+  ],
+  "PLT_resolutions": {
+    "0x24f75c0": {
+      "symbol": "_ZN15OTF_CppScopeUseC1EPK17tagOTF_ScopeEntry",
+      "demangled": "OTF_CppScopeUse::OTF_CppScopeUse(tagOTF_ScopeEntry const*)"
+    },
+    "0x24f7830": {
+      "symbol": "_ZN15OTF_CppScopeUseD1Ev",
+      "demangled": "OTF_CppScopeUse::~OTF_CppScopeUse()"
+    },
+    "0x24f7498": {
+      "symbol": "_ZN16CHmiBufferStream16getBufferSetSizeEj",
+      "demangled": "CHmiBufferStream::getBufferSetSize(unsigned int)"
+    },
+    "0x24f7ff0": {
+      "symbol": "memcpy",
+      "demangled": "memcpy"
+    },
+    "0x24f75b8": {
+      "symbol": "bio_probe_create",
+      "demangled": "bio_probe_create"
+    },
+    "0x24f7898": {
+      "symbol": "_Z11getHmiTimerP12IHmiProcUnit",
+      "demangled": "getHmiTimer(IHmiProcUnit*)"
+    },
+    "0x24f8180": {
+      "symbol": "OTF_trace",
+      "demangled": "OTF_trace"
+    },
+    "0x24f7ac8": {
+      "symbol": "_Z16HmiAssertCommentPKcS0_jS0_bS0_z",
+      "demangled": "HmiAssertComment(char const*, char const*, unsigned int, char const*, bool, char const*, ...)"
+    }
+  },
+  "HMI_DSI_needed_entries": [
+    "libsys_dsi_commonapi21.gpp.so.2",
+    "libsys_dsi_colibry.gpp.so.8",
+    "libsys_dsi_trace.gpp.so.6",
+    "libsys_dsi_base.gpp.so.4",
+    "libsys_dsi_servicebroker.gpp.so.4"
+  ],
+  "HMI_DSI_import_names": [
+    "DSIClientClearAllNotifications",
+    "DSIClientClearNotification",
+    "DSIClientFree",
+    "DSIClientInit",
+    "DSIClientRun",
+    "DSIClientSendRegister",
+    "DSIClientSendRequest",
+    "DSIClientSetNotification",
+    "DSIClientStop",
+    "DSIClose",
+    "DSIConnection_AddClient",
+    "DSIConnection_Init",
+    "DSIConnection_Start",
+    "DSIConnection_Stop",
+    "DSICreateId",
+    "DSIInit",
+    "DSIOpen",
+    "DSIPostInternalEvent",
+    "DSIRead",
+    "DSIReadBuffer",
+    "DSIReadString",
+    "DSISendInternalEvent",
+    "DSIWrite",
+    "DSIWriteBuffer",
+    "DSIWriteString2"
+  ],
+  "serializer_offset_and_big_endian_internal_buffer_findings_supported": true,
+  "serializer_output_is_native_DSI_body_or_bus_wire_format_verified": false,
+  "routine_0x2423cfc_is_incoming_message_correlation_handler": false,
+  "routine_0x2423cfc_probe_timer_and_OTF_calls_verified": true,
+  "global_request_correlation_absence_proven": false,
+  "native_MOST_event_type_schema_verified": false,
+  "DSI_bases_already_available_to_Codex": true,
+  "CDS_remains_main_priority": true,
+  "native_or_vehicle_execution": false,
+  "live_MOST_RPM_verified": false,
+  "GitHub_pushed": false
+}

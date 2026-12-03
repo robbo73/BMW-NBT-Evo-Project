@@ -1,0 +1,830 @@
+{
+  "date": "2026-12-03",
+  "scope": "Static ELF instruction and upstream source review only; no library loading",
+  "libraries": {
+    "libsys_dsi_base.cpp-ne.so.4": {
+      "sha256": "70f2182907599850094b013cd5794853cbc6517be4c24203659b73ec46d20896",
+      "distinct_pattern_checks": 49,
+      "checks": [
+        {
+          "function": "DSIReset",
+          "mnemonic": "str",
+          "operands": "r1, [r4]",
+          "addresses": [
+            "0x2d8c"
+          ]
+        },
+        {
+          "function": "DSIReset",
+          "mnemonic": "str",
+          "operands": "r3, [r4, #0xc]",
+          "addresses": [
+            "0x2da8"
+          ]
+        },
+        {
+          "function": "DSIReset",
+          "mnemonic": "str",
+          "operands": "r3, [r4, #4]",
+          "addresses": [
+            "0x2dac"
+          ]
+        },
+        {
+          "function": "DSISetCapacity",
+          "mnemonic": "bic",
+          "operands": "r1, r1, #0x7f",
+          "addresses": [
+            "0x302c"
+          ]
+        },
+        {
+          "function": "DSISetCapacity",
+          "mnemonic": "add",
+          "operands": "r1, r1, #0x80",
+          "addresses": [
+            "0x3030"
+          ]
+        },
+        {
+          "function": "DSISetCapacity",
+          "mnemonic": "str",
+          "operands": "r1, [r4]",
+          "addresses": [
+            "0x3034"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r2, [r4, #0x14]",
+          "addresses": [
+            "0x2e20"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r1, [r4, #0x10]",
+          "addresses": [
+            "0x2e2c"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r2, [r4, #0xc]",
+          "addresses": [
+            "0x2e3c"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "sub",
+          "operands": "ip, r3, #1",
+          "addresses": [
+            "0x2e40"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "tst",
+          "operands": "ip, r2",
+          "addresses": [
+            "0x2e44"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "addne",
+          "operands": "r2, r3, r2",
+          "addresses": [
+            "0x2e48"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "rsbne",
+          "operands": "r3, r3, #0",
+          "addresses": [
+            "0x2e4c"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "andne",
+          "operands": "r2, r3, r2",
+          "addresses": [
+            "0x2e50"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "add",
+          "operands": "ip, r2, r5",
+          "addresses": [
+            "0x2e58"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "cmp",
+          "operands": "ip, r3",
+          "addresses": [
+            "0x2e60"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "strgt",
+          "operands": "r3, [r4, #0x14]",
+          "addresses": [
+            "0x2e6c"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "mov",
+          "operands": "r0, r5",
+          "addresses": [
+            "0x2e84"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "str",
+          "operands": "r5, [r4, #0xc]",
+          "addresses": [
+            "0x2e8c"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "ldr",
+          "operands": "r0, [r4, #4]",
+          "addresses": [
+            "0x37c0",
+            "0x3848"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "moveq",
+          "operands": "r0, #0x10",
+          "addresses": [
+            "0x37d0"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "sub",
+          "operands": "r2, r3, #1",
+          "addresses": [
+            "0x37e4"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "tst",
+          "operands": "r0, r2",
+          "addresses": [
+            "0x37ec"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "addne",
+          "operands": "r0, r0, r3",
+          "addresses": [
+            "0x37f4"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "rsbne",
+          "operands": "r3, r3, #0",
+          "addresses": [
+            "0x37f8"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "andne",
+          "operands": "r0, r0, r3",
+          "addresses": [
+            "0x37fc"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "strne",
+          "operands": "r0, [r4, #4]",
+          "addresses": [
+            "0x3804"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "mov",
+          "operands": "r0, r5",
+          "addresses": [
+            "0x3814"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "str",
+          "operands": "r5, [r4, #4]",
+          "addresses": [
+            "0x381c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "ldr",
+          "operands": "r3, [r5, #0xd4]",
+          "addresses": [
+            "0x3d38",
+            "0x3d98"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, #0x10",
+          "addresses": [
+            "0x3d54"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r1, sp",
+          "addresses": [
+            "0x3d58"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r3, #1",
+          "addresses": [
+            "0x3d5c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "cmp",
+          "operands": "r0, #0x10",
+          "addresses": [
+            "0x3d68"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "ldr",
+          "operands": "ip, [sp, #0xc]",
+          "addresses": [
+            "0x3d90"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "str",
+          "operands": "ip, [r5, #0xc4]",
+          "addresses": [
+            "0x3da4"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, sp",
+          "addresses": [
+            "0x3d9c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "blx",
+          "operands": "r3",
+          "addresses": [
+            "0x3da8"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r3, #0",
+          "addresses": [
+            "0x3dac"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "str",
+          "operands": "r3, [r5, #0xc4]",
+          "addresses": [
+            "0x3db0"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r6, r1",
+          "addresses": [
+            "0x42e4"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r7, r2",
+          "addresses": [
+            "0x42e8"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r6, [sp, #0x20]",
+          "addresses": [
+            "0x4344"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r3, #0x100",
+          "addresses": [
+            "0x4348"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r7, [sp, #0x24]",
+          "addresses": [
+            "0x434c"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r3, [sp, #0x1c]",
+          "addresses": [
+            "0x4354"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "ldrne",
+          "operands": "r0, [sp, #0x24]",
+          "addresses": [
+            "0x437c"
+          ]
+        },
+        {
+          "function": "DSISend",
+          "mnemonic": "mvn",
+          "operands": "r3, #0",
+          "addresses": [
+            "0x3380"
+          ]
+        },
+        {
+          "function": "DSISend",
+          "mnemonic": "str",
+          "operands": "r3, [sp, #0x14]",
+          "addresses": [
+            "0x3384"
+          ]
+        }
+      ]
+    },
+    "libsys_dsi_base.gpp.so.4": {
+      "sha256": "6a25bdb99fdfabccf5a8189c1fc21b5f74083229d8db179110357f64300871ed",
+      "distinct_pattern_checks": 49,
+      "checks": [
+        {
+          "function": "DSIReset",
+          "mnemonic": "str",
+          "operands": "r1, [r4]",
+          "addresses": [
+            "0x2d90"
+          ]
+        },
+        {
+          "function": "DSIReset",
+          "mnemonic": "str",
+          "operands": "r3, [r4, #0xc]",
+          "addresses": [
+            "0x2dac"
+          ]
+        },
+        {
+          "function": "DSIReset",
+          "mnemonic": "str",
+          "operands": "r3, [r4, #4]",
+          "addresses": [
+            "0x2db0"
+          ]
+        },
+        {
+          "function": "DSISetCapacity",
+          "mnemonic": "bic",
+          "operands": "r1, r1, #0x7f",
+          "addresses": [
+            "0x3030"
+          ]
+        },
+        {
+          "function": "DSISetCapacity",
+          "mnemonic": "add",
+          "operands": "r1, r1, #0x80",
+          "addresses": [
+            "0x3034"
+          ]
+        },
+        {
+          "function": "DSISetCapacity",
+          "mnemonic": "str",
+          "operands": "r1, [r4]",
+          "addresses": [
+            "0x3038"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r2, [r4, #0x14]",
+          "addresses": [
+            "0x2e24"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r1, [r4, #0x10]",
+          "addresses": [
+            "0x2e30"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "ldr",
+          "operands": "r2, [r4, #0xc]",
+          "addresses": [
+            "0x2e40"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "sub",
+          "operands": "ip, r3, #1",
+          "addresses": [
+            "0x2e44"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "tst",
+          "operands": "ip, r2",
+          "addresses": [
+            "0x2e48"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "addne",
+          "operands": "r2, r3, r2",
+          "addresses": [
+            "0x2e4c"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "rsbne",
+          "operands": "r3, r3, #0",
+          "addresses": [
+            "0x2e50"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "andne",
+          "operands": "r2, r3, r2",
+          "addresses": [
+            "0x2e54"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "add",
+          "operands": "ip, r2, r5",
+          "addresses": [
+            "0x2e5c"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "cmp",
+          "operands": "ip, r3",
+          "addresses": [
+            "0x2e64"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "strgt",
+          "operands": "r3, [r4, #0x14]",
+          "addresses": [
+            "0x2e70"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "mov",
+          "operands": "r0, r5",
+          "addresses": [
+            "0x2e88"
+          ]
+        },
+        {
+          "function": "DSIRead",
+          "mnemonic": "str",
+          "operands": "r5, [r4, #0xc]",
+          "addresses": [
+            "0x2e90"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "ldr",
+          "operands": "r0, [r4, #4]",
+          "addresses": [
+            "0x37c4",
+            "0x384c"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "moveq",
+          "operands": "r0, #0x10",
+          "addresses": [
+            "0x37d4"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "sub",
+          "operands": "r2, r3, #1",
+          "addresses": [
+            "0x37e8"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "tst",
+          "operands": "r0, r2",
+          "addresses": [
+            "0x37f0"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "addne",
+          "operands": "r0, r0, r3",
+          "addresses": [
+            "0x37f8"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "rsbne",
+          "operands": "r3, r3, #0",
+          "addresses": [
+            "0x37fc"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "andne",
+          "operands": "r0, r0, r3",
+          "addresses": [
+            "0x3800"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "strne",
+          "operands": "r0, [r4, #4]",
+          "addresses": [
+            "0x3808"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "mov",
+          "operands": "r0, r5",
+          "addresses": [
+            "0x3818"
+          ]
+        },
+        {
+          "function": "DSIWrite",
+          "mnemonic": "str",
+          "operands": "r5, [r4, #4]",
+          "addresses": [
+            "0x3820"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "ldr",
+          "operands": "r3, [r5, #0xd4]",
+          "addresses": [
+            "0x3d3c",
+            "0x3d9c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, #0x10",
+          "addresses": [
+            "0x3d58"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r1, sp",
+          "addresses": [
+            "0x3d5c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r3, #1",
+          "addresses": [
+            "0x3d60"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "cmp",
+          "operands": "r0, #0x10",
+          "addresses": [
+            "0x3d6c"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "ldr",
+          "operands": "ip, [sp, #0xc]",
+          "addresses": [
+            "0x3d94"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "str",
+          "operands": "ip, [r5, #0xc4]",
+          "addresses": [
+            "0x3da8"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r2, sp",
+          "addresses": [
+            "0x3da0"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "blx",
+          "operands": "r3",
+          "addresses": [
+            "0x3dac"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "mov",
+          "operands": "r3, #0",
+          "addresses": [
+            "0x3db0"
+          ]
+        },
+        {
+          "function": "DSIClientDataResponse",
+          "mnemonic": "str",
+          "operands": "r3, [r5, #0xc4]",
+          "addresses": [
+            "0x3db4"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r6, r1",
+          "addresses": [
+            "0x42e8"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r7, r2",
+          "addresses": [
+            "0x42ec"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r6, [sp, #0x20]",
+          "addresses": [
+            "0x4348"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "mov",
+          "operands": "r3, #0x100",
+          "addresses": [
+            "0x434c"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r7, [sp, #0x24]",
+          "addresses": [
+            "0x4350"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "str",
+          "operands": "r3, [sp, #0x1c]",
+          "addresses": [
+            "0x4358"
+          ]
+        },
+        {
+          "function": "DSIClientSendRequest",
+          "mnemonic": "ldrne",
+          "operands": "r0, [sp, #0x24]",
+          "addresses": [
+            "0x4380"
+          ]
+        },
+        {
+          "function": "DSISend",
+          "mnemonic": "mvn",
+          "operands": "r3, #0",
+          "addresses": [
+            "0x3384"
+          ]
+        },
+        {
+          "function": "DSISend",
+          "mnemonic": "str",
+          "operands": "r3, [sp, #0x14]",
+          "addresses": [
+            "0x3388"
+          ]
+        }
+      ]
+    }
+  },
+  "upstream_commit": "8567abaadd1305965b3ad39e3222575cd49c507d",
+  "upstream_source_sha256": {
+    "src/common/most/dsi_client.c": "3f6d08285d0260007feaa3b9e1798e79f6ff204d220c7d07502829f70c988536",
+    "src/common/most/dsi_abi.h": "d78d1308178488bbcd231b5b1f87702e277b9fb8e85398d7988e1500d0f7b0e5",
+    "tests/fake_dsi.c": "96267a9c2f5dd8ece18d74b95ca4170174bc2f821d2bbd770f5e1524c4c8498a",
+    "tests/fake_dme.c": "a8c6f7e00dc6c38c3f355836c4508330b0436b5e2c88f6adea40ca7ff8786b4b"
+  },
+  "primary_supported": [
+    "16-byte callback stack copy",
+    "word3 exposed at app+C4 only during callback",
+    "4-byte read/write alignment and count return",
+    "request argument3 copied to header word3",
+    "DSISend supplies -1 to timed send",
+    "Read compares allocation-capacity word0 rather than used-length word4",
+    "Reset sets exact capacity and zeroes used/read cursors; growth rounds capacity"
+  ],
+  "upstream_only_not_primary_confirmed": [
+    "MOST event IDs and type 0x200",
+    "MOST scalar field order and message-client meaning",
+    "op 12 and flags 0 for RPM status",
+    "payload address pair F0 63"
+  ],
+  "request_cookie_equals_notification_cookie_verified": false,
+  "live_profile_verified": false
+}

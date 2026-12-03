@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "kind": "owner_DSI_copied_message_host_original_archive_verification",
+  "archive": {
+    "name": "nbt-dsi-message-host-review.ps1ffdcs.tar.gz",
+    "bytes": 14488,
+    "sha256": "47a767916fc89bcfc8646abc6227c751facec87e63b035f2ee5610052f341d89",
+    "ordinary_files": 15,
+    "links_or_ELFs": false
+  },
+  "all_14_output_manifest_entries_verified": true,
+  "all_eight_source_files_equal_frozen_preparation": true,
+  "source_sha256": {
+    "DESIGN.md": "a976591acf2245184a6c9baba7077f290c81fa4b1e05dc40392b77d2683f1f4d",
+    "LICENSE": "24df2844c820d956a289637d518974a2baf1dedbebf2d6973307f8be999f6b81",
+    "PROVENANCE.json": "188f27383bbeaaa21dd56a7a610be7f8eb56ff2b93d5572043d86f11c62f4bda",
+    "README.md": "7660a8b92063c01a86cd59b6ef307d795c41c09ff8cce1e042328d00a0aeae6b",
+    "dsi_message.c": "1217872c4fd7c1035b588d66df8bb9f0d07ee54ee92b38fb3975184fe477fefd",
+    "dsi_message.h": "dffb7cfef5e5edf69844c15e7ec5e6e91fec18e5529459971cc28ac167241554",
+    "review_mapping.py": "5e2b30cd0c8cd58b285bb7b0d6f932b92538fe663c8a21344fe8c70da33d7b86",
+    "test_mapping.py": "fd979b5d6a7b1223b56d7d954718bedc87526a3333462e5b3dccdbbe615eafad"
+  },
+  "host": {
+    "python": "3.8.10",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "compiler_first_line": "cc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0",
+  "host_tests_passed": 21,
+  "skipped": 0,
+  "host_tests_seconds": 0.123,
+  "four_mapping_fixture_bytes_equal_cloud": true,
+  "mapping_fixtures_sha256": "6dfb9f8f592ae3ce0a8b0306f3b3eafc3dc52f7b3445dffb0e96692e9bb2ea19",
+  "fixture_routing_issues": {
+    "aligned": 0,
+    "different-cookie": 0,
+    "transmit-echo": 2,
+    "status-flags": 4
+  },
+  "QNX_build_or_execution": false,
+  "DSI_or_BMW_library_loaded": false,
+  "vehicle_or_network_connection": false,
+  "native_MOST_schema_verified": false,
+  "request_cookie_echo_verified": false,
+  "old_live_model_bridge_available": false,
+  "producer_freshness_verified": false,
+  "live_RPM_verified": false,
+  "GitHub_pushed": false
+}

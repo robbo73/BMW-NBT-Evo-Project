@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-03",
+  "kind": "CDS_candidate_and_primary_framework_lifecycle_static_review",
+  "car_AppFramework_sha256": "057618b81375564f5255308a3c59111dd1e9eb57e43e38b7a858bff04ab41ce5",
+  "source_sha256": "1b3b8e343dcabea75036e2c473ccc71a51a2cbd240c84d5de5eb070e0accf853",
+  "initialization_only_source_sha256": "d742b624263cc16f30d7809d942e6ac1e5267466fa312db985977f9a3dc3c776",
+  "instruction_pattern_checks": [
+    {
+      "function": "_ZN3bmw9PluginAppD0Ev",
+      "mnemonic": "bl",
+      "operands": "#0x66b4",
+      "addresses": [
+        "0x6880"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD0Ev",
+      "mnemonic": "add",
+      "operands": "r0, r4, #0x128",
+      "addresses": [
+        "0x68a8",
+        "0x68b8"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD0Ev",
+      "mnemonic": "bl",
+      "operands": "#0x87e0",
+      "addresses": [
+        "0x68ac",
+        "0x68bc"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD0Ev",
+      "mnemonic": "bl",
+      "operands": "#0xaa28",
+      "addresses": [
+        "0x6a54",
+        "0x6a60"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD0Ev",
+      "mnemonic": "bl",
+      "operands": "#0x4db0",
+      "addresses": [
+        "0x6a98"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp8finalizeEv",
+      "mnemonic": "ldr",
+      "operands": "r2, [r0, #0x10c]",
+      "addresses": [
+        "0x50ec"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp8finalizeEv",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0x5c]",
+      "addresses": [
+        "0x5108"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp8finalizeEv",
+      "mnemonic": "blx",
+      "operands": "r3",
+      "addresses": [
+        "0x510c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp15invokeCDSUpdateERNS_11BasicStringIcEERNS1_ItEE",
+      "mnemonic": "add",
+      "operands": "r0, r0, #0x128",
+      "addresses": [
+        "0x57f8"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp15invokeCDSUpdateERNS_11BasicStringIcEERNS1_ItEE",
+      "mnemonic": "ldr",
+      "operands": "r0, [r3, #0xc]",
+      "addresses": [
+        "0x5810"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp15invokeCDSUpdateERNS_11BasicStringIcEERNS1_ItEE",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0x10]",
+      "addresses": [
+        "0x5818"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp15invokeCDSUpdateERNS_11BasicStringIcEERNS1_ItEE",
+      "mnemonic": "blx",
+      "operands": "r3",
+      "addresses": [
+        "0x581c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp36cdsRemovePropertyChangedEventHandlerERNS_11BasicStringIcEE",
+      "mnemonic": "add",
+      "operands": "r5, r0, #0x128",
+      "addresses": [
+        "0x5888"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp36cdsRemovePropertyChangedEventHandlerERNS_11BasicStringIcEE",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0xa0]",
+      "addresses": [
+        "0x589c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp36cdsRemovePropertyChangedEventHandlerERNS_11BasicStringIcEE",
+      "mnemonic": "blx",
+      "operands": "r3",
+      "addresses": [
+        "0x58a0"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp36cdsRemovePropertyChangedEventHandlerERNS_11BasicStringIcEE",
+      "mnemonic": "bl",
+      "operands": "#0x8864",
+      "addresses": [
+        "0x58c4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD1Ev",
+      "mnemonic": "bl",
+      "operands": "#0x66b4",
+      "addresses": [
+        "0x6b08"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD1Ev",
+      "mnemonic": "add",
+      "operands": "r0, r4, #0x128",
+      "addresses": [
+        "0x6b30",
+        "0x6b40"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD1Ev",
+      "mnemonic": "bl",
+      "operands": "#0x87e0",
+      "addresses": [
+        "0x6b34",
+        "0x6b44"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginAppD1Ev",
+      "mnemonic": "bl",
+      "operands": "#0xaa28",
+      "addresses": [
+        "0x6cdc",
+        "0x6ce8"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "bl",
+      "operands": "#0xa8f0",
+      "addresses": [
+        "0x6740"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "add",
+      "operands": "r0, r4, #0x110",
+      "addresses": [
+        "0x6744"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "bl",
+      "operands": "#0x4e94",
+      "addresses": [
+        "0x6748"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0xc]",
+      "addresses": [
+        "0x6758"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp13handleMessageERKNS_7MessageE",
+      "mnemonic": "b",
+      "operands": "#0x643c",
+      "addresses": [
+        "0x62ac"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp13handleMessageERKNS_7MessageE",
+      "mnemonic": "bl",
+      "operands": "#0x4e28",
+      "addresses": [
+        "0x6460",
+        "0x659c",
+        "0x65f4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp13handleMessageERKNS_7MessageE",
+      "mnemonic": "bl",
+      "operands": "#0x4e64",
+      "addresses": [
+        "0x6474"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp13handleMessageERKNS_7MessageE",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0x78]",
+      "addresses": [
+        "0x6490"
+      ]
+    }
+  ],
+  "pattern_count": 28,
+  "base_onFinalize_address": "0x5124",
+  "base_onFinalize_exact_empty_body_verified": true,
+  "CDS_dispatch_message_id": "0x40000005",
+  "CDS_dispatch_case": "0x643c",
+  "CDS_dispatch_virtual_offset": "0x78",
+  "CDS_dispatch_vtable_relocation": {
+    "slot": "0xd1b8",
+    "type": 2,
+    "symbol": "_ZN3bmw9PluginApp15invokeCDSUpdateERNS_11BasicStringIcEERNS1_ItEE",
+    "symbol_value": "0x57e8",
+    "addend": 0
+  },
+  "callback_map_offset": "0x128",
+  "source_subscription_call_sites_in_runnable": 8,
+  "source_initial_get_call_sites": 1,
+  "source_explicit_remove_calls": 0,
+  "source_posts_subscription_and_status_after_base_init_without_success_gate": true,
+  "normal_stop_has_distinct_handler_semaphore_connector_path": true,
+  "callback_quiescence_or_thread_affinity_runtime_verified": false,
+  "custom_HMI_admission_or_loading_verified": false,
+  "historical_crash_cause_proven_by_these_findings": false,
+  "vehicle_or_native_execution": false,
+  "source_or_binary_modified": false,
+  "live_CDS_RPM_verified": false,
+  "GitHub_pushed": false
+}

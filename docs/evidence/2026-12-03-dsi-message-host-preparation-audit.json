@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "kind": "host_only_copied_DSI_field_mapping_delivery",
+  "archive": {
+    "name": "nbt-dsi-message-host-prep.tar.gz",
+    "bytes": 13207,
+    "sha256": "c6dac05af4b295bc8171e06d79f8d6cd39700de5522ca89f43891be9078b3d24",
+    "ordinary_files": 9,
+    "links_or_ELFs": false
+  },
+  "source_sha256": {
+    "DESIGN.md": "a976591acf2245184a6c9baba7077f290c81fa4b1e05dc40392b77d2683f1f4d",
+    "LICENSE": "24df2844c820d956a289637d518974a2baf1dedbebf2d6973307f8be999f6b81",
+    "PROVENANCE.json": "188f27383bbeaaa21dd56a7a610be7f8eb56ff2b93d5572043d86f11c62f4bda",
+    "README.md": "7660a8b92063c01a86cd59b6ef307d795c41c09ff8cce1e042328d00a0aeae6b",
+    "dsi_message.c": "1217872c4fd7c1035b588d66df8bb9f0d07ee54ee92b38fb3975184fe477fefd",
+    "dsi_message.h": "dffb7cfef5e5edf69844c15e7ec5e6e91fec18e5529459971cc28ac167241554",
+    "review_mapping.py": "5e2b30cd0c8cd58b285bb7b0d6f932b92538fe663c8a21344fe8c70da33d7b86",
+    "test_mapping.py": "fd979b5d6a7b1223b56d7d954718bedc87526a3333462e5b3dccdbbe615eafad"
+  },
+  "host_tests_passed": 21,
+  "skipped": 0,
+  "fresh_extraction_source_bytes_verified": true,
+  "complete_helper_passed_from_fresh_extraction": true,
+  "four_mapping_fixture_bytes_equal_first_cloud_run": true,
+  "fresh_review_archive_sha256": "6d25e125426e0eae788bb941adf2f38dcb00dad321ad15d55bfba8efe3e8ce56",
+  "owner_Ubuntu_result_verified": false,
+  "QNX_build_or_execution": false,
+  "DSI_or_BMW_library_loaded": false,
+  "vehicle_or_network_connection": false,
+  "native_MOST_schema_or_request_cookie_echo_verified": false,
+  "old_live_model_bridge_available": false,
+  "live_RPM_verified": false,
+  "GitHub_pushed": false
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03",
+  "kind": "host_only_copied_DSI_message_mapping",
+  "upstream_repository": "https://github.com/inotbarnacle/ID6_apps_prerelease",
+  "upstream_commit": "8567abaadd1305965b3ad39e3222575cd49c507d",
+  "upstream_source_sha256": {
+    "src/common/most/dsi_client.c": "3f6d08285d0260007feaa3b9e1798e79f6ff204d220c7d07502829f70c988536",
+    "src/common/most/dsi_abi.h": "d78d1308178488bbcd231b5b1f87702e277b9fb8e85398d7988e1500d0f7b0e5",
+    "tests/fake_dsi.c": "96267a9c2f5dd8ece18d74b95ca4170174bc2f821d2bbd770f5e1524c4c8498a",
+    "tests/fake_dme.c": "a8c6f7e00dc6c38c3f355836c4508330b0436b5e2c88f6adea40ca7ff8786b4b"
+  },
+  "license_notice": "MIT; Copyright (c) 2026 ID6 Apps contributors",
+  "primary_library_sha256": {
+    "libsys_dsi_base.cpp-ne.so.4": "70f2182907599850094b013cd5794853cbc6517be4c24203659b73ec46d20896",
+    "libsys_dsi_base.gpp.so.4": "6a25bdb99fdfabccf5a8189c1fc21b5f74083229d8db179110357f64300871ed"
+  },
+  "primary_pattern_checks_per_variant": 49,
+  "body_layout_source": "upstream logical schema plus primary DSI alignment, not a native MOSTServer schema proof",
+  "BMW_code_or_library_in_package": false,
+  "native_QNX_compilation_refused": true,
+  "callback_cookie_equals_request_cookie_verified": false,
+  "old_live_model_bridge_available": false,
+  "live_RPM_verified": false
+}

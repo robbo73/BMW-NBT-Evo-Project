@@ -1,7 +1,6 @@
-# Project status — 1 December 2026
+# Project status — 3 December 2026
 
-For the end-of-day stopping point and tomorrow's work, see
-[1 December checkpoint](docs/2026-12-01-checkpoint.md).
+For current findings and gauge priorities, see the [3 December checkpoint](docs/2026-12-03-checkpoint.md).
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
 in normal use. **Head-unit-native/adapter-free live RPM has not been demonstrated.**
@@ -23,8 +22,11 @@ is not a completed mechanism.
 | Fixed MOST RPM host preparation | Original owner Ubuntu archive verified: all nine source pins match, 32 checks pass with no skips and ten synthetic replays equal cloud bytes. Exact request/parser policy and desired lifecycle only; no native worker, DSI library load, real watchdog or callback-quiescence proof | [Ubuntu results](docs/2026-12-01-most-rpm-host-ubuntu-results.md), [preparation](docs/2026-12-01-most-rpm-host-preparation.md) |
 | MOST worker public-SDK capture | Owner QNX GCC 4.9.4 capture verified: six source pins, 19 output hashes, 14 helper tests, 22 signatures, four assertions and 39 layout/constants agree. All 24 referenced names exist in captured libc. No target link/run, real native behavior or private DSI ABI proof | [Ubuntu SDK results](docs/2026-12-01-most-worker-sdk-ubuntu-results.md), [preparation](docs/2026-12-01-most-worker-sdk-preparation.md) |
 | Worker callback/containment host code | Original owner Ubuntu archive verified: all eleven source pins and seventeen output hashes match, 26 tests pass without skips and three fixture results equal cloud bytes. Real Linux queue/join/ownership/kernel-timer faults use synthetic packets; no QNX build, DSI worker or native timing proof | [Ubuntu host results](docs/2026-12-01-most-worker-host-ubuntu-results.md), [preparation](docs/2026-12-01-most-worker-host-preparation.md) |
+| DSI callback/message mapping | Both base variants support the decoder alignment checks. The revised stock client trace supports the 32-byte serialized prefix for message kinds 1 and 2. All 21 Ubuntu host tests passed. | [Ubuntu result](docs/2026-12-03-dsi-message-host-ubuntu-results.md), [assessment](docs/2026-12-03-claude-most-report-assessment.md) |
+| Jacinto and MOST diagnostics | Claude traces listener notifications and cookie handling for defined replies. iDriveDeck's diagnostic match uses content and timing. A live RPM response over MOST on the M140i remains unverified. | [Server assessment](docs/2026-12-03-claude-most-report-assessment.md#jacinto-server-side-follow-up) |
 | Existing RPM cache, engine off/idle | Read-only observations completed; invalid cache and no RPM property in the inspected provider snapshots | [Vehicle observations](docs/2026-11-19-property-state-vehicle-results.md) |
 | Native subscription versus initial async-get | Distinct paths traced offline; full RPM candidate built/reviewed, not run | [API trace](docs/2026-11-20-cds-async-get-review.md), [build](docs/2026-11-20-initial-get-build-review.md) |
+| CDS-first lifecycle follow-up | Saved full/init-only source identities verified. Full candidate posts extra work even on base-init failure; base onFinalize is empty while full stop/destruction has separate handler/semaphore/connector cleanup. 28 selected patterns and CDS vtable target checked; runtime quiescence/admission still open | [Candidate/lifecycle review](docs/2026-12-03-cds-candidate-lifecycle-review.md) |
 | Shared per-property delegate map | Offline: same-key assignment replaces one two-word value; not a callback-count proof | [25 November map check](docs/2026-11-25-delegate-map-review.md) |
 | Initialization-only candidate | Built/reviewed; five files read back in hidden stage; not activated | [Staging results](docs/2026-11-21-init-check-staging-results.md) |
 | App admission/scanner configuration | Read-only cached predicates/paths observed; not proof of actual plugin admission/loading | [Admission](docs/2026-11-20-app-admission-vehicle-results.md), [paths](docs/2026-11-20-plugin-manager-vehicle-results.md) |
@@ -67,13 +69,22 @@ execution pause and existing Android Auto path.
 
 ## Next focused work
 
+**Start with CDS RPM.** The stock shutdown sequence and four host closure cases are recorded.
+The next CDS work is native callback ownership and stable app admission. MOST is secondary
+for signals CDS cannot supply. Defer gearbox temperature until the dashboard works.
+[Gauge plan](docs/2026-12-03-cds-first-plan.md) · [Shutdown review](docs/2026-12-03-cds-handler-shutdown.md)
+
 The [owner MOST RPM host run](docs/2026-12-01-most-rpm-host-ubuntu-results.md)
 is verified and needs no repeat. The [subsequent owner SDK capture](docs/2026-12-01-most-worker-sdk-ubuntu-results.md)
 is also verified and needs no repeat. The [callback/containment host package](docs/2026-12-01-most-worker-host-preparation.md)
 now has [verified owner Ubuntu reproduction](docs/2026-12-01-most-worker-host-ubuntu-results.md),
 including all 26 Linux tests and identical fixture results. No repeat is needed.
-Next is offline mapping of actual DSI callback/event/stream fields into the
-tested boundary, then native-port/containment review before any target package.
+The [new field trace and host decoder](docs/2026-12-03-dsi-field-mapping.md)
+now separate primary alignment/callback facts from the upstream schema and
+unverified correlation. Its [owner Ubuntu reproduction](docs/2026-12-03-dsi-message-host-ubuntu-results.md)
+is verified and needs no repeat. Next, review existing stock MOST callers/
+service evidence for actual schema and correlation. Preserve all event metadata;
+the native schema and a safe full-envelope queue bridge remain unresolved.
 Native call bounds, callback lifetime, stop/join ordering,
 receive metadata and private DSI storage remain gates before a worker build.
 No BMW connection or HMI loading is requested.

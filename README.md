@@ -9,6 +9,12 @@ For the concise verified/offline/unverified table and current priorities, see **
 
 **Head-unit-native/adapter-free B58 RPM has not been demonstrated. Vehicle library-loading tests and HMI activation remain paused following observed head-unit restarts.**
 
+**Dashboard telemetry starts with CDS.** The first vehicle milestone is a live
+`engine.RPMSpeed` callback that agrees with the cluster. MOST diagnostics are
+planned for gauges CDS cannot supply. Gearbox temperature is deferred. See the
+[3 December checkpoint](docs/2026-12-03-checkpoint.md) for the host shutdown
+tests and [Claude’s assessed MOST findings](docs/2026-12-03-claude-most-report-assessment.md).
+
 The [1 December handover](docs/2026-12-01-checkpoint.md) consolidates the findings
 since the previous GitHub update. Two separate C-only dummy controls now have
 verified accepted original captures: ordinary-open lookup expiry on 30 November
@@ -49,10 +55,15 @@ No target was linked/run and no DSI library was loaded. The queue/containment
 code exercises real Linux threads, processes and timers with synthetic packets;
 a native DSI adapter and live MOST RPM remain unverified.
 
-**Resume tomorrow on Ubuntu:** map the actual DSI callback/event/stream fields
-into the tested boundary, then review the native port and containment before
-any target package. No repeat of today's accepted reviews or BMW connection
-is needed. See the [end-of-day stopping point](docs/2026-12-01-checkpoint.md).
+The [3 December field mapping](docs/2026-12-03-dsi-field-mapping.md) now traces
+callback copying and scalar alignment in both captured DSI bases. It exposes
+an alignment/count simplification in upstream host fakes. A separate guarded
+decoder passes 21 host tests and preserves cookie, client word and route
+metadata without claiming request correlation. The [owner Ubuntu archive](docs/2026-12-03-dsi-message-host-ubuntu-results.md)
+now verifies all source/output pins, 21 tests and identical fixture bytes.
+The [revised client and server assessment](docs/2026-12-03-claude-most-report-assessment.md)
+covers message decoding, shutdown and the limits of matching a received status
+to a particular request.
 
 ## Earlier investigation and context
 

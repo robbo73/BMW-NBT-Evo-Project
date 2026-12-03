@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-03",
+  "kind": "primary_AppFramework_CDS_stop_sequence_static_review",
+  "AppFramework_sha256": "057618b81375564f5255308a3c59111dd1e9eb57e43e38b7a858bff04ab41ce5",
+  "selected_pattern_count": 26,
+  "instruction_checks": [
+    {
+      "function": "_ZN3bmw16PluginAppHandler4stopEPNS_8RunnableE",
+      "mnemonic": "mov",
+      "operands": "r7, #1",
+      "addresses": [
+        "0xa90c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler4stopEPNS_8RunnableE",
+      "mnemonic": "str",
+      "operands": "r7, [r4, #0x2c]",
+      "addresses": [
+        "0xa91c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler4stopEPNS_8RunnableE",
+      "mnemonic": "bl",
+      "operands": "#0x956c",
+      "addresses": [
+        "0xa92c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler4stopEPNS_8RunnableE",
+      "mnemonic": "bl",
+      "operands": "#0x9408",
+      "addresses": [
+        "0xa938"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler4stopEPNS_8RunnableE",
+      "mnemonic": "bl",
+      "operands": "#0xa8c8",
+      "addresses": [
+        "0xa944"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler13handleMessageERKNS_7MessageE",
+      "mnemonic": "cmp",
+      "operands": "r0, #1",
+      "addresses": [
+        "0xa508"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler13handleMessageERKNS_7MessageE",
+      "mnemonic": "bl",
+      "operands": "#0xa3e8",
+      "addresses": [
+        "0xa534"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler13handleMessageERKNS_7MessageE",
+      "mnemonic": "str",
+      "operands": "r2, [r4, #0x2c]",
+      "addresses": [
+        "0xa548"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "ldr",
+      "operands": "r3, [r5, #0x2c]",
+      "addresses": [
+        "0xa60c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "cmp",
+      "operands": "r3, #2",
+      "addresses": [
+        "0xa610"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "ldr",
+      "operands": "r6, [r4, #8]",
+      "addresses": [
+        "0xa68c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "bl",
+      "operands": "#0x942c",
+      "addresses": [
+        "0xa69c"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "bl",
+      "operands": "#0x4db0",
+      "addresses": [
+        "0xa6a4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "mov",
+      "operands": "r0, r6",
+      "addresses": [
+        "0xa604",
+        "0xa634",
+        "0xa6b4",
+        "0xa6c4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #8]",
+      "addresses": [
+        "0xa67c",
+        "0xa6b8"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler8dispatchEv",
+      "mnemonic": "blx",
+      "operands": "r3",
+      "addresses": [
+        "0xa670",
+        "0xa680",
+        "0xa6bc"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler7enqueueERKNS_7MessageE",
+      "mnemonic": "ldr",
+      "operands": "r3, [r0, #0x2c]",
+      "addresses": [
+        "0xa6dc"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler7enqueueERKNS_7MessageE",
+      "mnemonic": "cmp",
+      "operands": "r3, #1",
+      "addresses": [
+        "0xa6f4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler7enqueueERKNS_7MessageE",
+      "mnemonic": "cmp",
+      "operands": "r0, #1",
+      "addresses": [
+        "0xa704"
+      ]
+    },
+    {
+      "function": "_ZN3bmw16PluginAppHandler7enqueueERKNS_7MessageE",
+      "mnemonic": "popne",
+      "operands": "{r4, r5, r6, r7, fp, pc}",
+      "addresses": [
+        "0xa6f8",
+        "0xa708"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp7stoppedEv",
+      "mnemonic": "add",
+      "operands": "r0, r0, #0x110",
+      "addresses": [
+        "0x66a4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp7stoppedEv",
+      "mnemonic": "b",
+      "operands": "#0x4d8c",
+      "addresses": [
+        "0x66b0"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0x1c]",
+      "addresses": [
+        "0x66f4"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "bl",
+      "operands": "#0xa8f0",
+      "addresses": [
+        "0x6740"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "bl",
+      "operands": "#0x4e94",
+      "addresses": [
+        "0x6748"
+      ]
+    },
+    {
+      "function": "_ZN3bmw9PluginApp4stopEv",
+      "mnemonic": "ldr",
+      "operands": "r3, [r3, #0xc]",
+      "addresses": [
+        "0x6758"
+      ]
+    }
+  ],
+  "virtual_targets": {
+    "stop_virtual_0x1c": {
+      "type": 2,
+      "symbol": "_ZN3bmw9PluginApp8finalizeEv",
+      "symbol_value": 20716,
+      "addend": 0
+    },
+    "finalize_virtual_0x5c": {
+      "type": 2,
+      "symbol": "_ZN3bmw9PluginApp10onFinalizeEv",
+      "symbol_value": 20772,
+      "addend": 0
+    }
+  },
+  "stop_completion_method_relocation": {
+    "type": 23,
+    "symbol": "",
+    "symbol_value": 0,
+    "addend": 26272
+  },
+  "stop_completion_vtable_relocation": {
+    "type": 21,
+    "symbol": "_ZTVN3bmw14MethodClosure0INS_9PluginAppEEE",
+    "symbol_value": 53392,
+    "addend": 0
+  },
+  "ordered_nominal_path": [
+    "finalize/onFinalize hook",
+    "handler stop sets state 1 and posts message 1 with done callback",
+    "message 1 clears pending list and sets handler state 2",
+    "dispatch runs done callback PluginApp::stopped, signalling semaphore",
+    "outer stop wait returns",
+    "connector virtual +0xc",
+    "app state becomes 4"
+  ],
+  "onFinalize_hook_occurs_before_handler_stop_request": true,
+  "stop_done_Runnable_is_finalizer": false,
+  "enqueue_state_gate_checked_before_queue_lock": true,
+  "runtime_dispatcher_thread_affinity_or_quiescence_verified": false,
+  "callback_removal_in_hook_safe_placement_proven": false,
+  "app_admission_or_loading_fixed": false,
+  "vehicle_or_native_execution": false,
+  "source_or_binary_modified": false,
+  "live_CDS_RPM_verified": false,
+  "GitHub_pushed": false
+}
