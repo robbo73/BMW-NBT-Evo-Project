@@ -26,12 +26,27 @@ Branch targets are annotated with local function or PLT names, and
 python3 -I compare_funcs.py DONOR.so CAR.so
 ```
 
-Compares the CDS/handler functions listed in `FUNCS` word for word, and the
-`bmw::PluginApp` vtable slot by slot (by relocation symbol). Prints
-IDENTICAL or DIFFERENT per item (with side-by-side disassembly of differing
-words) and exits 0 only when everything matches.
+Compares the CDS/handler functions listed in `FUNCS` (18) word for word, and
+the `bmw::PluginApp` vtable slot by slot (by relocation symbol). Each item is
+IDENTICAL, RELOCATED or DIFFERENT; differing words are printed, with
+disassembly for DIFFERENT ones. Exit status is 0 unless something is
+DIFFERENT or missing.
 
-Intended use: confirm that findings made on the VM's donor
-`libAppFramework.A.so` (SHA-256 `75aff211…`) hold for the car build
-(SHA-256 `057618b8…`, not yet on the VM). Self-test donor-against-donor:
-15 functions and 1 vtable IDENTICAL.
+RELOCATED is reported only when every differing word in a function is a
+literal that a single unconditional `LDR` loads and an `ADD …, PC, …` turns
+into an address, and that address resolves in both builds to the same GOT
+slot or the same defined symbol. For a GOT address, every slot the function
+could index through it with its other literals must also match. Anything
+else stays DIFFERENT. The full rule is in the script's docstring.
+
+Tests (synthetic words, no BMW binary or LLVM needed):
+
+```sh
+python3 -I -m unittest discover -s tools/static-analysis -v
+```
+
+Result on 4 December 2026, donor `libAppFramework.A.so` (SHA-256 `75aff211…`)
+against the car build (SHA-256 `057618b8…`, 51,580 bytes): 14 functions and
+the vtable IDENTICAL; `PluginApp::handleMessage` and the three
+`PluginAppHandler` destructors RELOCATED (GOT-base literal; code moved by
+`0x1c`, GOT by `0x20`). Donor against itself: all IDENTICAL.
