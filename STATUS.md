@@ -1,6 +1,10 @@
-# Project status — 3 December 2026
+# Project status — 4 December 2026
 
-For current findings and gauge priorities, see the [3 December checkpoint](docs/2026-12-03-checkpoint.md).
+The [3 December checkpoint](docs/2026-12-03-checkpoint.md) records the gauge
+priorities. The [4 December CDS review](docs/2026-12-04-cds-lifetime-and-build-review.md)
+covers the RPM session build, the managed-app host fixture and the
+CoreFramework comparison. The [stock restart observation](docs/2026-11-30-xml-only-observation-recovery-plan.md#follow-up-with-ram-markers)
+records the loss of both RAM markers and the successful SSH reconnect.
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
 in normal use. **Head-unit-native/adapter-free live RPM has not been demonstrated.**
@@ -69,9 +73,12 @@ execution pause and existing Android Auto path.
 
 ## Next focused work
 
-**Start with CDS RPM.** The stock shutdown sequence and four host closure cases are recorded.
-The next CDS work is native callback ownership and stable app admission. MOST is secondary
-for signals CDS cannot supply. Defer gearbox temperature until the dashboard works.
+**Start with CDS RPM.** The reviewed ARM object supplies an RPM session for a
+managed app to own. The host fixture exercised closing with a handler delivery
+in progress. A supported discovery route, recovery with a trial present and
+native log capture remain open. The knob restart cleared the OMAP RAM marker
+needed to assess backing-file survival. MOST is secondary for signals CDS
+cannot supply. Gearbox temperature is deferred.
 [Gauge plan](docs/2026-12-03-cds-first-plan.md) · [Shutdown review](docs/2026-12-03-cds-handler-shutdown.md)
 
 The [owner MOST RPM host run](docs/2026-12-01-most-rpm-host-ubuntu-results.md)

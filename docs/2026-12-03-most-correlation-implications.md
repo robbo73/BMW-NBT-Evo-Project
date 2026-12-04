@@ -197,7 +197,8 @@ Each item is quoted from the server-side note.
 - [?] What segment framing `handleSegmentedMessages` expects.
 
 **Recommendation.**
-- Keep `transport == 0` refused for now; do not loosen it speculatively.
+- Keep the current requirement for `transport == 0` until the receive
+  transport values are verified.
 - Add a "segmented, unsupported" outcome distinct from "wrong route", so a
   real segmented reply is visible as such rather than silently ignored.
 - If segmentation turns out to apply, reassembly needs its own bounded design

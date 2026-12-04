@@ -199,3 +199,78 @@ recovery or safe HMI loading. The historical preliminary statements above
 about an unimplemented stat parser describe the earlier 30 November step;
 its implementation and qualified native result are now recorded separately.
 No exposure/activation command or further dummy rerun follows from this result.
+
+## 4 December observation check
+
+All four managed-record observer files passed their source hashes and all
+16 Linux tests passed. An additional synthetic check showed that the observer
+can report `NbtAadXmlOnlyCheck` with file marker `{xmlOnly}`, autoStart off,
+and both the app and descriptor pointers zero. That is the expected scope of
+the first discovery observation. A named record with those fields can
+establish manifest registration before any app instance exists.
+
+A second synthetic snapshot confirmed that the observer can report the
+trial name absent even while another app record remains. For a real control,
+compare the named record and its manifest fields against a fresh preflight
+snapshot. Record HMI process identity and screen responsiveness separately.
+An absent name is evidence about that snapshot. Removing the trial path can
+leave a retained record, so use a verified lifecycle boundary before treating
+absence as evidence of cleanup.
+
+These checks leave the first native nonempty record layout, supported scan
+trigger and SSH-loss recovery open. The observer was exercised offline.
+
+Claude's cross-check of the saved records found no supported external
+discovery trigger and no demonstrated recovery from SSH loss during a
+controlled trial. The earlier SSH resets were incidental to loader work.
+The delivered SIGHUP and forced endpoint death tests each cover their own
+dummy case. Normal lookup and metadata expiry do not establish how HMI
+would recover or whether a cached app record would disappear.
+
+For discovery, a supported entry point and its effect on the scan need
+evidence beyond an internal scanner reference. For recovery, a controlled
+disconnect with a dummy fixture could measure whether that fixture is
+revoked without the test connection. Recovery of the head unit and its
+retained records would still need separate evidence. The
+[scan trace](2026-11-30-xml-discovery-metadata-followup.md) and
+[signal rehearsal](2026-11-23-ram-lease-vehicle-results.md) document the
+current bounds.
+
+### Startup and restart evidence
+
+The saved startup comparison archives concern the QNX compiler's executable
+startup objects. The captured HMI startup path reaches the native scanner.
+The post-restart capture records a running HMI and watchdog heartbeat logs
+after the earlier loader incident. It lacks a before-and-after capture
+around a documented reset action and cannot establish which processes or
+RAM fixtures survived. A historical PID can recur after a reboot.
+
+A stock-only observation of a documented action for this vehicle would
+need the HMI process identity, OMAP and Jacinto uptime, and iDrive
+responsiveness on both sides of the action. This distinguishes a display
+refresh, an HMI restart and a wider head-unit restart. It leaves discovery
+and retained-record cleanup to be measured separately.
+
+### Stock restart observation on 4 December
+
+The owner held the audio volume/power knob for 30 seconds with the XML-only
+control kept hidden. The original SSH session dropped and a fresh connection
+worked afterward. On OMAP, `HmiMain3D` changed from PID `278582` to
+`274486`, confirming process replacement. Both nodes responded after
+reconnection. Their default 1979 boot timestamps leave the extent of the reset
+unknown. The observation establishes one stock restart and reconnect
+sequence. Discovery of the control and recovery with a trial present
+remain unmeasured.
+
+### Follow-up with RAM markers
+
+Before a stock knob restart, the owner read back plain-text markers from
+Jacinto's `/dev/shmem` and OMAP's `/ramdisk/mm`. SSH reset during the
+restart. After reconnecting, both exact paths returned `No such file or
+directory`. The post-reconnect HMI PID was `274486`. That PID alone cannot
+identify which nodes rebooted.
+
+The proposed RAM-backed XML control requires its OMAP backing files across
+the discovery event. This restart cannot be relied on to preserve them.
+Keep the XML control hidden until a supported discovery route with the
+required file lifetime is established.
