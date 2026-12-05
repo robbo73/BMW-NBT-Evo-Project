@@ -158,6 +158,22 @@ class RelocatedRule(unittest.TestCase):
         self.assertEqual(cf.compare_function(a, DONOR, SIZE, b, CAR, SIZE - 4)[0], 'DIFFERENT')
 
 
+class Selection(unittest.TestCase):
+
+    def test_core_set_takes_only_the_four_classes(self):
+        names = ['_ZN3bmw15AbstractHandler8scheduleEv', '_ZN3bmw10Dispatcher8shutdownEv',
+                 '_ZN3bmw11IDispatcherD0Ev', '_ZN3bmw6Looper3runEv',
+                 '_ZN3bmw16PluginAppHandler5startEv', '_ZN3bmw6Thread4joinEv']
+        t = {n: {'name': n, 'value': 0x100 + 4 * i} for i, n in enumerate(names)}
+        funcs, vtables = cf.selection('core', t)
+        self.assertEqual([f['name'] for f in funcs], names[:4])
+        self.assertEqual(vtables, cf.CORE_VTABLES)
+
+    def test_unknown_set_is_refused(self):
+        with self.assertRaises(SystemExit):
+            cf.selection('other', {})
+
+
 class Decoding(unittest.TestCase):
 
     def test_ldr_literal(self):

@@ -15,16 +15,17 @@ file was changed. Only addresses and symbol names appear here.
   SHA-256 `75aff211cfe29e904cdc8545bf8f4e9174c132dc0469e0a7ef84296391ada69f`.
   The analysis was done on this copy, then carried to the car build by the
   comparison below.
-- **CoreFramework:** only the VM copy, SHA-256 `235d275f…`; no car copy has
-  been compared.
+- **CoreFramework:** the VM copy, SHA-256 `235d275f…`. The car copy
+  (`7c6ad2a7…`) was compared on 5 December; see the
+  [CoreFramework and dispatcher-lifetime note](2026-12-05-coreframework-dispatcher-lifetime.md).
 - **HmiMain3D:** build `027cf939…`, from the owner's separate static analysis
   (recorded in the addendum to the owner's note; not repeated here, as
   HmiMain3D is not on this VM).
 - Tools: `tools/static-analysis/armdis.py` and `compare_funcs.py` (files read
   as bytes only; LLVM 12 disassembly via ctypes).
 
-Legend: **[P]** proven for the car build · **[P-VM]** proven on a VM copy
-only · **[O]** owner-reported from HmiMain3D · **[U]** inference ·
+Legend: **[P]** proven for the car build · **[O]** owner-reported from
+HmiMain3D · **[I]** inference · **[U]** inference (same meaning, older label) ·
 **[?]** unknown.
 
 Addresses are **car** addresses, with the donor address in brackets.
@@ -68,18 +69,23 @@ The AppFramework findings below are therefore proven for the car build.
   State 1 admits only ID 1.
 - `dispatch` re-checks state 2 under the lock and dequeues nothing.
 - The note's `0xa770` is inside `enqueue`; the function starts at `0xa6d8`.
-- **Residual race [P]:** `enqueue` reads the state **before** taking the lock.
-  A message that passed the state-0 test just before stop can be appended after
-  the clear and, as head, can notify the dispatcher. It is still never delivered
-  (`dispatch` refuses state 2).
-- **Lifetime question [?]:** `~PluginAppHandler` (deleting variant `0xa970`,
-  `0xa98c`; D1 `0xa9d0` and D2 `0xaa28` also compared) runs only the
-  message-list destructor and `AbstractHandler::~AbstractHandler` [P]. In
-  the VM's CoreFramework (`0xf520`) that destructor only destroys its lock,
-  with no `Dispatcher::removeHandler` call [P-VM; car CoreFramework not
-  compared]. Whether anything else unregisters the handler before destruction
-  is unknown, so whether a late notify can leave the dispatcher with a stale
-  handler pointer is open. It does not affect delegate delivery.
+- **Unlocked state read [P]:** `enqueue` reads the state **before** taking the
+  lock, so a message that passed the state-0 test just before stop can be
+  appended after the clear. It is never delivered (`dispatch` refuses state 2).
+  *Corrected 5 December:* this version said such a message "can notify the
+  dispatcher". That is wrong: `enqueue` schedules only when the handler's
+  may-be-scheduled bit is set, and the dispatcher clears that bit before
+  running the stop message (see the 5 December note).
+- **Lifetime question — answered 5 December for the ordinary stop path:**
+  `~PluginAppHandler` (deleting variant `0xa970`, `0xa98c`; D1 `0xa9d0` and D2
+  `0xaa28` also compared) runs only the message-list destructor and
+  `AbstractHandler::~AbstractHandler` (car `0xf500`), which only destroys its
+  lock [P]. Nothing calls `Dispatcher::removeHandler` for teardown, but the
+  dispatcher unlinks the handler and clears its may-be-scheduled bit before
+  running the stop message, and does not reschedule it [P]. So after the stop
+  is handled the dispatcher holds no reference and a late enqueue cannot add
+  one. Destruction without a dispatched stop remains a hazard [I]. Details in
+  the [5 December note](2026-12-05-coreframework-dispatcher-lifetime.md).
 
 ## Check 2: connector slot 0 — answered [O + P]
 
@@ -92,7 +98,8 @@ The AppFramework findings below are therefore proven for the car build.
   AppFramework has no direct caller of `invokeCDSUpdate`; the only slot-`+0x78`
   call on the app is in `PluginApp::handleMessage`'s `0x40000005` case
   (`0x6494`, `0x64b0`).
-- **[P-VM]** The VM's CoreFramework has no slot-`+0x78` calls.
+- **[P]** The car CoreFramework has no slot-`+0x78` calls (checked
+  5 December; the VM copy is the same).
 - **Conclusion:** the RPM delegate runs only on the app's dispatcher thread,
   never inline on the marshal thread. This settles the addendum's remaining
   question about slot `+0x20`.
@@ -117,8 +124,11 @@ The AppFramework findings below are therefore proven for the car build.
 
 ## Still open
 
-1. Whether the handler is unregistered from the dispatcher before destruction.
-2. The car's CoreFramework has not been compared with the VM copy; the
-   `~AbstractHandler` and "no slot-`+0x78` calls" points rest on the VM copy.
+1. Resolved 5 December: the handler is not explicitly unregistered, but on the
+   ordinary stop path the dispatcher no longer holds it after the stop message.
+   Still open: whether the manager's wait for the stop acknowledgement can time
+   out or be skipped before destruction.
+2. Resolved 5 December: the car CoreFramework was compared; the dispatcher
+   and handler-scheduling functions match the VM copy.
 
 Live CDS RPM delivery remains unverified.

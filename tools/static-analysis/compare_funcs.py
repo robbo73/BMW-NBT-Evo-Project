@@ -27,7 +27,11 @@ It also compares the PluginApp vtable slot by slot (the symbol each slot's
 relocation names), so slot claims such as +0x20 = post(Message const&) and
 +0x78 = invokeCDSUpdate carry over only if the layout matches.
 
-Usage: python3 -I compare_funcs.py DONOR.so CAR.so
+With `--set core` it compares CoreFramework instead: every
+`AbstractHandler`, `Dispatcher`, `IDispatcher` and `Looper` function defined
+in the donor, and those four classes' vtables.
+
+Usage: python3 -I compare_funcs.py [--set app|core] DONOR.so CAR.so
 """
 import struct, sys
 from pathlib import Path
@@ -56,6 +60,11 @@ FUNCS = [
 ]
 
 VTABLES = ['_ZTVN3bmw9PluginAppE']
+
+CORE_PREFIXES = ('_ZN3bmw15AbstractHandler', '_ZN3bmw10Dispatcher',
+                 '_ZN3bmw11IDispatcher', '_ZN3bmw6Looper')
+CORE_VTABLES = ['_ZTVN3bmw15AbstractHandlerE', '_ZTVN3bmw10DispatcherE',
+                '_ZTVN3bmw11IDispatcherE', '_ZTVN3bmw6LooperE']
 
 AL = 0xE
 R_ARM_RELATIVE = 23
@@ -252,6 +261,15 @@ def pick(t, key):
     # Restrict to the CDS delegate map for the map helpers.
     return [s for n, s in t.items() if key in n and ('PluginApp' in n or 'MapINS_11BasicStringIcEENS_8DelegateIbRKNS1_ItEEvvvEEE' in n)]
 
+def selection(which, t):
+    """(list of donor symbols to compare, vtable names) for a comparison set."""
+    if which == 'core':
+        funcs = sorted((s for n, s in t.items() if n.startswith(CORE_PREFIXES)), key=lambda s: s['value'])
+        return funcs, CORE_VTABLES
+    if which == 'app':
+        return [s for key in FUNCS for s in pick(t, key)], VTABLES
+    raise SystemExit('unknown set %r (use app or core)' % which)
+
 def vtable_slots(e, name):
     """Symbol named by each word's relocation (or the raw word) in a vtable."""
     v = next((s for s in e.syms if s['name'] == name and s['value']), None)
@@ -268,39 +286,44 @@ def vtable_slots(e, name):
         out.append(rel.get(a) or '0x%08x' % struct.unpack_from('<I', e.b, e.v2o(a))[0])
     return out
 
-def main():
-    a, b = Elf(sys.argv[1]), Elf(sys.argv[2])
+def main(argv):
+    which = 'app'
+    if argv[:1] == ['--set']:
+        which, argv = argv[1], argv[2:]
+    if len(argv) != 2:
+        raise SystemExit('usage: compare_funcs.py [--set app|core] DONOR.so CAR.so')
+    a, b = Elf(argv[0]), Elf(argv[1])
     va, vb = ElfView(a), ElfView(b)
     ta, tb = table(a), table(b)
+    funcs, vtables = selection(which, ta)
     d = None
     bad = relocated = 0
-    for key in FUNCS:
-        for sa in pick(ta, key):
-            sb = tb.get(sa['name'])
-            if not sb:
-                print('MISSING  %s' % sa['name']); bad += 1; continue
-            pa, pb = sa['value'], sb['value']
-            status, notes = compare_function(va, pa, sa['size'], vb, pb, sb['size'])
-            delta = (pb & ~1) - (pa & ~1)
-            if status == 'IDENTICAL':
-                print('IDENTICAL %-6d donor 0x%05x car 0x%05x (delta %+#x) %s' % (sa['size'], pa, pb, delta, sa['name']))
-                continue
-            if status == 'RELOCATED':
-                relocated += 1
-                print('RELOCATED %-6d donor 0x%05x car 0x%05x (delta %+#x) %s' % (sa['size'], pa, pb, delta, sa['name']))
-            else:
-                bad += 1
-                print('DIFFERENT donor %d @0x%x, car %d @0x%x %s' % (sa['size'], pa, sb['size'], pb, sa['name']))
-            d = d or Dis()
-            for off, verdict, reason in notes:
-                if off is None:
-                    print('   %s: %s' % (verdict, reason)); continue
-                wa, wb = va.word((pa & ~1) + off), vb.word((pb & ~1) + off)
-                print('   +0x%03x donor %08x car %08x %-9s %s' % (off, wa, wb, verdict, reason))
-                if verdict == 'DIFFERENT':
-                    print('          donor %-40s car %s' % (d.one(struct.pack('<I', wa), (pa & ~1) + off)[1],
-                                                         d.one(struct.pack('<I', wb), (pb & ~1) + off)[1]))
-    for name in VTABLES:
+    for sa in funcs:
+        sb = tb.get(sa['name'])
+        if not sb:
+            print('MISSING  %s' % sa['name']); bad += 1; continue
+        pa, pb = sa['value'], sb['value']
+        status, notes = compare_function(va, pa, sa['size'], vb, pb, sb['size'])
+        delta = (pb & ~1) - (pa & ~1)
+        if status == 'IDENTICAL':
+            print('IDENTICAL %-6d donor 0x%05x car 0x%05x (delta %+#x) %s' % (sa['size'], pa, pb, delta, sa['name']))
+            continue
+        if status == 'RELOCATED':
+            relocated += 1
+            print('RELOCATED %-6d donor 0x%05x car 0x%05x (delta %+#x) %s' % (sa['size'], pa, pb, delta, sa['name']))
+        else:
+            bad += 1
+            print('DIFFERENT donor %d @0x%x, car %d @0x%x %s' % (sa['size'], pa, sb['size'], pb, sa['name']))
+        d = d or Dis()
+        for off, verdict, reason in notes:
+            if off is None:
+                print('   %s: %s' % (verdict, reason)); continue
+            wa, wb = va.word((pa & ~1) + off), vb.word((pb & ~1) + off)
+            print('   +0x%03x donor %08x car %08x %-9s %s' % (off, wa, wb, verdict, reason))
+            if verdict == 'DIFFERENT':
+                print('          donor %-40s car %s' % (d.one(struct.pack('<I', wa), (pa & ~1) + off)[1],
+                                                     d.one(struct.pack('<I', wb), (pb & ~1) + off)[1]))
+    for name in vtables:
         sa, sb = vtable_slots(a, name), vtable_slots(b, name)
         if sa is None or sb is None:
             print('MISSING  %s' % name); bad += 1; continue
@@ -323,4 +346,4 @@ def main():
     return 1 if bad else 0
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

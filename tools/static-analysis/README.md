@@ -23,8 +23,12 @@ Branch targets are annotated with local function or PLT names, and
 ## `compare_funcs.py`
 
 ```sh
-python3 -I compare_funcs.py DONOR.so CAR.so
+python3 -I compare_funcs.py DONOR.so CAR.so                # AppFramework set
+python3 -I compare_funcs.py --set core DONOR.so CAR.so     # CoreFramework set
 ```
+
+The `core` set covers every `AbstractHandler`, `Dispatcher`, `IDispatcher` and
+`Looper` function in the donor and those four vtables.
 
 Compares the CDS/handler functions listed in `FUNCS` (18) word for word, and
 the `bmw::PluginApp` vtable slot by slot (by relocation symbol). Each item is
@@ -50,3 +54,11 @@ against the car build (SHA-256 `057618b8…`, 51,580 bytes): 14 functions and
 the vtable IDENTICAL; `PluginApp::handleMessage` and the three
 `PluginAppHandler` destructors RELOCATED (GOT-base literal; code moved by
 `0x1c`, GOT by `0x20`). Donor against itself: all IDENTICAL.
+
+Result on 5 December 2026, `--set core`, donor `libCoreFramework.A.so`
+(SHA-256 `235d275f…`) against the car build (SHA-256 `7c6ad2a7…`, 95,400
+bytes): 19 functions and all four vtables IDENTICAL, 13 RELOCATED, 6 DIFFERENT
+(constructors, `popLooper`, `Looper::run`). The six were resolved by hand to
+string literals with the same text, except the assertion source path, plus a
+GOT-base literal whose `ADD …, PC` falls just outside the window. See
+[the 5 December note](../../docs/2026-12-05-coreframework-dispatcher-lifetime.md).

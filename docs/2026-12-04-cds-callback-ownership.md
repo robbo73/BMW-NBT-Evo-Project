@@ -132,3 +132,21 @@ functions IDENTICAL against `057618b8…`.
 
 Static review only. Live CDS RPM delivery on the M140i remains unverified. The owner's
 binaries stay private. Only addresses and symbol names appear here.
+
+## Correction (5 December 2026)
+
+The addendum's check 1 above says a late enqueue "can reschedule the stopped
+handler with the dispatcher". That is wrong; the original text is left
+unchanged for the record.
+
+`enqueue` asks the dispatcher to schedule the handler only when the handler's
+may-be-scheduled bit is set. The dispatcher clears that bit, and unlinks the
+handler, before it runs the stop message. It does not set the bit again,
+because the stop dispatch returns 0. So after the stop message is handled, a
+late enqueue can append a message but cannot reschedule the handler, and the
+dispatcher holds no reference to it.
+
+This is proven on the car `libAppFramework.A.so` (`057618b8…`) and
+`libCoreFramework.A.so` (`7c6ad2a7…`). See the
+[CoreFramework and dispatcher-lifetime note](2026-12-05-coreframework-dispatcher-lifetime.md).
+The remaining open point is destruction without a dispatched stop.
