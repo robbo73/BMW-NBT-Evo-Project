@@ -62,3 +62,31 @@ bytes): 19 functions and all four vtables IDENTICAL, 13 RELOCATED, 6 DIFFERENT
 string literals with the same text, except the assertion source path, plus a
 GOT-base literal whose `ADD …, PC` falls just outside the window. See
 [the 5 December note](../../docs/2026-12-05-coreframework-dispatcher-lifetime.md).
+
+## `swfl.py` and `qnx_lzo.py`
+
+Read-only helpers for BMW SWFL flash containers. Nothing in a container is
+executed or written to disk; files are hashed or decoded in memory.
+
+```sh
+python3 -I swfl.py list CONTAINER [REGEX]   # size, SHA-256, first 4 bytes, CPU, path
+python3 -I qnx_lzo.py FILE                  # unpacked size and SHA-256 of a QNX deflate LZO file
+```
+
+`swfl.py` walks the records (9-byte prefix: type, LE16 id, LE32 length, LE16
+flags; type 2 = header text, type 4 = data) and joins a file's parts: data
+split over several records, and later `Append=On` headers with the same
+TargetPath and Name. `qnx_lzo.py` decodes the QNX `deflate` LZO container
+used for `bin/zipped/` copies. It checks the packed input and declared
+output bounds before copying bytes. The format descriptions come from
+observed firmware containers.
+
+Tests: `test_swfl.py` and `test_qnx_lzo.py` use hand-built containers and
+hand-encoded LZO1X streams only.
+
+Claude's Ubuntu result on 5 December 2026, `swfl_00002720.bin.007_047_001` (SHA-256
+`cc0a3ac2…`): `bin/HmiMain3D` 58,217,296 bytes, SHA-256 `601ebca3…`, also
+produced byte for byte by unpacking `bin/zipped/HmiMain3D` (21,005,134 bytes,
+`61f5f1a6…`). It is not the car's HmiMain3D (`027cf939…`). The container's
+frameworks (`0d6353b4…`, `58f5ec50…`) differ from the donor copies only in
+the `NBTevo_ID5_2211` versus `2111` build tag.
