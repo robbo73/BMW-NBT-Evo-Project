@@ -126,3 +126,65 @@ the first open item — the action `CSI_NBT` takes after its snapshot — open.
 Closing it needs a log that spans the incident boundary: a
 `Lifecycle.log`/`dumperResetHist.txt` reading taken at lifecycle 3368–3369,
 or a slog/NM trace from that cycle.
+
+## 7 December 2026 — HMI file descriptors and starter configuration [O]/[P]/[I]
+
+The owner read these on the car today, read-only. Nothing was started,
+stopped or changed. The raw outputs are not in Git and were not re-checked by
+Claude. In this section, **[P]** means proven by these owner observations.
+
+### Observations [O]
+
+- **`pidin fds` for `HmiMain3D` (PID 290871):**
+
+  | FD | Target | Note |
+  | --- | --- | --- |
+  | 0, 1 | kernel | likely `/dev/null` [I] |
+  | 2 | `/dev/ser1` | serial UART |
+  | 3 | `/dev/slog` | opened for writing |
+  | 11 | `/dev/biomgr/HBWATCHDOG2` | watchdog heartbeat |
+
+- **Starter command line:** `-c /opt/sys/etc/starter.cfg`, with plugin
+  `libnbt_starter_plugin-omap.so`.
+- **`HmiMain3D` entry in `starter.cfg`:**
+  - `Process 17`;
+  - `StartParam BACKGROUND_SILENCE`;
+  - `OnTerminate IGNORE_ALL`;
+  - `MaxProcessRestarts 0`;
+  - `FinalAction IGNORE`;
+  - arguments `-c=DSI,MOSTSubSystem …`.
+- **Parent in the 2022 snapshot.** `wd_err_omap_442452.log` shows
+  `opt/sys/bin/starter` as PID 8197 (line 29) and lists it as the parent of
+  `HmiMain3D` PID 278582 (line 450). Claude checked this against the raw log
+  offline.
+
+### Conclusions
+
+- **[P] HMI stderr goes to the serial port, not to slogger.** FD 2 is
+  `/dev/ser1`, so anything the review code writes to FD 2 cannot be seen over
+  SSH.
+  - **Recommendation:** log through `slogf` instead.
+  - **Caveat:** the boot `libc.so.3` does not export `slogf`, and an earlier
+    candidate's hard import failed with `unknown symbol: slogf`
+    ([16 November checkpoint](2026-11-16-checkpoint.md)). So `slogf` must stay
+    an optional symbol resolved with `dlsym`, as in the current candidate
+    ([17 November checkpoint](2026-11-17-checkpoint.md)), not a required
+    import.
+  - HMI already holds `/dev/slog` open for writing (FD 3).
+- **[P] Starter does not restart the HMI.** Starter's entry for the HMI sets
+  `MaxProcessRestarts 0`, `OnTerminate IGNORE_ALL` and `FinalAction IGNORE`.
+  This reading takes those keys at their plain meaning.
+  - That starter is the HMI's parent rests on the 2022 snapshot only. Today's
+    parent of PID 290871 was not observed.
+  - **Pending for the next connected session:** a `pidin -p 290871` family
+    check, to confirm that starter is still the parent.
+- **[I] HMI recovery after a crash rests on the watchdog heartbeat.** HMI
+  holds `/dev/biomgr/HBWATCHDOG2` open (FD 11), and starter takes no action
+  when it ends. So a crashed HMI would stop sending heartbeats, and any
+  recovery would come from the watchdog side.
+  - Whether that recovery restarts only HMI or reboots the unit is still the
+    open `CSI_NBT` question above.
+  - Which component watches `HBWATCHDOG2`, and what its timeout is, are
+    **[?]**.
+
+Live CDS/MOST RPM remains unverified. HMI exposure and loading stay paused.
