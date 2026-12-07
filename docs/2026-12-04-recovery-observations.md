@@ -69,3 +69,60 @@ Legend: **[O]** observed by the owner · **[I]** inference · **[?]** open.
   - recovery without SSH.
 
 Live CDS/MOST RPM remains unverified. HMI exposure and loading stay paused.
+
+## 7 December 2026 — CSI_NBT watchdog-log review [O]/[?]
+
+The owner supplied the raw watchdog logs (`fileArchive.log`, `save/Lifecycle.log`,
+`save/dumperResetHist.txt`, `wd_err_omap_442452.log`,
+`wd_err_omap_442452_Systemload.log`), read offline and read-only. The raw
+files stay out of Git; only names, line numbers and the incident/lifecycle
+numbers are recorded here.
+
+- **[O] The strike was on Connectivity, not the HMI.**
+  `wd_err_omap_442452_Systemload.log` records `WD ERROR … Process
+  opt/conn/bin/Connectivity PID 442452 CODE 1` (a CPU overrun — `procnto`
+  consuming 72.3 % / 67.2 % in the last 1000 ms), at `Lifecycle Count: 3368`.
+- **[O] The big log is the snapshot itself.** `wd_err_omap_442452.log` is a
+  1155-line `pidin` process/thread table that captures `CSI_NBT` (PID 184355)
+  mid-collection: its collector thread `GravediggerWorkerSM_Gravedigger`
+  (line 239) and its two `dumper` children (PID 184356 ppid 184355, line 240;
+  PID 6471786 ppid 184355, line 1153), with `bin/pidin` (line 1155) producing
+  the table. The flagged process is already gone — Connectivity / `442452`
+  does not appear in the table (grep count 0). `HmiMain3D` is present and
+  ordinary (PID 278582, line 450).
+- **[O] The four incident artifacts group together.** `fileArchive.log`
+  lists `wd_err_omap_442452.log`, `wd_err_omap_442452_Systemload.log`,
+  `scp.core` and `Connectivity.core` with the same archive date pair
+  (2022-12-29 → 2022-12-30), lifecycle column `3175` and adjacent sequence
+  `76:782`/`76:781`.
+- **[O] No post-snapshot action is recorded.** No reset/reboot/shutdown line
+  appears in any of the five files; the only keyword hits in the big log are
+  unrelated thread names (`mcbspResetThread` line 481,
+  `WaitTerminateJobWorker_OnOffNavigation` line 558, `dev-omappowermgmt`
+  line 1139). The big log ends at the process table.
+
+- **[?] The record ends at diagnostics collection.** These files are
+  `CSI_NBT`'s gravedigger output for the 442452 strike and stop there. They
+  do **not** establish whether iDrive restarted, the unit rebooted, or nothing
+  followed. The counters cannot bridge the gap: `save/Lifecycle.log` and the
+  `fileArchive.log` header both read `Current Lifecycle: 4753` and
+  `save/dumperResetHist.txt` reads `5158`/`0` — current-state values at copy
+  time, not incident values. The strike was at lifecycle 3368, roughly a
+  thousand power cycles before the current 4753, so no counter isolates this
+  incident's aftermath.
+- **[O] Same incident vs context.** The two `wd_err_omap_442452*` logs (and,
+  by the `fileArchive.log` grouping, `Connectivity.core` and `scp.core`)
+  describe one 2022 incident. `save/Lifecycle.log`, `save/dumperResetHist.txt`
+  and `fileArchive.log` are current counters/index captured at copy time, not
+  records of that incident's aftermath; `fileArchive.log` also lists unrelated
+  files such as the 16 November 2026 `nbt_load_probe…core` (lifecycle 4698).
+- **Separate from the knob restart.** This strike is a 2022 event
+  (lifecycle 3368), distinct from the 4 December 2026 knob restart
+  (4753 → 4754). The matching HMI PID 278582 here and before that restart is
+  not read as continuity: a recurring PID across boots is expected on QNX.
+
+This answers "what the 2022 log shows" (evidence collection only) but leaves
+the first open item — the action `CSI_NBT` takes after its snapshot — open.
+Closing it needs a log that spans the incident boundary: a
+`Lifecycle.log`/`dumperResetHist.txt` reading taken at lifecycle 3368–3369,
+or a slog/NM trace from that cycle.
