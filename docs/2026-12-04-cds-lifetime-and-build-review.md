@@ -146,3 +146,92 @@ vtables matched. The three abstract-handler destructor variants differ
 only in the global offset table base literal and resolve to the same
 vtable relocation. This supports the ordinary stop trace on both builds.
 The destructors supply no separate dispatcher removal step.
+
+## 7 December diagnostic output review
+
+The pinned RPM lifetime package passed its Linux log comparison again.
+The review object reports the base initialization result and both request
+attempts on stderr. Its callback updates receipt counters under the mutex.
+The close summary is emitted after the base finalizer returns. This gives
+the host fixture an exact record of an ordinary run. The summary can be
+missing if HMI stops before completing finalization.
+
+For a future managed test, capture the initialization result, each request
+attempt and a bounded snapshot of the receipt counters while the app is
+still running. Record finalization completion separately. A visible
+snapshot with zero valid receipts supports silence over the observation
+window. Missing diagnostic output leaves receipt state unknown. A recorded
+zero RPM counts as a valid value, and errors have their own counter.
+
+The vehicle libc export for `_Stderr` verifies symbol resolution only.
+The saved startup log shows stock messages in `slogger`, but gives no
+evidence of where this app's stderr goes. The earlier
+[loader review](2026-11-16-checkpoint.md) also found no direct `slogf`
+export in the inspected libraries. The older candidate has capped RAM
+logging. The [knob restart observation](2026-11-30-xml-only-observation-recovery-plan.md#follow-up-with-ram-markers)
+shows why a future RAM capture must be read while its node is still
+running. Native log capture and the app discovery route remain open.
+
+A separate source-only diagnostics revision adds an explicit report call
+for the lifecycle owner. It copies the counters under the session mutex
+and writes the observation after releasing it. Host assertions and the
+expected log distinguish silence, error-only delivery and valid zero RPM
+while the session is open. Reporting is refused before initialization and
+after closure. The base finalizer's return has its own log record. The
+QNX compile and native output route for this revision remain unverified.
+
+### Vehicle descriptor check
+
+Running `pidin fds` directly on OMAP for the stock HMI process
+(PID `290871`) showed FD 2 open read/write on `/dev/ser1` and a
+separate write-only FD 3 on `/dev/slog`. The original remote invocation
+returned only the process name. For the observed process, stderr goes to
+the serial device. The open slog descriptor supplies no evidence that
+stderr is copied into the system log.
+
+The matching `starter.cfg` entry says `BACKGROUND_SILENCE` and has no
+explicit stderr path in the observed process block. Its
+`OnTerminate=IGNORE_ALL` and `FinalAction=IGNORE` fields supply no
+evidence of automatic recovery through this process entry. Other
+watchdog or supervisor actions remain open. A future SSH-observed test
+needs an explicit readable diagnostic destination.
+
+The owner ran a shell-only check on OMAP through the existing SSH session.
+The shell created a private temporary text file under `/ramdisk/mm` and
+returned the exact expected text. The check had exit cleanup for its own
+file. This verifies shell write/readback over the existing connection.
+App-context write access and log capture while the managed app runs remain
+unverified. RAM logs must be collected before a reset clears the files.
+
+The source-only file-log revision adds a caller-selected path with exclusive
+creation, mode 0600 and a 4096-byte budget. The callback still updates counters
+without file I/O. The lifecycle owner checks log status independently from
+the framework return value. A failed or short write stops further logging,
+so a partial trailing line is possible and must be treated as incomplete
+evidence. A fresh Linux extraction passed the previous lifecycle checks and
+new checks for live readback, file collision, missing parent, size limit,
+write error and short write. Managed-app write access remains unverified.
+
+The returned Ubuntu archive `nbt-cds-rpm-filelog-review.qt1UBW.tar.gz`
+passed all five manifest hashes. Its host log matches the expected
+lifecycle log. The file-specific checks were reproduced separately in the
+Linux review workspace. The 5,236-byte ARM ELF32 relocatable object has six
+BMW imports and eleven libc imports, all present in the saved vehicle
+libraries. The inspected text relocations contain one call each for
+initialization, subscription, initial get and finalization, and one each
+for `open`, `write`, `close`, `snprintf` and `strlen`.
+
+Archive SHA-256
+`d64e3b63303e40de4246620144e98aff1f5fb4f3bbfdd80289949e9bd13e7347`.
+Object SHA-256
+`d2d4dcc18e7442d7e4a19f90f03342b8b3795fc36537c7eb6069930efe4d975d`.
+
+The combined Linux managed-app fixture uses the reviewed file-log source.
+It records a valid zero RPM observation while a second delivery is held
+in flight. The owner closes the session and the log records exactly one
+base finalizer return. Once the fixture releases the late callback, the
+receipt count and log bytes remain unchanged. The fixture joins the handler
+and clears the stub registration before destroying the app-owned session.
+The run passed under AddressSanitizer and UndefinedBehaviorSanitizer.
+This verifies the host composition. Managed execution, file permissions and
+discovery and recovery on QNX are still open.

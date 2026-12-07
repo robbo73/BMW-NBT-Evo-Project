@@ -139,7 +139,7 @@ Claude. In this section, **[P]** means proven by these owner observations.
 
   | FD | Target | Note |
   | --- | --- | --- |
-  | 0, 1 | kernel | likely `/dev/null` [I] |
+  | 0, 1 | No pathname shown | Destination unknown |
   | 2 | `/dev/ser1` | serial UART |
   | 3 | `/dev/slog` | opened for writing |
   | 11 | `/dev/biomgr/HBWATCHDOG2` | watchdog heartbeat |
@@ -160,31 +160,18 @@ Claude. In this section, **[P]** means proven by these owner observations.
 
 ### Conclusions
 
-- **[P] HMI stderr goes to the serial port, not to slogger.** FD 2 is
-  `/dev/ser1`, so anything the review code writes to FD 2 cannot be seen over
-  SSH.
-  - **Recommendation:** log through `slogf` instead.
-  - **Caveat:** the boot `libc.so.3` does not export `slogf`, and an earlier
-    candidate's hard import failed with `unknown symbol: slogf`
-    ([16 November checkpoint](2026-11-16-checkpoint.md)). So `slogf` must stay
-    an optional symbol resolved with `dlsym`, as in the current candidate
-    ([17 November checkpoint](2026-11-17-checkpoint.md)), not a required
-    import.
-  - HMI already holds `/dev/slog` open for writing (FD 3).
-- **[P] Starter does not restart the HMI.** Starter's entry for the HMI sets
-  `MaxProcessRestarts 0`, `OnTerminate IGNORE_ALL` and `FinalAction IGNORE`.
-  This reading takes those keys at their plain meaning.
-  - That starter is the HMI's parent rests on the 2022 snapshot only. Today's
-    parent of PID 290871 was not observed.
-  - **Pending for the next connected session:** a `pidin -p 290871` family
-    check, to confirm that starter is still the parent.
-- **[I] HMI recovery after a crash rests on the watchdog heartbeat.** HMI
-  holds `/dev/biomgr/HBWATCHDOG2` open (FD 11), and starter takes no action
-  when it ends. So a crashed HMI would stop sending heartbeats, and any
-  recovery would come from the watchdog side.
-  - Whether that recovery restarts only HMI or reboots the unit is still the
-    open `CSI_NBT` question above.
-  - Which component watches `HBWATCHDOG2`, and what its timeout is, are
-    **[?]**.
+- **[P] HMI stderr goes to the serial port.** FD 2 is `/dev/ser1`. FD 3
+  is a separate write-only descriptor for `/dev/slog`. The proposed RPM
+  review now has a bounded file log for observation over SSH. Direct
+  `slogf` linkage failed in the earlier loader probe.
+  [CDS diagnostic review](2026-12-04-cds-lifetime-and-build-review.md) ·
+  [Loader review](2026-11-16-checkpoint.md)
+- **[?] Starter recovery remains unverified.** The recorded HMI process
+  entry gives no evidence of automatic relaunch. Starter parentage is
+  documented for the 2022 snapshot. The current parent and effective
+  behavior after failure remain unobserved.
+- **[?] Watchdog recovery remains unverified.** FD 11 confirms access to
+  `HBWATCHDOG2`. The responsible monitor, its timeout and its action
+  after a missed heartbeat remain open.
 
 Live CDS/MOST RPM remains unverified. HMI exposure and loading stay paused.

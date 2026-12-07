@@ -274,3 +274,42 @@ The proposed RAM-backed XML control requires its OMAP backing files across
 the discovery event. This restart cannot be relied on to preserve them.
 Keep the XML control hidden until a supported discovery route with the
 required file lifetime is established.
+
+### Community reset reference reviewed on 7 December
+
+Claude identified an `appreset` reference in a community installation
+guide for an app installed on persistent storage. This provides a lead.
+The saved evidence does not establish the action's scope on the vehicle's
+1903 build, whether it reaches the scanner, or whether OMAP RAM survives.
+The separate 2211 firmware is useful as a reference, but its behavior
+cannot establish those properties on this vehicle.
+
+The knob restart replaced HMI and cleared the tested temporary files.
+Persistent backing would change the trial's recovery requirements because
+a reset could leave the trial files available for discovery again.
+Discovery, file lifetime and recovery with the control present remain
+open. Leave the XML-only vehicle session unscheduled.
+
+Claude's follow-up stopped at the reset utility. Neither the reset utility
+nor its receiving service was identified in the saved material. The vehicle
+`HmiMain3D` is still available in the shared review workspace and its
+`027cf939…` hash was rechecked. It supplies downstream startup evidence.
+The reset dispatch, restart scope and RAM survival remain unverified.
+
+Claude used the matching vehicle executable to recheck the registered-root
+loop. The plain writable `Plugins` root participates when registered and
+the coded-name filter applies to `PluginsCoded`. At scan time, the child
+path must resolve to a directory and the manifest metadata check must
+succeed. A successful metadata check only establishes eligibility for
+further processing. The manifest still has to open and the resources must
+remain available when read. These observations agree with the
+[metadata review](2026-11-30-xml-discovery-metadata-followup.md) and leave
+the external trigger and recovery requirements open.
+
+The saved [CarPlay Advanced restart wrapper](https://github.com/st1ng/nbtevo-carplay-advanced/blob/9a80636b5d8c6eee259105a5e9311b912935a9c7/carplay-advanced.sh#L398)
+can fall back to a separate system reboot when its shell survives the
+application reset attempt. It explicitly accounts for a successful
+command return without a restart. A reboot observed after that wrapper
+does not isolate the effect of the application reset. The saved vehicle
+restart capture contains no matching command or event to establish its
+effect on the M140i.

@@ -1,10 +1,11 @@
-# Project status — 4 December 2026
+# Project status — 7 December 2026
 
-The [3 December checkpoint](docs/2026-12-03-checkpoint.md) records the gauge
-priorities. The [4 December CDS review](docs/2026-12-04-cds-lifetime-and-build-review.md)
-covers the RPM session build, the managed-app host fixture and the
-CoreFramework comparison. The [stock restart observation](docs/2026-11-30-xml-only-observation-recovery-plan.md#follow-up-with-ram-markers)
-records the loss of both RAM markers and the successful SSH reconnect.
+The [gauge plan](docs/2026-12-03-checkpoint.md) records the CDS-first
+priorities. The [CDS build review](docs/2026-12-04-cds-lifetime-and-build-review.md)
+covers the verified QNX file-log object, the managed-app host fixture and
+the live observation that HMI stderr goes to the serial device. The
+[discovery and recovery plan](docs/2026-11-30-xml-only-observation-recovery-plan.md)
+records the startup scan, the reset evidence and the remaining trial gates.
 
 **Goal:** live B58 RPM on the BMW M140i's NBT Evo, without an external adapter
 in normal use. **Head-unit-native/adapter-free live RPM has not been demonstrated.**
@@ -73,12 +74,13 @@ execution pause and existing Android Auto path.
 
 ## Next focused work
 
-**Start with CDS RPM.** The reviewed ARM object supplies an RPM session for a
-managed app to own. The host fixture exercised closing with a handler delivery
-in progress. A supported discovery route, recovery with a trial present and
-native log capture remain open. The knob restart cleared the OMAP RAM marker
-needed to assess backing-file survival. MOST is secondary for signals CDS
-cannot supply. Gearbox temperature is deferred.
+**Start with CDS RPM.** The ARM review object supplies an RPM session with a
+bounded log. The host fixture verified an observation before shutdown and
+ignored a late callback after closure. The vehicle shell can read back a
+temporary file on OMAP. Managed-app write access, a supported discovery
+route that preserves the backing files, and recovery with a trial present
+remain open. Keep the vehicle trial unscheduled. MOST is secondary for
+signals CDS cannot supply. Gearbox temperature is deferred.
 [Gauge plan](docs/2026-12-03-cds-first-plan.md) · [Shutdown review](docs/2026-12-03-cds-handler-shutdown.md)
 
 The [owner MOST RPM host run](docs/2026-12-01-most-rpm-host-ubuntu-results.md)
