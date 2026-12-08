@@ -160,3 +160,58 @@ Start Trial B design only after Trial A's result.
 
 Live CDS RPM remains unverified. HMI loading stays paused until owner and Codex agree to
 schedule Trial A.
+
+## Addendum (2026-12-08) — manifest layout rules, from HmiMain3D
+
+Resolved the three open Trial A layout points by disassembling the per-folder
+listing (`0x24395d4`), the per-manifest load (`0x2439264`), the per-root scan
+(`0x2439860`), the root iterator (`0x2439ee0`), and root registration
+(`0x24385d0` / `0x2438684`). Binary `HmiMain3D` (`027cf939…`), offline, read-only.
+
+**Suffix match [P].** A directory entry is a manifest only if `strstr(name,
+".manifest")` lands at the end: the result is compared with `strcmp` against
+`".manifest"` (`0x2439b5c`, loop at `0x2439b8c`). Exact and case-sensitive.
+`x.manifest.bak` is ignored; the first `.manifest` must be the tail.
+
+**File type [P].** `stat` must succeed and the entry must not be a directory:
+`stat` at `0x2439c2c`, then `mode & S_IFMT` compared with `S_IFDIR` (`0x2439c38`:
+`and r3,r3,#0xf000`; `cmp r3,#0x4000` → skip). `stat` follows symlinks, so a link
+to a file passes.
+
+**Multiple manifests [P].** Every matching entry in a folder is loaded; the loop
+calls the loader (`0x2439264`) once per match. Two real manifests in one folder =
+two apps.
+
+**Load failure [P].** A manifest that fails to load is logged
+(`"Loading of plugin failed:"`) and skipped; the scan continues. No crash path at
+this stage.
+
+**Duplicate name [P].** Under a lock the new app's name is compared against each
+registered app; a repeat logs `"Found plugin already present:"` and is skipped,
+otherwise `"Found plugin:"` and it registers.
+
+**Folder name is free [P] — now confirmed, was [I].** The per-root scan takes a
+filter byte (third arg, read from the root's map node at offset `0x14` in the
+iterator `0x2439ee0`). At `0x2439c48` the scan tests it: byte 0 → load every
+folder's manifest unconditionally; byte ≠ 0 → call the name-lookup helper
+(`0x2438148`, a `strcmp` tree walk) and skip the folder if the lookup fails.
+Root registration sets this byte:
+- `/Plugins` roots (ro and rw) are registered via `0x24385d0`, which hardcodes
+  the mapped byte to **0** (`0x2438604`) — no folder-name filter. Called twice
+  from init (`0x100e250`, `0x100e288`) for the ro and rw variants.
+- `/PluginsCoded` is registered via `0x2438684`, which sets the byte to **1**
+  (`0x24386f4`) — the allow-list name check that gates the stock coded plugins.
+
+So the writable `rw/Plugins` root has filter 0: the folder name is genuinely
+free, and no folder-name or filename match is required.
+
+### Implications for Trial A
+1. Folder name is free. `NbtAadXmlOnlyCheck/` is fine, as is any other name.
+2. Keep exactly one `*.manifest`, all lowercase, in the folder. A stray
+   `*.manifest.bak` is ignored; two real manifests would mean two apps.
+3. The `NbtAad` name clash only matters against an app registered in the same
+   scan. The writable `Plugins` folder is empty and the stock apps live under
+   `PluginsCoded`; the leftover-settings question stays open for Codex/owner.
+4. Self-removal for Trial B is confirmed: renaming the manifest to
+   `*.manifest.used` moves `.manifest` off the tail, so the next boot skips it.
+5. A bad manifest is skipped, not fatal — lowers Trial A risk.
