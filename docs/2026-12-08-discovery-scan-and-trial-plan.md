@@ -238,3 +238,62 @@ free, and no folder-name or filename match is required.
 4. Self-removal for Trial B is confirmed: renaming the manifest to
    `*.manifest.used` moves `.manifest` off the tail, so the next boot skips it.
 5. A bad manifest is skipped, not fatal — lowers Trial A risk.
+
+## Proposed "discovered" definition for Trial A (2026-12-08) — PROPOSED, pending Codex/owner approval
+
+This is a **proposal for the gate decision**, not a proven fact. It defines what
+counts as a pass for Trial A, observably and read-only. Offsets are from the
+observer profile `tools/managed-app-reader/record-layout.json` (decimal there,
+hex here). Codex/owner to approve or amend.
+
+**Claim under test.** HmiMain3D's boot scan found our manifest, parsed it, and
+`CAppManager` retained a managed record for it. Nothing more — the entry is
+`autoStart=no` and XML-only, so we are **not** testing that an app ran.
+
+### Pass — primary signal (SSH, read-only, `tools/managed-app-reader --inspect-records`)
+A retained managed record exists for our name, pointing at our files:
+- **name** (`+0x8c`) is exactly `NbtAadXmlOnlyCheck`;
+- **directory** (`+0x20`) is `/var/opt/hmi/data/rw/Plugins/NbtAadXmlOnlyCheck`;
+- **manifest** (`+0x24`) is our manifest filename;
+- **xml-only flag** (`+0x85`) is set, matching the manifest;
+- the number of records named `NbtAadXmlOnlyCheck` goes **0 → 1** across the
+  before/after snapshots (`record_count` at `manager+0x08` rises by exactly one
+  and the new entry is ours).
+
+If all hold: **discovered**.
+
+### Deliberately NOT required (later lifecycle, out of scope)
+- non-null **app** pointer (`+0x64`) or **connector** (`+0x68`) — `autoStart=no`
+  means no instance is expected;
+- raw **state** (`+0x04`) ≥ 5. State 4 is set *before* `start()`, so even state 4
+  is consistent with "discovered, not started". State is read but not gated on;
+- any CDS / MOST / RPM activity.
+
+### Secondary, optional (not required to pass)
+A menu entry appears in the HMI. Screen observation, not an SSH read; may depend
+on visibility/autoStart. "Nice to see", not part of the gate.
+
+### How to observe — three snapshots, all read-only
+1. **Baseline-before** — current boot, entry not yet placed. Confirms the observer
+   works on this car (its vehicle mode is marked untested) and records the
+   before-count and name set. Our name must be **absent**.
+2. **After** — once owner/Codex place the entry and do a knob restart (the vehicle
+   action stays gated and unscheduled; this definition covers only the read).
+   Fresh HmiMain3D PID, new `--output` filename.
+3. Compare: pass = the primary signal above.
+
+Each run needs a fresh `--pid` (changes on every restart), a new `--output` file,
+and `--inspect-records` (default mappings-only does zero record reads).
+
+### Abort / inconclusive
+- Observer **refuses** on mapping/fingerprint mismatch → stop; the captured
+  profile (`027cf939…`) doesn't match the running binary. Interpret nothing
+  further.
+- `record_count` exceeds the reviewed bound (32) → stop.
+- HMI doesn't return after the restart → existing recovery path (SSH-remove the
+  entry via `/net/hu-omap/…`, knob restart).
+
+### Standing limits on this gate
+- A named record is **not** proof the lifecycle completed (observer README).
+- This proves discovery **by HmiMain3D only**; it says nothing about ShiftDeck,
+  the separate consumer flagged above.
