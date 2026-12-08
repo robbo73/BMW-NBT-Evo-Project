@@ -237,7 +237,9 @@ free, and no folder-name or filename match is required.
    for Codex/owner and must account for ShiftDeck as well, not just this scan.
 4. Self-removal for Trial B is confirmed: renaming the manifest to
    `*.manifest.used` moves `.manifest` off the tail, so the next boot skips it.
-5. A bad manifest is skipped, not fatal — lowers Trial A risk.
+5. A bad manifest is skipped by the loader, not fatal *in that function* (static
+   path only; whole-HMI survival on the car stays [?], as in the load-failure
+   point above). Lowers Trial A risk but does not remove it.
 
 ## Proposed "discovered" definition for Trial A (2026-12-08) — PROPOSED, pending Codex/owner approval
 
@@ -253,12 +255,18 @@ hex here). Codex/owner to approve or amend.
 ### Pass — primary signal (SSH, read-only, `tools/managed-app-reader --inspect-records`)
 A retained managed record exists for our name, pointing at our files:
 - **name** (`+0x8c`) is exactly `NbtAadXmlOnlyCheck`;
-- **directory** (`+0x20`) is `/var/opt/hmi/data/rw/Plugins/NbtAadXmlOnlyCheck`;
+- **directory** (`+0x20`), after collapsing any repeated slashes, is
+  `/var/opt/hmi/data/rw/Plugins/NbtAadXmlOnlyCheck`. HMI registered this root
+  with a doubled slash (`…/rw//Plugins`, observed 20 Nov) and the scan builds the
+  record path from that root, so the raw field will most likely read
+  `…/rw//Plugins/NbtAadXmlOnlyCheck` [I]. Match on the slash-normalised form, not
+  the literal single-slash string;
 - **manifest** (`+0x24`) is our manifest filename;
 - **xml-only flag** (`+0x85`) is set, matching the manifest;
-- the number of records named `NbtAadXmlOnlyCheck` goes **0 → 1** across the
-  before/after snapshots (`record_count` at `manager+0x08` rises by exactly one
-  and the new entry is ours).
+- a retained record with our name appears in the "after" snapshot that was
+  **absent** in the baseline. `record_count` at `manager+0x08` will also rise —
+  by exactly one if nothing else registers between the snapshots — but the
+  decisive part is the name-matched new record, not the exact count delta.
 
 If all hold: **discovered**.
 
