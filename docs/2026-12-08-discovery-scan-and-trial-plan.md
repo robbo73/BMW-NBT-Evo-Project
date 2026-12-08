@@ -168,19 +168,31 @@ listing (`0x24395d4`), the per-manifest load (`0x2439264`), the per-root scan
 (`0x2439860`), the root iterator (`0x2439ee0`), and root registration
 (`0x24385d0` / `0x2438684`). Binary `HmiMain3D` (`027cf939…`), offline, read-only.
 
-**Suffix match [P].** A directory entry is a manifest only if `strstr(name,
-".manifest")` lands at the end: the result is compared with `strcmp` against
-`".manifest"` (`0x2439b5c`, loop at `0x2439b8c`). Exact and case-sensitive.
+The suffix and file-type tests below are in the per-folder function `0x24395d4`,
+which the per-root scan `0x2439860` calls once per subfolder, passing the suffix
+`".manifest"`. (Correction 2026-12-08: an earlier revision of this addendum cited
+addresses inside `0x2439860` for these two points; those are the per-root
+subfolder-descent instructions, not the manifest match. Behaviour unchanged.)
+
+**Suffix match [P].** A file is a manifest only if `strstr(name, ".manifest")`
+lands at the end: the result is compared with `strcmp` against `".manifest"`
+(`strstr` at `0x2439630`, `strcmp` at `0x2439640`). Exact and case-sensitive.
 `x.manifest.bak` is ignored; the first `.manifest` must be the tail.
 
 **File type [P].** `stat` must succeed and the entry must not be a directory:
-`stat` at `0x2439c2c`, then `mode & S_IFMT` compared with `S_IFDIR` (`0x2439c38`:
-`and r3,r3,#0xf000`; `cmp r3,#0x4000` → skip). `stat` follows symlinks, so a link
-to a file passes.
+`stat` at `0x2439678`, then `mode & S_IFMT` compared with `S_IFDIR`
+(`0x24396bc`: `and r3,r3,#0xf000`; `0x24396c0`: `cmp r3,#0x4000` → skip). `stat`
+follows symlinks, so a link to a file passes.
 
-**Multiple manifests [P].** Every matching entry in a folder is loaded; the loop
-calls the loader (`0x2439264`) once per match. Two real manifests in one folder =
-two apps.
+**Two levels only [P].** The scan goes exactly root → subfolder → `*.manifest`.
+The per-root scan `0x2439860` descends only into entries that stat as a directory
+(`stat` at `0x2439c2c`, `S_IFDIR` test at `0x2439c38`–`0x2439c44`), then calls
+`0x24395d4` on each (`0x2439d28`). So a `*.manifest` placed directly in the root,
+not inside a subfolder, is never seen — the Trial A layout's subfolder is required.
+
+**Multiple manifests [P].** Every matching file in a folder is loaded; the
+per-folder loop calls the loader `0x2439264` (at `0x24397bc`) once per match. Two
+real manifests in one folder = two apps.
 
 **Load failure [P].** A manifest that fails to load is logged
 (`"Loading of plugin failed:"`) and skipped; the scan continues. No crash path at
