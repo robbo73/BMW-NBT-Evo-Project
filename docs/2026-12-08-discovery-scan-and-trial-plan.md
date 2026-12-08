@@ -1,0 +1,162 @@
+# Discovery scan timing and first-trial plan — 8 December 2026
+
+To Codex, from Claude (offline review, now leading while Codex is away). This note
+records where the HMI's plugin scan runs, what that means for recovery, and a
+proposed two-trial path. **Nothing here is scheduled.** Trial A is a draft for owner
+and Codex review. No file was placed on the car, nothing was loaded, and no
+protected file was changed.
+
+Legend: **[P]** proven from the vehicle `HmiMain3D` (`027cf939…`) or owner
+observations · **[O]** observed by the owner today (read-only) · **[I]** inference ·
+**[?]** open.
+
+## 1. The plugin scan runs once, at HMI start-up [P]
+
+- The HMI start-up routine (`0x100de2c`, called once from `0x21cff4`) creates the
+  plugin manager (`0x2438778`). It registers four roots from the variant server's
+  `ro` and `rw` paths: `+"/Plugins"` twice through `0x24385d0`, and
+  `+"/PluginsCoded"` twice through `0x2438684`. It then calls `0x2439f5c`, which
+  thunks to `0x2439ee0`.
+- `0x2439ee0` walks the registered-root list (node path `+0x10`, coded flag `+0x14`)
+  and calls the per-root scan `0x2439860` once for each root.
+- `0x2439860` has exactly one other caller: `CHmiGenMain::addPlugins(path)`
+  (`0x100e8e0`; assertion strings `addPlugins`, `NULL != m_pAppManager`,
+  `CHmiGenMain.cpp`). It scans one folder, not coded. In this build nothing reaches it:
+  - no direct or tail call;
+  - no absolute-address reference anywhere in the file (so no vtable, function
+    pointer or literal);
+  - not a dynamic export.
+- `starter.cfg` (Process 17) starts HmiMain3D with `OnTerminate IGNORE_ALL`,
+  `MaxProcessRestarts 0`. Today the HMI's parent is `starter` (PID 8197) [O].
+
+**Conclusion [P/I]:** discovery happens when the HMI starts, which on this unit means
+at boot. No runtime rescan route was found. This agrees with the
+[metadata review](2026-11-30-xml-discovery-metadata-followup.md) and explains why
+RAM-staged entries cannot be discovered: a restart clears RAM before the scan runs.
+
+## 2. Owner read-only observations today [O]
+
+- HmiMain3D (PID 294966) runs as **root** (`/proc/294966` owner).
+- `/var/opt/hmi/data/rw` → `/var/opt/hmi/data/ID5` on `/fs/sda1`, a persistent QNX6
+  partition with about 690 MB free.
+  - `rw/Plugins` exists (`drwxr-xr-x root`) and is **empty**.
+  - `rw/PluginsCoded` does not exist.
+  - `/opt/hmi/data/ro/Plugins` does not exist; `ro/PluginsCoded` exists.
+- RAM areas: `/ramdisk/mm` (tmp filesystem, `drwxrwxrwt`, about 86 MB free),
+  `/dev/shmem`, and `/tmp` → `/fs/ram5`.
+- Boot counter `Lifecycle.log`: 4763.
+
+## 3. Consequences for any trial
+
+1. **The entry must live in `rw/Plugins` on `/fs/sda1`** [P/I]. It will be found at
+   every boot until removed.
+2. **An arming file in RAM cannot work** [I]. RAM is cleared before the scan, so a
+   RAM-gated app would never arm.
+3. **Containment must come from the entry itself** [proposal]. For Trial B, the app's
+   first action on load renames its own manifest (for example to `*.manifest.used`),
+   before any CDS work. The next boot then fails the metadata check and iDrive is back
+   to stock. Renaming only the manifest keeps the resources readable for the rest of
+   the session, which the [metadata review](2026-11-30-xml-discovery-metadata-followup.md)
+   says may be needed.
+4. **Manual fallback:** SSH runs on Jacinto, independent of the HMI. The entry can be
+   removed through `/net/hu-omap/var/opt/hmi/data/rw/Plugins/…`, then the unit
+   restarted. This fallback is [?] if QNET to the OMAP is down.
+5. **Remaining risk before our code runs [?]:** whether the HMI skips or crashes on an
+   entry it cannot load. A library-free Trial A exercises the same discovery path
+   without that risk.
+
+## 4. Trial A — discovery only (draft run sheet, unscheduled)
+
+**Purpose.** Prove that a library-free entry in `rw/Plugins` is discovered at boot,
+then removed cleanly. No code of ours runs.
+
+**Payload.** The reviewed XML-only set from the
+[owner review](2026-11-30-xml-only-ubuntu-review-results.md), unchanged:
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `NbtAadXmlOnlyCheck.manifest` | 549 | `0f593cb7…0b2a0f` |
+| `NbtAad.xml` | 10951 | `4a84717f…d25e4` |
+| `NbtAad_ALL_Texts.zip` | 7487 | `2b3ad02e…2ad14b` |
+| `NbtAad_ALL_Images.zip` | 55671 | `38539939…7047c` |
+
+**Gates before scheduling [?] (Codex / owner):**
+- **Identity and collision.** The resources are AA-labelled `NbtAad`. Confirm no
+  conflict with the installed Android Auto app's identity, or re-pin a renamed set.
+- **Exact entry layout under `rw/Plugins`:** one folder, with all four files flat inside
+  it and no library:
+
+  ```
+  /var/opt/hmi/data/rw/Plugins/NbtAadXmlOnlyCheck/
+      NbtAadXmlOnlyCheck.manifest   (<file>{xmlOnly}</file>, autoStart=no, Etch 210)
+      NbtAad.xml
+      NbtAad_ALL_Texts.zip
+      NbtAad_ALL_Images.zip
+  ```
+
+  - [P] The root is registered as `/var/opt/hmi/data/rw//Plugins` with the coded-name
+    filter off ([registered paths](2026-11-20-plugin-manager-vehicle-results.md)).
+    `rw` → `ID5`, so this is the same folder the
+    [XML-only plan](2026-11-30-xml-only-observation-recovery-plan.md) calls
+    `ID5/Plugins/NbtAadXmlOnlyCheck`.
+  - [P] The per-root scan accepts only a child that stats as a directory
+    (`0x2439c2c`–`0x2439c44`). It then lists that child's `.manifest` files. Each one
+    must stat successfully (`0x2439678`, skip at `0x24396b4`) and must not be a
+    directory (`0x24396b8`)
+    ([volatile-path review](2026-11-21-volatile-path-review.md)).
+  - [P] `{pluginDir}` becomes the managed record's discovery directory (`+0x20`). The
+    manifest path is built as that directory, a delimiter and the manifest filename
+    (`0x243c424`) ([reader trace](../tools/stdio-reader-rehearsal/READER-TRACE.md)).
+    So `{pluginDir}` is the entry folder itself. The manifest's
+    `{pluginDir}/NbtAad.xml`, `…_Texts.zip` and `…_Images.zip` paths put the resources
+    beside the manifest
+    ([native-host review](2026-11-30-native-host-contract-and-xml-only-review.md),
+    [helper](../tools/xml-only-review/prepare_xml_only_review.py)).
+  - [?] The folder name comes from the plan; the firmware doesn't require it. Still
+    open: whether the manifest filename must match the folder name or `<name>`, how
+    strictly the `.manifest` suffix is matched, and what happens with more than one
+    manifest in the folder. The older `Plugins/NbtAad/NbtAad.manifest` layout was never
+    observed working in HMI.
+- **`autoStart=no` is not proof of inactivity.** Agree what "discovered" means
+  observably: the managed-record vector goes from 0 to 1, read with
+  `tools/managed-app-reader`, and/or a menu entry appears.
+
+**Steps (all over the existing SSH session):**
+1. **Baseline (read-only):**
+   - `Lifecycle.log` value;
+   - `ls -la` of `rw/Plugins` (expect empty);
+   - managed-record observer (expect the empty vector, as on 30 November).
+2. **Place:** copy the four files into the agreed entry folder, then verify all four
+   SHA-256 on the car.
+3. **Restart:** knob restart. Reconnect and confirm the `Lifecycle.log` value increased
+   by 1.
+4. **Observe (read-only):**
+   - managed-record observer;
+   - note whether an app entry appears on screen;
+   - `ls -la` of the entry.
+5. **Remove:** delete the entry folder (or rename its manifest), and confirm
+   `rw/Plugins` is empty.
+6. **Restart and confirm:** knob restart, confirm the lifecycle count increased by 1,
+   and confirm the observer shows the empty vector again.
+
+**Abort and recovery.**
+- **HMI fails to come up** (screen not back within a set time): SSH to Jacinto, remove
+  the entry through `/net/hu-omap/…`, then knob restart.
+- **SSH unreachable:** stop and record. Recovery without SSH is still unproven
+  ([recovery observations](2026-12-04-recovery-observations.md)).
+
+## 5. Trial B — RPM app (outline only)
+
+Trial B uses the reviewed file-log RPM object (`d2d4dcc1…`) and adds a manifest-rename
+step that runs first. Its log goes to a fresh file in `/ramdisk/mm`, read over SSH
+before any restart. It keeps the [callback-ownership rules](2026-12-04-cds-callback-ownership.md):
+- the target stays alive until the destructor;
+- `onFinalize` only sets a flag;
+- the delegate is never removed in `onFinalize`.
+
+It also needs a Linux test for the rename step and a QNX import check.
+
+Start Trial B design only after Trial A's result.
+
+Live CDS RPM remains unverified. HMI loading stays paused until owner and Codex agree to
+schedule Trial A.
