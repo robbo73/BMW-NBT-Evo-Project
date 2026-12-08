@@ -112,11 +112,14 @@ then removed cleanly. No code of ours runs.
     beside the manifest
     ([native-host review](2026-11-30-native-host-contract-and-xml-only-review.md),
     [helper](../tools/xml-only-review/prepare_xml_only_review.py)).
-  - [?] The folder name comes from the plan; the firmware doesn't require it. Still
-    open: whether the manifest filename must match the folder name or `<name>`, how
-    strictly the `.manifest` suffix is matched, and what happens with more than one
-    manifest in the folder. The older `Plugins/NbtAad/NbtAad.manifest` layout was never
-    observed working in HMI.
+  - [P] The folder name is free and no folder-name or filename match is required;
+    the `.manifest` suffix is matched exactly and case-sensitively (first
+    `.manifest` must be the tail); every `*.manifest` in the folder is loaded, so
+    more than one means more than one app. These were resolved in the
+    [addendum below](#addendum-2026-12-08--manifest-layout-rules-from-hmimain3d)
+    (`0x24395d4`, `0x2439264`, registration `0x24385d0`/`0x2438684`). The older
+    `Plugins/NbtAad/NbtAad.manifest` layout was never observed working in HMI, and
+    ShiftDeck's separate check for that path is a distinct, unverified consumer.
 - **`autoStart=no` is not proof of inactivity.** Agree what "discovered" means
   observably: the managed-record vector goes from 0 to 1, read with
   `tools/managed-app-reader`, and/or a menu entry appears.
@@ -194,9 +197,13 @@ not inside a subfolder, is never seen — the Trial A layout's subfolder is requ
 per-folder loop calls the loader `0x2439264` (at `0x24397bc`) once per match. Two
 real manifests in one folder = two apps.
 
-**Load failure [P].** A manifest that fails to load is logged
-(`"Loading of plugin failed:"`) and skipped; the scan continues. No crash path at
-this stage.
+**Load failure — static path [P], on-car survival [?].** In the loader, a
+manifest that fails to parse is logged (`"Loading of plugin failed:"`) and
+skipped, and the scan continues to the next entry: there is no crash *in this
+function* on a failed load. That is a static finding about one code path only. It
+is **not** evidence that the HMI as a whole survives a failed or malformed load on
+the car — downstream consumers of the record are untested, and whole-HMI survival
+stays [?] until Trial A is actually run.
 
 **Duplicate name [P].** Under a lock the new app's name is compared against each
 registered app; a repeat logs `"Found plugin already present:"` and is skipped,
@@ -221,9 +228,13 @@ free, and no folder-name or filename match is required.
 1. Folder name is free. `NbtAadXmlOnlyCheck/` is fine, as is any other name.
 2. Keep exactly one `*.manifest`, all lowercase, in the folder. A stray
    `*.manifest.bak` is ignored; two real manifests would mean two apps.
-3. The `NbtAad` name clash only matters against an app registered in the same
-   scan. The writable `Plugins` folder is empty and the stock apps live under
-   `PluginsCoded`; the leftover-settings question stays open for Codex/owner.
+3. **Within HmiMain3D's discovery scan only,** the `NbtAad` name clash matters
+   only against an app registered in the same scan: the writable `Plugins` folder
+   is empty and the stock apps live under `PluginsCoded`. This says nothing about
+   other consumers. In particular, upstream ShiftDeck has its own separate check
+   for the `Plugins/NbtAad/NbtAad.manifest` path, outside this scan and not
+   analysed here — so the `NbtAad` name / leftover-settings decision stays open
+   for Codex/owner and must account for ShiftDeck as well, not just this scan.
 4. Self-removal for Trial B is confirmed: renaming the manifest to
    `*.manifest.used` moves `.manifest` off the tail, so the next boot skips it.
 5. A bad manifest is skipped, not fatal — lowers Trial A risk.
