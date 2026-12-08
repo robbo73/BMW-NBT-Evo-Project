@@ -29,10 +29,10 @@ observations · **[O]** observed by the owner today (read-only) · **[I]** infer
 - `starter.cfg` (Process 17) starts HmiMain3D with `OnTerminate IGNORE_ALL`,
   `MaxProcessRestarts 0`. Today the HMI's parent is `starter` (PID 8197) [O].
 
-**Conclusion [P/I]:** discovery happens when the HMI starts, which on this unit means
-at boot. No runtime rescan route was found. This agrees with the
-[metadata review](2026-11-30-xml-discovery-metadata-followup.md) and explains why
-RAM-staged entries cannot be discovered: a restart clears RAM before the scan runs.
+**Conclusion [P/I].** HMI startup reaches discovery. The observed knob
+reboot clears the tested RAM locations before the next scan. A runtime
+rescan or restart that preserves RAM remains unverified. See the
+[metadata review](2026-11-30-xml-discovery-metadata-followup.md).
 
 ## 2. Owner read-only observations today [O]
 
@@ -48,10 +48,11 @@ RAM-staged entries cannot be discovered: a restart clears RAM before the scan ru
 
 ## 3. Consequences for any trial
 
-1. **The entry must live in `rw/Plugins` on `/fs/sda1`** [P/I]. It will be found at
-   every boot until removed.
-2. **An arming file in RAM cannot work** [I]. RAM is cleared before the scan, so a
-   RAM-gated app would never arm.
+1. **The full-reboot draft requires backing that survives the reboot**
+   [P/I]. An entry in `rw/Plugins` on `/fs/sda1` can be found again at
+   each boot until removed.
+2. **The observed full reboot clears RAM** [O/I]. RAM-backed entries need
+   a trigger that preserves the backing until the scan and subsequent reads.
 3. **Containment must come from the entry itself** [proposal]. For Trial B, the app's
    first action on load renames its own manifest (for example to `*.manifest.used`),
    before any CDS work. The next boot then fails the metadata check and iDrive is back
@@ -61,9 +62,9 @@ RAM-staged entries cannot be discovered: a restart clears RAM before the scan ru
 4. **Manual fallback:** SSH runs on Jacinto, independent of the HMI. The entry can be
    removed through `/net/hu-omap/var/opt/hmi/data/rw/Plugins/…`, then the unit
    restarted. This fallback is [?] if QNET to the OMAP is down.
-5. **Remaining risk before our code runs [?]:** whether the HMI skips or crashes on an
-   entry it cannot load. A library-free Trial A exercises the same discovery path
-   without that risk.
+5. **Remaining risk before our code runs [?]:** whether the HMI skips or fails on
+   an entry it cannot load. Trial A avoids custom library loading. The native XML
+   and resource handling can still fail before the operator can remove the entry.
 
 ## 4. Trial A — discovery only (draft run sheet, unscheduled)
 
@@ -241,12 +242,11 @@ free, and no folder-name or filename match is required.
    path only; whole-HMI survival on the car stays [?], as in the load-failure
    point above). Lowers Trial A risk but does not remove it.
 
-## Proposed "discovered" definition for Trial A (2026-12-08) — PROPOSED, pending Codex/owner approval
+## Discovery criterion for Trial A (2026-12-08)
 
-This is a **proposal for the gate decision**, not a proven fact. It defines what
-counts as a pass for Trial A, observably and read-only. Offsets are from the
-observer profile `tools/managed-app-reader/record-layout.json` (decimal there,
-hex here). Codex/owner to approve or amend.
+This defines the read-only pass criterion for Trial A. Vehicle execution
+remains gated. Offsets are from the observer profile
+`tools/managed-app-reader/record-layout.json` (decimal there, hex here).
 
 **Claim under test.** HmiMain3D's boot scan found our manifest, parsed it, and
 `CAppManager` retained a managed record for it. Nothing more — the entry is
@@ -262,7 +262,7 @@ A retained managed record exists for our name, pointing at our files:
   `…/rw//Plugins/NbtAadXmlOnlyCheck` [I]. Match on the slash-normalised form, not
   the literal single-slash string;
 - **manifest** (`+0x24`) is our manifest filename;
-- **xml-only flag** (`+0x85`) is set, matching the manifest;
+- **file marker** (`file_value`) is `{xmlOnly}` and `autoStart` is false;
 - a retained record with our name appears in the "after" snapshot that was
   **absent** in the baseline. `record_count` at `manager+0x08` will also rise —
   by exactly one if nothing else registers between the snapshots — but the
@@ -270,7 +270,8 @@ A retained managed record exists for our name, pointing at our files:
 
 If all hold: **discovered**.
 
-### Deliberately NOT required (later lifecycle, out of scope)
+### Fields recorded for lifecycle context
+- **xml-only flag** (`+0x85`), which is set during managed initialization;
 - non-null **app** pointer (`+0x64`) or **connector** (`+0x68`) — `autoStart=no`
   means no instance is expected;
 - raw **state** (`+0x04`) ≥ 5. State 4 is set *before* `start()`, so even state 4
@@ -282,9 +283,9 @@ A menu entry appears in the HMI. Screen observation, not an SSH read; may depend
 on visibility/autoStart. "Nice to see", not part of the gate.
 
 ### How to observe — three snapshots, all read-only
-1. **Baseline-before** — current boot, entry not yet placed. Confirms the observer
-   works on this car (its vehicle mode is marked untested) and records the
-   before-count and name set. Our name must be **absent**.
+1. **Baseline-before** — current boot with the entry held out of the scan
+   roots. The prior vehicle baseline read an empty vector. Record the
+   current count and name set and confirm the trial name is absent.
 2. **After** — once owner/Codex place the entry and do a knob restart (the vehicle
    action stays gated and unscheduled; this definition covers only the read).
    Fresh HmiMain3D PID, new `--output` filename.
@@ -305,3 +306,144 @@ and `--inspect-records` (default mappings-only does zero record reads).
 - A named record is **not** proof the lifecycle completed (observer README).
 - This proves discovery **by HmiMain3D only**; it says nothing about ShiftDeck,
   the separate consumer flagged above.
+
+## Review of the discovery verdict
+
+A completed baseline must lack the trial name. A completed subsequent
+snapshot should contain one record with the exact name and manifest
+filename, the expected directory after collapsing repeated slashes, and
+`file_value` equal to `{xmlOnly}`. Preserve the raw directory in the
+capture. The name match supplies the evidence of a new retained record.
+The record count and menu visibility are corroborating observations.
+
+Record `xml_only_flag` separately. The matching
+[vehicle code](2026-11-30-native-host-contract-and-xml-only-review.md#built-in-xml-only-route)
+sets it during managed initialization. Requiring it for discovery alone
+would conflate retention with that later stage. Check `autoStart=false`
+as a control identity condition and report any unexpected app or custom
+descriptor pointer separately. The prior
+[vehicle baseline](2026-11-30-managed-record-vehicle-baseline.md)
+verified empty-vector reading. A native nonempty record remains to be
+validated.
+
+Keep `NbtAadXmlOnlyCheck` as the observation identity. It is already in
+the reader profile and keeps the trial name distinct from `NbtAad` and
+ShiftDeck. The connector, resources and recovery evidence are reviewed below.
+
+## Offline connector and resource comparison
+
+The saved `NbtAad` and `NbtAadInitCheck` candidate manifests both declare
+Etch connector `210`, as does `NbtAadXmlOnlyCheck`. Both candidates also
+have a byte-identical `NbtAad.xml`, including the Android Auto label and the
+same entry focus and action IDs. The distinct manifest name identifies the
+trial record while these fields remain shared. The vehicle inventory below
+establishes which manifests were visible at the time of the scan.
+
+The subsequent vehicle inventory found two manifests in the read-only
+`PluginsCoded` root, `ActiveSeating` and `SecurityMenu`, and an empty
+manifest listing in writable `Plugins`. The other two roots were
+unavailable. ActiveSeating declares Etch connector `17`, insertion state
+`1789` and entry focus ID `7217`. SecurityMenu declares Etch connector
+`200` and uses `Settings__SpecialVehicle` entries with no explicit
+insertion-state or entry-focus attributes. The control declares `210`,
+insertion state `20`, entry focus IDs `32752` and `32753`, and insertion
+anchors `2270` and `32752`. There is no direct overlap in these explicit
+placement attributes or the connectors in the two visible manifests.
+The stock specification includes anchor `2270`; its live availability
+remains unverified.
+
+The uploaded XML sizes match the OMAP listings (18,404 and 130,685 bytes).
+Parsing the descriptions found shared model numbers with both apps, and
+shared action numbers `2`, `25`, `26`, `120`, `124`, `132`, `136`, `137`,
+`159` and entry-button ID `1` with SecurityMenu. These declarations are
+nested under separate `pluginApp` elements. The native lookup traced below
+resolves action and model references through the owning application's
+description collection.
+
+The matching vehicle executable (`027cf939…`) contains separate
+diagnostics for a missing hook state and an inaccessible hook state in
+`HmiDescription::integrate`. `HmiDescription::getListOrder` also names
+missing menu providers and missing focus specification entries. The
+`CRemoteHmiIds` diagnostic strings include both application and remote
+IDs when adding or removing components.
+
+The stock menu data for this anchor is compiled into the matching
+vehicle executable. The call at `0x25d89ac` passes state `20`, focus
+`2270` and order `16` to `0x25c0f5c`. That helper finds or creates a
+state-keyed tree entry, finds or creates a focus-keyed entry under it,
+and stores the order as a halfword at `0x25c1124`. A second generated
+mapping call at `0x25e7e90` indexes the same pair, using a key formed
+as `(state << 16) + focus`. Separately, the branch at `0x5d89cc` passes
+the same state and focus to `0x25b1ed8`, whose installed vtable has
+`CHmiGenericMenuEntryBookmark` RTTI. This verifies the pair in the
+vehicle's stock specification. Actual menu-provider registration,
+entry visibility and app integration at runtime remain unverified.
+
+## Native action and model lookup scope
+
+In the vehicle executable (`027cf939…`),
+`CHmiIntegrator::createNewRemoteApplication` retrieves a description
+collection from the current remote application at `0x1061768` (getter
+`0x245c04c`, application member `+0xec`). If absent, it allocates and
+constructs a `CHmiDescriptionCollection` at `0x1061778–0x1061780` and
+attaches it back to that application at `0x10617b0`.
+
+The collection constructor at `0x10d56cc` initializes an empty instance
+tree at `+0x2c`. `registerRemoteObject` (`0x10d4400`, named by its
+diagnostic literal) checks and inserts the remote ID in that tree. The
+collection's vtable slot `+0x10` resolves to `0x10d3e60`, which searches
+the same tree on the supplied collection instance. The action path
+calls this slot at `0x1164d40`, then casts the result to `IAction` at
+`0x1164d5c`. The text-model path calls the same slot at `0x10944b4`,
+then casts the result to `IRhmiTextModel` at `0x10944d4`. Both target
+types were checked through the RTTI literal operands.
+
+The repeated factory and control IDs therefore do not collide through
+these lookup paths when they belong to separate remote applications.
+The duplicate check still applies within a collection. This result
+does not establish runtime app creation, global menu focus behavior,
+or recovery of the persistent trial files without SSH or QNET.
+
+## Recovery decision for persistent Trial A
+
+The earlier rollback depended on access to the OMAP filesystem via
+Jacinto SSH and QNET. If SSH works but QNET does not, neither
+`/net/hu-omap/…` nor `on -f hu-omap` is an independent recovery path.
+If SSH is unavailable, the observed volume-knob reboot can clear RAM
+and restore the possibility of reconnecting, but the trial entry on
+`/fs/sda1` can still be rediscovered before an operator can remove it.
+
+The [recovery observations](2026-12-04-recovery-observations.md) show
+HMI stderr open on `/dev/ser1`. That is evidence of a diagnostic output
+sink. A working serial login with access to the trial filesystem has
+not been demonstrated. The saved starter configuration does not show an
+automatic rollback, and the watchdog incident ends at evidence
+collection. No saved evidence establishes an independent service path
+that can remove the entry with a failing HMI and unavailable SSH/QNET.
+
+The persistent trial remains unscheduled. A demonstrated independent
+rollback could satisfy this requirement. A RAM-only trial is a separate
+option if a stock discovery action can be verified to reach the scanner
+while the backing files are still present. Normal-expiry dummy lookup
+results verify only their tested file lifecycle, not either discovery
+or rollback with a real XML entry.
+
+## `appreset` stock-only test preparation
+
+The local file inventory and 136 small review archives did not yield a
+copy of `OnOffDSICommander`. The community wrapper lists `/opt/core/bin`
+and `/opt/car/bin` and supports running the utility on Jacinto when it is
+absent on OMAP. Confirm the executable's path and host on this vehicle
+before selecting the command. The wrapper can fall back to a separate
+reboot, so its combined behavior cannot measure `appreset` alone.
+
+The first live test would use the confirmed stock command once, with
+plain-text RAM markers on both nodes and an empty writable plugin root.
+Capture the before and after HMI process information, lifecycle counter,
+SSH continuity, and the exact markers. A lost OMAP marker rules out a
+RAM-backed trial with that reset. A surviving marker and corroborated
+fresh HMI startup support the RAM-backed route. The existing static
+startup trace identifies the scanner on that route, but an empty-root
+reset does not directly demonstrate discovery of a new record. An exit
+status alone does not identify the restart scope. No trial file is
+needed for this test.
