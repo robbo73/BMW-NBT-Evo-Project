@@ -170,3 +170,44 @@ review; this report does not make the larger dashboard ready to install.
 Continue offline primary-evidence, DSI ABI/runtime, HMI admission/scan and
 recovery review. No new BMW test, HMI exposure or code change follows from
 this note. No live head-unit RPM or MOST success is claimed.
+
+## 9 December Linux host gauge replay
+
+The [ShiftDeck host replay](../tools/cds-shift-preview/README.md) passed
+its 24 existing checks. Two additional replays used `667.5` and `669.5`
+RPM, the endpoints of the warm-idle range reported above. The renderer's
+image-model output decoded as `668` and `670`, respectively. Each value
+was still displayed at 749 ms after receipt and became `--` at 750 ms.
+The receipt timestamp stayed fixed across the polls. Before receipt the
+display showed `--`, and a subsequent valid zero displayed `0`.
+
+The range endpoints came from the report. Timing and zero were injected
+for the test. The replay checked model output on Linux and did not replay
+ENET packets, establish live CDS delivery, or verify pixels on iDrive.
+The 750 ms boundary is the existing host renderer setting.
+
+### Public ENET capture replay
+
+The uploaded `enginerpm.pcapng` matches the public ENET tool sample at
+commit `c18456e5` byte for byte (28,760 bytes, SHA-256
+`4d4beb41633ff565fce758cb5ccc181978608d4ffc1401c0d0b0bc049bb868b1`). Its
+22 complete exchanges define `F300` from two bytes of DID `4807` on the
+DME, read `F300`, and return the RPM data. The [upstream sensor definition](https://github.com/kaiwen-z/bmw-enet-tool-public-wenz77-on-bimmerforums/blob/c18456e51f93bc27e1e6d213b5e5cc081f070038/src/bmw_enet_tool/sensors.py#L239)
+sets the scale to `0.25` RPM per count. The resulting range is 832–852 RPM
+across 3.331 seconds, with consecutive reply gaps of 140–190 ms.
+
+All 22 values produced the expected rounded digits in the Linux host
+renderer after its 50 ms easing window. The [replay fixture](../tools/cds-shift-preview/public-enet-rpm-events.json)
+preserves relative receipt times to the nearest millisecond and uses
+simulated callbacks and UI polls. Two appended polls simulate the stream
+ending. The last value (`837`) was visible at 749 ms and changed to `--`
+at 750 ms. The capture is a public dataset. It cannot verify the owner's
+reported OBD `0C` readings, CDS receipt cadence or the iDrive display.
+
+The [standalone browser preview](../tools/cds-shift-preview/visual/index.html)
+includes a **Play ENET capture** action. It shows the settled host-renderer
+digits at the captured inter-reply intervals after a 500 ms lead-in, then
+simulates expiry 750 ms after the final reply. The browser uses the saved
+sample data and needs no network or BMW connection. Chromium checks covered
+all 22 displayed values, the 749/750 ms expiry boundary, stopping playback,
+the original demo and the mobile layout.

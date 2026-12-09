@@ -160,22 +160,19 @@ shows the only callers of `COSSocket::accept` (`0x26521c`) and `COSSocket::liste
 
 ## Links — status after staging libhmiplugin + libhmibase
 
-1. **[closed by construction; one live check remains] Provider identity.** Proven that
-   `session+0x148` is a `CPluginInstanceCacheTLS` whose `+0x8` is the provider, identical
-   in type and field to the observer's `word(tls+0x8)`. The remaining on-car check is
-   only **scope**: confirm the observer samples the plugin scope the remoting session was
-   created in. Read-only, via the existing `tools/native-cache-reader`.
-2. **[closed] Session-list root not required.** The "root → provider" path is the
-   libhmiplugin registry itself (`getInstanceCacheByIdentifier("ICarDataServer")` →
-   `getCurrentTLS` → `+0x8`), which the observer already walks. No Etch session-list
-   enumeration is needed to compare providers.
-3. **[closed] Holder vs provider identity.** `session+0x148` is the same `tls` node the
-   observer reads; `getCarDataServer` reaches it via `CPluginInstanceCache` vfn0 =
-   `getCurrentTLS`. (See the libhmiplugin proof above.)
-4. **[open, observer-side] Per-scope multiplicity.** The observer caps at 4 providers;
-   confirm which scope's provider carries the engine-speed property and that it is the
-   remoting/A4A scope. Prior property-state results found no RPM entry in the one
-   inspected provider — this is the live gap, now sharply defined as a scope question.
+1. **Provider identity within a scope is established statically.** The remoting
+   session and the observer read the provider from the same field in the same
+   kind of cache node. They resolve the same provider when they select the
+   same plugin scope. The live phone session’s scope remains unverified.
+2. **Active session enumeration remains open.** The registry provides a path
+   to scoped providers. Establishing which provider backs the active phone
+   session still requires an independent link to that session or its scope.
+3. **Cache node layout is established statically.** `session+0x148` holds the
+   node returned by `getCurrentTLS`. Its `+0x8` is the interface pointer the
+   observer also reads from the node selected for a scope.
+4. **Per-scope observation remains open.** The observer caps enumeration at
+   four providers. Finding `engine.RPMSpeed` in a scope would identify a candidate.
+   Attribution to AAIdrive requires the session link described above.
 5. **[partly open] RHMI/CDS listener owner/port.** The A4A capture-channel TCP listener
    is proven in-HMI (`CA4ARemoteCaptureServer` via `COSSocket`); the RHMI/CDS channel's
    transport source is not pinned by these libraries. Does not affect the provider
@@ -183,11 +180,10 @@ shows the only callers of `COSSocket::accept` (`0x26521c`) and `COSSocket::liste
 
 ## Missing / not-yet-available files
 
-- Both previously-missing files are now staged (hashes in the table above); links 2 and
-  3 are closed as a result.
+- Both libraries used in the offline comparison are identified by hash above.
 - **Still unavailable:** the Etch runtime/transport module that supplies the RHMI/CDS
   session's connection (not `libhmiremoting`, `libhmiplugin` or `libhmibase`). Needed
-  only to pin link 5 (RHMI channel listener/port); not needed for the provider match.
+  to trace the listener and may also help locate the active remoting session.
 - `libhmicoding.so` optional; `libstdc++` already present.
 
 ## Boundaries

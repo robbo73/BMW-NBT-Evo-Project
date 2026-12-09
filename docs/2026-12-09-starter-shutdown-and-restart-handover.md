@@ -1,5 +1,10 @@
 # Handover — starter.cfg `Shutdown` scope and HMI-restart review — 9 December 2026
 
+> This note records the handover before the binary review and stock reset
+> observation. The later review traced the package-stop behavior and recorded
+> that both RAM markers disappeared during the stock `appreset` test.
+> See [the current discovery and recovery plan](2026-12-08-discovery-scan-and-trial-plan.md#appreset-stock-only-test-preparation).
+
 To Codex / owner, from Claude. **Offline, read-only session. No vehicle test ran
 today.** This note hands over today's static review of the saved `starter.cfg`,
 `OnOffHuOmapApp` and the matching vehicle `HmiMain3D`, and the vehicle tests that
@@ -139,22 +144,3 @@ strings -n 6 /home/rob/libnbt_starter_plugin-omap.so | grep -iE 'shutdown|sigter
 
 Otherwise the next on-car step is the already-drafted `appreset` stock-only test —
 it stays gated pending owner/Codex approval.
-
-## Skills Review
-
-- ✅ **working-rules (memory)**: offline-only, read-only, static-analysis-only on the
-  private binaries, evidence levels kept separate — all honoured.
-- ⚠️ **git-sync**: nothing to push; tree clean on `main`. This note is uncommitted —
-  commit it if it should be the durable Codex-facing record (owner's call; not
-  committed without a request).
-- ✅ **source-driven-development**: every claim cited to an exact config entry, byte
-  offset, or doc line; inferences labelled `[I]` and unknowns `[?]`.
-
-### Environment review
-- **Navigation**: the three saved artifacts live in `/home/rob/` (not the repo) and
-  aren't referenced by path in any doc; finding them needed a `find`. A one-line
-  pointer in the repo (e.g. in a checkpoint) to where the vehicle captures sit would
-  save that step next time.
-- **Information access**: the `starter` executable + `libnbt_starter_plugin-omap.so`
-  are the missing pieces for the Q1 answer and are not on the VM — the single highest-
-  value thing to stage for the next offline session.

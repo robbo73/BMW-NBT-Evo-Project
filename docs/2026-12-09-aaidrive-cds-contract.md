@@ -55,9 +55,8 @@ and `app/src/main/java/me/hufman/androidautoidrive/cds/CDSConnection.kt`:
    before this; this is the "after authentication" step.
 3. **Create exactly one CDS handle** — `CDSConnectionEtch` runs
    `private val _cdsHandle = synchronized(carConnection) { carConnection.cds_create() }`
-   (`CDSConnection.kt:25`). **This handle is the per-connection CDS provider/session
-   instance** — one per `BMWRemotingServer` (the class comment: "only create one
-   CDSConnectionEtch per BMWRemotingServer").
+   (`CDSConnection.kt:25`). The handle identifies the CDS session on the connection. The class comment calls for one
+   `CDSConnectionEtch` per `BMWRemotingServer`.
 4. **Subscribe per property** against that handle (`CDSConnection.kt:28–31`):
    ```
    carConnection.cds_addPropertyChangedEventHandler(_cdsHandle, "50", "engine.RPMSpeed", 500)
@@ -70,29 +69,28 @@ and `app/src/main/java/me/hufman/androidautoidrive/cds/CDSConnection.kt`:
    (`CarInformationDiscovery.kt:62`), parsed back to the `CDSProperty` by ident
    (`CDSProperty.fromIdent`, `CDSProperty.kt:286–291`).
 
-So, precisely: the provider instance from the car's side is the CDS service object on
-the Etch `BMWRemotingServer`, addressed by the opaque handle from `cds_create()`. The
-property is addressed by the `(ident=50, name="engine.RPMSpeed")` pair; the head unit
-routes that to whatever internal CDS producer owns it.
+The phone passes the opaque session handle on each CDS call. On the head unit,
+the Etch wrapper uses `engine.RPMSpeed` as the provider lookup key and passes
+`"50"` separately as the Etch identifier. The native provider is resolved
+through the remoting session’s plugin scope.
+[Server-side trace](2026-12-03-cds-first-plan.md#where-the-phone-subscription-lands)
 
 ## Implications for the RPM work
 
 - Pins the **consumer-side contract** for the exact value the project targets:
   ident **50** / `engine.RPMSpeed`, inner JSON key `RPMSpeed`, obtained via
   `cds_create` + `cds_addPropertyChangedEventHandler`/`cds_getPropertyAsync` over
-  Etch on port 8003 after `sas_login`.
+  the phone’s Etch connection after `sas_login`. Port 8003 is the phone-side
+  default. The head-unit listener endpoint remains unverified.
 - The owner's phone test is a vehicle `[O]` confirmation that the car's CDS serves
   `engine.RPMSpeed` on this 1903 build through the connected-apps path — the producer
   side being reverse-engineered.
-- Contrast with [cds-bind-followup](2026-11-19-cds-bind-followup.md) (line 70): the
-  literal string `engine.RPMSpeed` was **absent** from `HmiMain3D`/`libhmiplugin`.
-  Consistent with the producer answering ident 50 via numeric ident / another
-  component rather than that literal in those two binaries [I]. Testable lead.
+- The name is supplied at runtime, which explains why a literal search of
+  HmiMain3D and libhmiplugin does not establish how the lookup works.
 
 ## Open / to verify [?]
 
-- Which head-unit component is the CDS producer that answers ident 50 (not resolved
-  here; this review is consumer-side only).
+- Which plugin scope and backing provider the live phone session uses.
 - Whether the project's MOST/CDS RPM path and AAIdrive's Etch CDS path converge on the
   same producer, or are distinct routes to the same underlying signal.
 - Exact byte/Etch framing of `cds_getPropertyAsync` / `cds_onPropertyChangedEvent` on

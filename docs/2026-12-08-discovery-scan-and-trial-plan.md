@@ -10,7 +10,7 @@ Legend: **[P]** proven from the vehicle `HmiMain3D` (`027cf939…`) or owner
 observations · **[O]** observed by the owner today (read-only) · **[I]** inference ·
 **[?]** open.
 
-## 1. The plugin scan runs once, at HMI start-up [P]
+## 1. HMI start-up reaches the plugin scan [P]
 
 - The HMI start-up routine (`0x100de2c`, called once from `0x21cff4`) creates the
   plugin manager (`0x2438778`). It registers four roots from the variant server's
@@ -68,6 +68,12 @@ rescan or restart that preserves RAM remains unverified. See the
 
 ## 4. Trial A — discovery only (draft run sheet, unscheduled)
 
+**Blocked.** This persistent-storage draft requires a demonstrated way to
+remove the entry if either SSH or QNET is unavailable. See the
+[recovery decision](#recovery-decision-for-persistent-trial-a). The
+[stock-only `appreset` check](#appreset-stock-only-test-preparation) uses
+no trial entry.
+
 **Purpose.** Prove that a library-free entry in `rw/Plugins` is discovered at boot,
 then removed cleanly. No code of ours runs.
 
@@ -81,9 +87,12 @@ then removed cleanly. No code of ours runs.
 | `NbtAad_ALL_Texts.zip` | 7487 | `2b3ad02e…2ad14b` |
 | `NbtAad_ALL_Images.zip` | 55671 | `38539939…7047c` |
 
-**Gates before scheduling [?] (Codex / owner):**
-- **Identity and collision.** The resources are AA-labelled `NbtAad`. Confirm no
-  conflict with the installed Android Auto app's identity, or re-pin a renamed set.
+**Preflight evidence and remaining checks**
+
+- **Identity and collision.** The [vehicle comparison](#offline-connector-and-resource-comparison)
+  covers the two visible factory apps. Confirm the scan-root inventory is
+  still current before any trial. Reassess collisions if an Android Auto
+  plugin or another entry is present.
 - **Exact entry layout under `rw/Plugins`:** one folder, with all four files flat inside
   it and no library:
 
@@ -121,11 +130,11 @@ then removed cleanly. No code of ours runs.
     (`0x24395d4`, `0x2439264`, registration `0x24385d0`/`0x2438684`). The older
     `Plugins/NbtAad/NbtAad.manifest` layout was never observed working in HMI, and
     ShiftDeck's separate check for that path is a distinct, unverified consumer.
-- **`autoStart=no` is not proof of inactivity.** Agree what "discovered" means
-  observably: the managed-record vector goes from 0 to 1, read with
-  `tools/managed-app-reader`, and/or a menu entry appears.
+- **Discovery criterion.** Use the [new retained-record criterion](#discovery-criterion-for-trial-a-2026-12-08).
+  Record count and menu visibility can corroborate it. `autoStart=no` is
+  part of the control identity and lifecycle activity is assessed separately.
 
-**Steps (all over the existing SSH session):**
+**Draft steps for a future authorized trial**
 1. **Baseline (read-only):**
    - `Lifecycle.log` value;
    - `ls -la` of `rw/Plugins` (expect empty);
@@ -143,11 +152,12 @@ then removed cleanly. No code of ours runs.
 6. **Restart and confirm:** knob restart, confirm the lifecycle count increased by 1,
    and confirm the observer shows the empty vector again.
 
-**Abort and recovery.**
-- **HMI fails to come up** (screen not back within a set time): SSH to Jacinto, remove
-  the entry through `/net/hu-omap/…`, then knob restart.
-- **SSH unreachable:** stop and record. Recovery without SSH is still unproven
-  ([recovery observations](2026-12-04-recovery-observations.md)).
+**Abort and recovery**
+
+- If HMI fails to come up and SSH and QNET are both available, the draft
+  rollback uses SSH to Jacinto and `/net/hu-omap/…` to reach the entry.
+- Recovery when either link is unavailable remains unverified. See the
+  [recovery decision](#recovery-decision-for-persistent-trial-a).
 
 ## 5. Trial B — RPM app (outline only)
 
@@ -162,8 +172,9 @@ It also needs a Linux test for the rename step and a QNX import check.
 
 Start Trial B design only after Trial A's result.
 
-Live CDS RPM remains unverified. HMI loading stays paused until owner and Codex agree to
-schedule Trial A.
+The owner observed changing CDS RPM through [Connected Apps](2026-12-03-cds-first-plan.md#9-december--connected-apps-rpm-observation).
+Delivery to our native callback remains unverified. HMI loading stays
+paused pending the Trial A discovery and recovery decision.
 
 ## Addendum (2026-12-08) — manifest layout rules, from HmiMain3D
 
@@ -299,8 +310,8 @@ and `--inspect-records` (default mappings-only does zero record reads).
   profile (`027cf939…`) doesn't match the running binary. Interpret nothing
   further.
 - `record_count` exceeds the reviewed bound (32) → stop.
-- HMI doesn't return after the restart → existing recovery path (SSH-remove the
-  entry via `/net/hu-omap/…`, knob restart).
+- HMI doesn't return after the restart → stop and follow the applicable
+  [recovery decision](#recovery-decision-for-persistent-trial-a).
 
 ### Standing limits on this gate
 - A named record is **not** proof the lifecycle completed (observer README).
@@ -373,8 +384,9 @@ vehicle executable. The call at `0x25d89ac` passes state `20`, focus
 state-keyed tree entry, finds or creates a focus-keyed entry under it,
 and stores the order as a halfword at `0x25c1124`. A second generated
 mapping call at `0x25e7e90` indexes the same pair, using a key formed
-as `(state << 16) + focus`. Separately, the branch at `0x5d89cc` passes
-the same state and focus to `0x25b1ed8`, whose installed vtable has
+as `(state << 16) + focus`. In a separate code block starting at
+`0x5d89cc`, the call at `0x5d89e0` passes the same state and focus to
+`0x25b1ed8`, whose installed vtable has
 `CHmiGenericMenuEntryBookmark` RTTI. This verifies the pair in the
 vehicle's stock specification. Actual menu-provider registration,
 entry visibility and app integration at runtime remain unverified.
@@ -447,3 +459,156 @@ startup trace identifies the scanner on that route, but an empty-root
 reset does not directly demonstrate discovery of a new record. An exit
 status alone does not identify the restart scope. No trial file is
 needed for this test.
+
+### 9 December vehicle result
+
+With writable `Plugins` empty, the owner read back both plain-text
+markers from Jacinto `/dev/shmem` and OMAP `/ramdisk/mm`, then ran the
+stock `/opt/core/bin/OnOffDSICommander appreset` once on OMAP. It reported
+`Execute ApplicationReset` and `Achieved HUMode ApplicationReset`.
+SSH was reset by the peer. After reconnecting, both marker paths returned
+`No such file or directory`. HmiMain3D was present with a new PID
+(`294966` → `290870`). `Current Lifecycle` read `4766` both before the
+reset and immediately after reconnecting.
+
+This `appreset` invocation failed the RAM survival requirement. The
+unchanged counter at the time of capture leaves the exact reboot scope
+unconfirmed. The new HMI PID supports startup having run again, while the
+empty-root test supplies no direct observation of a newly discovered
+record. The persistent-storage draft stays blocked on independent rollback.
+
+### 9 December offline follow-up
+
+An aligned ARM branch scan of the matching `HmiMain3D` `.text` section
+reproduced the two direct callers of the per-root scanner (`0x2439860`):
+the registered-root loop at `0x2439f1c` and `CHmiGenMain::addPlugins` at
+`0x100e944`. The registered-root wrapper has one direct caller, the
+startup site `0x100e308`. The `addPlugins` entry (`0x100e8e0`) has no
+direct branch reference in the scan. This check cannot exclude an
+indirect route. It supplies no new stock command for a rescan.
+
+The saved starter and watchdog evidence still establishes no independent
+way to remove a persistent trial entry when SSH or QNET is unavailable.
+Keep both the full-reboot draft and RAM-backed XML trial unscheduled.
+Resume when there is evidence of a stock trigger that preserves the
+backing files or a demonstrated independent way to revoke the entry.
+
+### Stock reset and starter files reviewed
+
+The owner supplied the OMAP `OnOffDSICommander` (177,488 bytes,
+SHA-256 `0dceea0c1d5e094378ff73b14656038d32aa2f8ad58b60c6e656a4e50240a9de`)
+and `starter.cfg` (216,233 bytes, SHA-256
+`8d99223442a822973547ba0522e2e58ecdc908a5aaf86cb5f6ff868cf7b14772`).
+The commander's `DSYSReset connected: Execute` message is referenced
+at `0x11409c`. The connected handler dispatches the reset via the DSI
+client. The utility describes `appreset` as an application reset and
+contains a `PowerStateController.DSYSReset` service name. The service
+implementation determines its actual scope. The vehicle test already
+established loss of both RAM markers for this command.
+
+In `starter.cfg`, process `17` (`HmiMain3D`) uses `IGNORE_ALL`, zero
+process restarts and final action `IGNORE`. The file also defines an
+`HMI` lifecycle package (`14`) that hosts process `17`, requires the
+BMW OTF agent package (`13`) and has default request state `STOP`.
+That defines a package boundary but supplies no operator command to
+cycle it. The only `EXTERNAL_RECOVERY` final action belongs to
+`start_screen.sh` (process `120`). It supplies no persistent-entry
+rollback for HMI. Process `0`, `OnOffHuOmapApp`, names
+`/opt/sys/etc/preloader-job-hu.cfg` as its preloader configuration.
+Review that configuration as the next stock lifecycle lead. Neither a
+RAM-preserving trigger nor independent cleanup is established.
+
+The owner supplied `preloader-job-hu.cfg` (133 bytes, SHA-256
+`93b13fa57453f89b237a87934b40222e6939ddba5558c0135bd69067389dcf34`).
+It lists `NBTMediaMainApp` followed by `HmiMain3D` under `[NextPhase]`.
+It contains preload order only. Package dispatch and restart scope would
+have to be established from the lifecycle service `OnOffHuOmapApp` or
+other stock service evidence.
+
+### OMAP lifecycle service reviewed
+
+The owner supplied `OnOffHuOmapApp` (1,523,616 bytes, SHA-256
+`f18e860180a25e3df84450a2ce9344718431b7c64abfae4d7d6338e8f0a22850`).
+It contains real package lifecycle handlers. The `HMI` name is used
+in an initializer at `0x1c32a4`. The starter dispatcher has separate
+load and shutdown paths with shared dispatch at `0x1f44e8` (call sites
+`0x1f46b0` and `0x1f45c8`). The package administrator handlers include
+checks for common and temporary administrator rights. The
+`requestPackageState` registry path sends a package request to starter
+and checks its result. These provide evidence of internal per-package
+control, alongside package 14 in `starter.cfg`.
+
+The inspected files establish no supported operator procedure to cycle
+the HMI package on this vehicle or to clean up files without SSH or QNET.
+They also cannot establish how the two RAM locations would behave during
+a package-only stop/start. No package-control request was exercised.
+The next evidence that could change the trial decision is a documented
+stock procedure for this build or an independently demonstrated recovery
+path. Keep the XML and RPM trials unscheduled.
+
+### Community package-control result
+
+The saved [CarPlay Advanced restart notes](https://github.com/st1ng/nbtevo-carplay-advanced/blob/9a80636b5d8c6eee259105a5e9311b912935a9c7/plugin/restart.sh#L5-L10)
+identify `starterPackageCtrl` as a stock package-control lead. The author
+reports that toggling the `HMI` package on an `ID5_1703-490` MINI changed
+the package state while `HmiMain3D` kept running and nothing was reread.
+The owner's `starter.cfg` also gives `HmiMain3D` a `Shutdown` policy of
+`IGNORE`. This is consistent with the possibility that a package-state
+change is insufficient, but the MINI observation is on a different
+release and does not establish behavior on this unit. A reported package
+state change alone would be insufficient evidence of a new scan. A viable
+trigger still needs independent evidence of HMI reinitialization and
+survival of the OMAP backing location. The reviewed material supplies no
+independent persistent rollback.
+
+### Claude Code review cross-check
+
+Parsing the saved `starter.cfg` independently confirms `Shutdown=IGNORE`
+on 120 processes and `SIGTERM` on four (two trace recorders, `ziploader`
+and `srv-hddmgr2`). Package 14 uses `NO_ACTION` for all four entry/exit
+actions. `OnOffHuOmapApp` distinguishes `CAPS_HMIOperableBase` Run-to-Stop
+from separate subsystem shutdown transitions. These observations support
+keeping package stop and whole-unit shutdown distinct. They do not show
+which starter handler reads the process's `Shutdown` directive. The
+vehicle `/opt/sys/bin/starter` and `libnbt_starter_plugin-omap.so` were
+the next offline evidence for that dispatch question.
+
+Two scope corrections to the review: the 9 December `appreset` vehicle
+test above is complete and lost both RAM markers. HMI startup is a
+confirmed route to discovery, while runtime entry points remain
+unverified. The starter pair could settle the static shutdown-policy
+question, while a credible stock trigger still needs a RAM-survival
+check before any XML exposure.
+
+### Starter binary resolves the shutdown policy scope
+
+The owner supplied the vehicle `starter` (174,676 bytes, SHA-256
+`62a4526f499a334d0e6fe95ff5cbb5da5c8ada757e040792fd449dd2df07e853`)
+and `libnbt_starter_plugin-omap.so` (156,248 bytes, SHA-256
+`97e059bda156c39f5bfc7fe5c26f74ed9576a143d018b411e7bb2106ae5c26d3`).
+The stop decision is in the `starter` executable. Its XML reader
+fetches `Shutdown` at `0x1122d8` and stores the parsed enum at process
+record `+0x38` (`0x1122e8`). The table used by the parser at `0x119b24`
+maps `IGNORE` to zero.
+
+- A requested package stop enters the package state machine at
+  `0x1155a8`. `smStopPackage` (`0x1162d8`) queues stop requests for
+  eligible hosted processes (`0x116364–0x116368`). The process controller
+  dispatches `TRG_STOP_PROCESS` at `0x11534c`. The running process stop
+  handler calls `smStopProcess` at `0x117bbc`. For a tracked PID with a
+  zero policy field, `smStopProcess` takes the `ON_SHUTDOWN_IGNORE`
+  branch at `0x115f98` and sends no signal.
+- The stop-all routine used by starter's system-shutdown path also
+  calls `smStopProcess` for each process (`0x116078`). Thus starter
+  applies the field to both traced paths. This does not characterize
+  every hardware reset or power-off route.
+- The package stop-completion check accepts zero-policy processes
+  without waiting for them to reach a stopped process state
+  (`0x1153c8–0x1153e4`). The spawn path also refuses a new launch when
+  the process record already has a PID (`0x113ae0–0x113b10`).
+
+For Process 17 with the saved configuration, a package stop/start can
+change the package state while the running `HmiMain3D` survives. This
+explains why toggling the package is unsuitable as the discovery trigger
+for Trial A. There was no live package toggle in this review. An
+independent persistent rollback route remains unverified.

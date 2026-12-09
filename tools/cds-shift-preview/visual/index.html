@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPM replay</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "DejaVu Sans", system-ui, sans-serif;
+  color: #1c211f;
+  background: #eeeee8;
+  font-synthesis: none;
+  --paper: #f8f8f4;
+  --ink: #191f1d;
+  --accent: #eaff78;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1280px, calc(100% - 64px)); margin: 48px auto; }
+header, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+header { margin-bottom: 22px; }
+h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); letter-spacing: -.065em; line-height: 1; }
+.context, .panel-label, .status, .reference, .facts dt { font: 600 11px/1.3 "DejaVu Sans Mono", monospace; letter-spacing: .085em; text-transform: uppercase; }
+.context { color: #515b55; text-align: right; }
+.display {
+  position: relative; display: grid; grid-template-columns: 1.55fr 1fr; align-items: stretch;
+  aspect-ratio: 8 / 3; min-height: 300px; overflow: hidden; isolation: isolate;
+  border: 1px solid #343d38; border-radius: 25px; color: #f1f3ec; background: #111715;
+  box-shadow: 0 20px 40px #252e2526, inset 0 0 0 5px #ffffff06;
+}
+.display::before {
+  position: absolute; inset: 0; z-index: -1; content: "";
+  background: radial-gradient(ellipse at 31% 48%, #24322a 0%, transparent 60%),
+              repeating-linear-gradient(0deg, #ffffff03 0 1px, transparent 1px 5px);
+}
+.dial { position: relative; min-width: 0; display: grid; place-items: center; padding: 15px 26px; }
+.canvas { display: block; width: min(100%, 760px); aspect-ratio: 1.82; }
+.instrument { position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%); text-align: center; }
+.rpm { display: block; font-size: clamp(52px, 9vw, 141px); font-weight: 700; letter-spacing: -.085em; line-height: .96; font-variant-numeric: tabular-nums; padding-right: .085em; }
+.unit { display: block; color: #bfcbc2; font: 600 12px/1.2 "DejaVu Sans Mono", monospace; letter-spacing: .28em; margin-top: 14px; }
+.display[data-unavailable="true"] .rpm { color: #abb7ae; }
+.details { align-self: center; margin: 24px 0; padding: 12px clamp(22px, 4vw, 66px) 17px; border-left: 1px solid #ffffff26; }
+.panel-label { color: #bfcbc2; margin: 0 0 18px; }
+.status { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.display[data-unavailable="true"] .status { color: #c2cdc5; }
+.details h2 { margin: 9px 0 22px; font-size: clamp(23px, 3.45vw, 49px); line-height: 1.02; letter-spacing: -.05em; }
+.facts { margin: 0; }
+.facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; border-top: 1px solid #ffffff26; }
+.facts dt { color: #bfcbc2; }
+.facts dd { margin: 0; font-size: clamp(11px, 1.2vw, 15px); text-align: right; }
+.reference { color: #59635b; margin: 15px 0 30px; }
+.toolbar { flex-wrap: wrap; padding: 12px; border: 1px solid #d1d5cd; border-radius: 15px; background: var(--paper); }
+.scenarios, .playback { display: flex; flex-wrap: wrap; gap: 6px; }
+button { line-height: 1.2; font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink); border-radius: 9px; padding: 12px 15px; border: 1px solid transparent; background: transparent; cursor: pointer; min-height: 44px; }
+button:hover { background: #e8ebe3; }
+button:focus-visible { outline: 2px solid #526300; outline-offset: 2px; }
+button[aria-pressed="true"] { background: #e4edca; border-color: #ccd8a7; }
+.replay { background: #222b25; color: #f4f6ee; white-space: nowrap; }
+.replay:hover { background: #3e4a40; }
+.demo { border-color: #d1d5cd; }
+@media (max-width: 760px) {
+  main { width: calc(100% - 28px); margin: 26px auto; }
+  .display { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .dial { padding: 12px; }
+  .rpm { font-size: clamp(50px, 14vw, 97px); }
+  .unit { margin-top: 7px; }
+  .details { border-left: 0; border-top: 1px solid #ffffff26; margin: 0 17px 14px; padding: 16px 4px 0; }
+  .panel-label { margin-bottom: 8px; }
+  .details h2 { margin: 6px 0 12px; }
+  .toolbar { align-items: stretch; flex-direction: column; }
+  .playback > button { flex: 1 1 auto; }
+  .context { max-width: 130px; }
+  .reference { margin-bottom: 17px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>RPM replay</h1>
+    <span class="context">Offline gauge preview</span>
+  </header>
+  <section class="display" aria-label="RPM instrument preview">
+    <div class="dial">
+      <canvas class="canvas" aria-hidden="true"></canvas>
+      <div class="instrument">
+        <output class="rpm" aria-label="Engine speed in RPM">668</output>
+        <span class="unit">RPM</span>
+      </div>
+    </div>
+    <div class="details">
+      <p class="panel-label">Engine speed</p>
+      <span class="status" id="status">Sample received</span>
+      <h2 id="scenario">Warm idle</h2>
+      <dl class="facts">
+        <div><dt>Sample</dt><dd id="source">Reported ENET idle</dd></div>
+        <div><dt>Sample age</dt><dd id="age">0 ms</dd></div>
+        <div><dt>Stale at</dt><dd>750 ms</dd></div>
+      </dl>
+    </div>
+  </section>
+  <p class="reference">1280 × 480 reference · 0–8 × 1,000 RPM</p>
+  <div class="toolbar">
+    <div class="scenarios" role="group" aria-label="Replay states">
+      <button type="button" data-state="missing" aria-pressed="false">No sample</button>
+      <button type="button" data-state="idle" aria-pressed="true">Warm idle</button>
+      <button type="button" data-state="stale" aria-pressed="false">Stale</button>
+      <button type="button" data-state="zero" aria-pressed="false">Valid zero</button>
+    </div>
+    <div class="playback" role="group" aria-label="Playback">
+      <button type="button" class="demo" id="demo">Play demo</button>
+      <button type="button" class="replay" id="capture">Play ENET capture</button>
+    </div>
+  </div>
+</main>
+<script>
+"use strict";
+// RPM glyphs and age snapshots from the Linux replay of the reported idle
+// input and synthetic timing/zero. Layout and tachometer are browser-only.
+const states = {
+  "missing": {
+    "rpm": "--",
+    "status": "Waiting for sample",
+    "title": "No sample",
+    "source": "None",
+    "age": null
+  },
+  "idle": {
+    "rpm": "668",
+    "status": "Sample received",
+    "title": "Warm idle",
+    "source": "Reported ENET idle",
+    "age": 0
+  },
+  "stale": {
+    "rpm": "--",
+    "status": "Sample expired",
+    "title": "Stale sample",
+    "source": "Reported ENET idle",
+    "age": 750
+  },
+  "zero": {
+    "rpm": "0",
+    "status": "Sample received",
+    "title": "Valid zero",
+    "source": "Synthetic test",
+    "age": 0
+  }
+};
+const display = document.querySelector(".display");
+const canvas = document.querySelector(".canvas");
+const rpm = document.querySelector(".rpm");
+const buttons = [...document.querySelectorAll("[data-state]")];
+const demo = document.querySelector("#demo");
+const capture = document.querySelector("#capture");
+const status = document.querySelector("#status");
+const scenario = document.querySelector("#scenario");
+const source = document.querySelector("#source");
+const age = document.querySelector("#age");
+const staleMs = 750;
+// [Relative receipt ms, settled host-renderer digits] from public-enet-rpm-events.json.
+const enetSamples = [
+  [0, "846"], [190, "852"], [359, "850"], [529, "845"],
+  [679, "842"], [829, "832"], [979, "839"], [1130, "846"],
+  [1290, "848"], [1440, "848"], [1600, "848"], [1757, "843"],
+  [1909, "839"], [2049, "836"], [2211, "833"], [2369, "833"],
+  [2529, "842"], [2709, "846"], [2869, "845"], [3029, "844"],
+  [3179, "844"], [3331, "837"]
+];
+let activePlayback = null;
+let timers = [];
+
+function drawDial() {
+  const size = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+  canvas.width = Math.round(size.width * ratio);
+  canvas.height = Math.round(size.height * ratio);
+  const ctx = canvas.getContext("2d");
+  ctx.scale(canvas.width / 720, canvas.height / 396);
+  const x = 360;
+  const y = 214;
+  const start = Math.PI * .83;
+  const sweep = Math.PI * 1.34;
+  function arc(radius, from, to, color, width) {
+    ctx.beginPath();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.arc(x, y, radius, from, to);
+    ctx.stroke();
+  }
+
+  arc(185, start, start + sweep, "#47564b", 1);
+  for (let i = 0; i <= 40; i += 1) {
+    const angle = start + sweep * i / 40;
+    const major = i % 5 === 0;
+    const near = major ? 159 : 166;
+    ctx.beginPath();
+    ctx.moveTo(x + Math.cos(angle) * near, y + Math.sin(angle) * near);
+    ctx.lineTo(x + Math.cos(angle) * 176, y + Math.sin(angle) * 176);
+    ctx.strokeStyle = major ? "#c2cec4" : "#7b8a7e";
+    ctx.lineWidth = major ? 2 : 1;
+    ctx.stroke();
+    if (major) {
+      ctx.font = '600 21px "DejaVu Sans Mono", monospace';
+      ctx.fillStyle = "#d4dfd6";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(i / 5), x + Math.cos(angle) * 139, y + Math.sin(angle) * 139);
+    }
+  }
+  const reading = rpm.textContent;
+  if (reading !== "--" && Number(reading) > 0) {
+    arc(185, start, start + sweep * Math.min(Number(reading) / 8000, 1), "#eaff78", 5);
+  }
+}
+
+function select(key, state = states[key]) {
+  rpm.textContent = state.rpm;
+  status.textContent = state.status;
+  scenario.textContent = state.title;
+  source.textContent = state.source;
+  age.textContent = state.age === null ? "—" : state.age + " ms";
+  display.dataset.unavailable = String(state.rpm === "--");
+  for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.state === key));
+  drawDial();
+}
+
+function stopReplay() {
+  timers.forEach(clearTimeout);
+  timers = [];
+  activePlayback = null;
+  demo.textContent = "Play demo";
+  capture.textContent = "Play ENET capture";
+}
+
+function beginReplay(button) {
+  const wasPlaying = activePlayback === button;
+  stopReplay();
+  if (wasPlaying) return false;
+  activePlayback = button;
+  button.textContent = "Stop replay";
+  return true;
+}
+
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    stopReplay();
+    select(button.dataset.state);
+  });
+}
+demo.addEventListener("click", () => {
+  if (!beginReplay(demo)) return;
+  select("missing");
+  timers = [
+    setTimeout(() => select("idle"), 900),
+    setTimeout(() => select("stale"), 1650),
+    setTimeout(() => select("zero"), 2900),
+    setTimeout(stopReplay, 3800)
+  ];
+});
+
+capture.addEventListener("click", () => {
+  if (!beginReplay(capture)) return;
+  const title = "Public ENET capture";
+  const source = "Public ENET sample";
+  const leadInMs = 500;
+  select(null, {...states.missing, title, source});
+  timers = enetSamples.map(([offset, reading], index) => setTimeout(() => {
+    select(null, {...states.idle, title, rpm: reading,
+      source: source + " · " + (index + 1) + " / " + enetSamples.length});
+  }, leadInMs + offset));
+  const lastReceipt = leadInMs + enetSamples[enetSamples.length - 1][0];
+  timers.push(setTimeout(() => {
+    select(null, {...states.stale, title: "Capture ended", source, age: staleMs});
+    stopReplay();
+  }, lastReceipt + staleMs));
+});
+new ResizeObserver(drawDial).observe(canvas);
+select("idle");
+</script>
+</body>
+</html>
