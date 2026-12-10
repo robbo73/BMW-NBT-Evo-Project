@@ -1,0 +1,60 @@
+{
+  "audit_date": "2026-12-10",
+  "capture_date": "unknown [I]: PID 278582 fits on/before 4 Dec but PIDs recur; not proven",
+  "mode": "remoting-scope",
+  "property": "engine.RPMSpeed",
+  "scope_observed": "0x3a96a68",
+  "note": "Raw JSONs kept out of Git per practice; this is the derived audit. Counting tool has no counterpart in repo, so the method is unreviewed here.",
+  "reports": {
+    "aaidrive-before.json": {
+      "bytes": 1058,
+      "sha256": "add422452a8e7b446af18e4ccb2e02af32d9fdbf1da0d08a87dc8f46812841cb",
+      "memory_bytes_read": 2292,
+      "memory_read_calls": 138
+    },
+    "aaidrive-connected.json": {
+      "bytes": 1058,
+      "sha256": "0c44e1d637c059cbbba2bc1f5e06580ff37342c299487a0ddab81a9d6925e7c8",
+      "memory_bytes_read": 4416,
+      "memory_read_calls": 269
+    },
+    "aaidrive-after.json": {
+      "bytes": 1058,
+      "sha256": "323169f17aab2ef31c99c7e97af28d384e4a0ce4781b894a04b523608ab22d7f",
+      "memory_bytes_read": 1908,
+      "memory_read_calls": 105
+    }
+  },
+  "scope_0x3a96a68_counts": {
+    "before": {
+      "remoting_session_count": 4,
+      "rpm_subscription_count": 0
+    },
+    "connected": {
+      "remoting_session_count": 7,
+      "rpm_subscription_count": 1
+    },
+    "after": {
+      "remoting_session_count": 2,
+      "rpm_subscription_count": 0
+    }
+  },
+  "mappings": {
+    "cpp": "0x78977000",
+    "coding": "0x78ea9000",
+    "plugin": "0x78f8d000",
+    "remoting": "0x79800000",
+    "hmi": "0x0"
+  },
+  "checks": {
+    "strict_JSON_parses": true,
+    "all_three_reports_completed": true,
+    "same_PID": true,
+    "same_module_mappings": true,
+    "same_mode_and_property": true,
+    "every_verification_flag_false": true,
+    "scope_0x3a96a68_subscription_0_1_0": true,
+    "other_two_scopes_zero_throughout": true
+  },
+  "pid": 278582
+}

@@ -605,12 +605,16 @@ needs the gated Trial B.
 
 ### 3.5 The `0x3a96a68` subscription 0→1→0: provenance and labels
 
-**Source.** Three `remoting-scope` observer reports, shared with Codex by
-the owner and **not committed**. Claude has **not** seen the raw JSONs.
-The values below are as relayed by Codex, who has since checked the table
-against the raw reports; it matches. No tool with a `remoting-scope`
-mode exists in this repo, so the counting method itself has not been
-reviewed here. All three reports have:
+**Source.** Three `remoting-scope` observer reports, captured by the owner
+and shared into the review that verifies and pushes these hand-offs;
+**not committed**. That review has hashed the three files and confirmed
+they match the table below — file names, sizes and SHA-256 are in the
+derived audit
+([docs/evidence/2026-12-10-remoting-scope-audit.json](evidence/2026-12-10-remoting-scope-audit.json)),
+and the raw JSONs are kept out of Git per practice. Claude Code, which
+produced this hand-off, has not seen the raw JSONs. No tool with a
+`remoting-scope` mode exists in this repo, so the counting method itself
+has not been reviewed here. All three reports have:
 
 - `pid 278582`;
 - `property_name engine.RPMSpeed`;
@@ -629,7 +633,9 @@ reviewed here. All three reports have:
 **Labels.**
 
 - **[O]** The RPM subscription count in scope `0x3a96a68` went 0 → 1 → 0.
-  This is read-only observer output, relayed and not re-checked by Claude.
+  This is read-only observer output; the review session has confirmed
+  these values against the raw reports (see the derived audit), though the
+  tool that produced them is not in this repo.
 - **[I]** That the subscription is AAIdrive's comes from the owner's
   connect/disconnect timing. This matches the reports'
   `aaidrive_attribution_verified: false`.
