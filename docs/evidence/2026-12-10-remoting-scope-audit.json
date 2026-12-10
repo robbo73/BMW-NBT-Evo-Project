@@ -1,10 +1,10 @@
 {
   "audit_date": "2026-12-10",
-  "capture_date": "unknown [I]: PID 278582 fits on/before 4 Dec but PIDs recur; not proven",
+  "capture_date": "2026-12-10, ~15:19 Australia/Sydney (owner-stated [O])",
   "mode": "remoting-scope",
   "property": "engine.RPMSpeed",
   "scope_observed": "0x3a96a68",
-  "note": "Raw JSONs kept out of Git per practice; this is the derived audit. Counting tool has no counterpart in repo, so the method is unreviewed here.",
+  "note": "Raw JSONs kept out of Git per practice; this is the derived audit. Counting tool has no counterpart in repo, so the method is unreviewed here. PID 278582 recurred today (4 Dec knob restart had moved HMI to 274486), so it is not a date anchor and does not tie these to the 3 Dec cache pair.",
   "reports": {
     "aaidrive-before.json": {
       "bytes": 1058,

@@ -639,13 +639,12 @@ has not been reviewed here. All three reports have:
 - **[I]** That the subscription is AAIdrive's comes from the owner's
   connect/disconnect timing. This matches the reports'
   `aaidrive_attribution_verified: false`.
-- **Date [I], not proven by the PID.** PID `278582` is the HMI PID the
-  4 Dec knob restart replaced (→ `274486`). That fits a capture on or
-  before 4 Dec. But QNX PIDs recur across boots: `278582` also appears in
-  the 2022 watchdog snapshot
-  ([4 Dec notes](2026-12-04-recovery-observations.md)). The PID alone
-  cannot date the reports, and the reports carry no internal timestamp.
-  Fixing the date needs the owner's recollection.
+- **Date [O] (owner-stated): 2026-12-10, ~15:19 Australia/Sydney.** The
+  reports carry no internal timestamp; the owner confirmed they were
+  captured today. Note this makes `pid 278582` **not** a date anchor: the
+  4 Dec knob restart had moved the HMI PID to `274486`, yet today's HMI is
+  `278582` again — a reused PID across boots. Any earlier reasoning that
+  tied `278582` to a pre-4-Dec session is therefore wrong.
 
 **Side by side with the value reads, not as a conflict.** The two kinds
 of capture measure different things: one counts a subscription's
@@ -665,18 +664,22 @@ most comparable to these reports is not the 19/20 Nov pair, which had no
 AAIdrive. It is the **AAIdrive connected / after-disconnect native-cache
 pair**
 ([record](2026-12-03-cds-first-plan.md#aaidrive-connected-versus-disconnected-native-cache-observation)).
-That pair was also on PID `278582`, so it is possibly the same HMI session
-[I]. It found `engine.RPMSpeed` **absent** from provider `0xa2f3188`'s map,
-with the proxy invalid.
+That pair shares the PID number `278582`, but with the date now fixed
+(these reports are 10 Dec; that pair is 3 Dec, with the 4 Dec knob restart
+in between) they are **different sessions sharing a reused PID**, not one
+session [O/I]. It found `engine.RPMSpeed` **absent** from provider
+`0xa2f3188`'s map, with the proxy invalid.
 
 The static trace says a first bind calls `getProperty`, which creates the
 map entry
 ([phone subscription](2026-12-03-cds-first-plan.md#where-the-phone-subscription-lands)).
-So a bound subscription in a provider should leave an entry there. If
-both captures are from the same session and the same connection, the
-likeliest reading is that `0xa2f3188` was **not** the provider behind
-scope `0x3a96a68` [I]. Neither capture records which provider belonged
-to which scope.
+So a bound subscription in a provider should leave an entry there. Because
+the two captures are now known to be different sessions, we cannot line
+them up as one connection: the absent entry at `0xa2f3188` on 3 Dec says
+nothing certain about which provider backed scope `0x3a96a68` on 10 Dec,
+and neither capture records the provider↔scope mapping. The tension stays
+open [?], and the shared-session reading that previously looked likeliest
+no longer holds.
 
 This is exactly what the §3 observer closes. It reports each scope's
 address next to its provider and that provider's bind state, and it
