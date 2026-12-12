@@ -1,0 +1,64 @@
+{
+  "audit_date": "2026-12-12",
+  "capture_date": "2026-12-12, owner-stated",
+  "test": "no-apps value test: car parked and RUNNING, NO apps connected (no My BMW, no AAIdrive). Supersedes the mislabelled '2026-12-12-cds-engine-off-audit.json'. The value series was run per a shutdown procedure, but the car was running with no apps at setup (owner); the decisive variable isolated here is NO APPS, not engine state.",
+  "pid": 278582,
+  "apps_connected": "none (both snapshots: scope 0x3a96a68 sessions 2, rpm_subscription 0; owner-confirmed no apps)",
+  "reports": {
+    "subscription-running.json": {
+      "bytes": 1058,
+      "sha256": "bb6757eafe595546d4aae889a2873e5b2e65f3789e8cac773f81f32f98aad825",
+      "pid": 278582,
+      "mode": "remoting-scope",
+      "memory_read_calls": 105
+    },
+    "rpm-engine-stop.json": {
+      "bytes": 16288,
+      "sha256": "5865ded8332e299a15e15a96507952e217d884c41b5e15fb0e9c3d0d48a0e931",
+      "pid": 278582,
+      "mode": "values",
+      "memory_read_calls": 223
+    },
+    "subscription-engine-off.json": {
+      "bytes": 1058,
+      "sha256": "bb6757eafe595546d4aae889a2873e5b2e65f3789e8cac773f81f32f98aad825",
+      "pid": 278582,
+      "mode": "remoting-scope",
+      "memory_read_calls": 105
+    }
+  },
+  "subscription_running": {
+    "remoting_session_count": 2,
+    "rpm_subscription_count": 0
+  },
+  "subscription_engine_off": {
+    "remoting_session_count": 2,
+    "rpm_subscription_count": 0
+  },
+  "value_series": {
+    "provider_address": "0xa4c10d8",
+    "proxy_address": "0xa560520",
+    "property_found": false,
+    "map_node_count": 11,
+    "sample_count": 60,
+    "valid_count": 0,
+    "value_change": "no_valid_value",
+    "span_seconds": 33.78214330307674,
+    "all_samples_raw0_statusinvalid_registered": true
+  },
+  "findings": [
+    "[O] With NO apps connected and the car running, the CEngineSpeed2 proxy read raw 0, status_valid FALSE, cached_rpm null for all 60 samples (~34s) - no valid RPM at any point, from the first sample.",
+    "[O] The provider found for scope 0x3a96a68 was 0xa4c10d8 with only 11 map nodes and engine.RPMSpeed ABSENT, vs the 61-node provider WITH the property in every app-connected session.",
+    "[O] Every valid, changing, cluster-matching RPM reading we have (290871 backgrounded, 274486 foreground) had AAIdrive CONNECTED. This no-apps session is the only one with no valid RPM.",
+    "[I] REVISED CONCLUSION: valid native RPM is NOT fed by the vehicle bus alone - it is populated only when a CDS consumer (the phone/app stack) is active. The earlier 'passive read works without a phone' reading was premature; it rested on captures that all had a phone connected.",
+    "[I] The trigger is an active consumer SESSION, not the RPM subscription: the backgrounded set had the app connected with rpm_subscription 0 and the value was still valid. So consumer presence, not an RPM subscribe specifically, appears to populate it.",
+    "[O] The field still reports honestly: with no valid RPM it reads status_valid FALSE / cached_rpm null, not a fake valid-zero or a stale value. registration_word stayed nonzero (proxy reachable).",
+    "[?] For the trial, our own in-process app must be a CDS consumer (the original subscribe-based probe design, not passive read). The minimal trigger (connect vs subscribe-to-RPM vs subscribe-to-anything) is the open RE question; a clean 'engine running, no apps, no shutdown' values capture would make the no-apps->invalid result airtight, though it already reads invalid from sample 1 here."
+  ],
+  "flags": {
+    "live_cds_callback_verified": false,
+    "delivery_to_our_app_verified": false,
+    "cluster_agreement_verified": false,
+    "freshness": "unverified"
+  }
+}
