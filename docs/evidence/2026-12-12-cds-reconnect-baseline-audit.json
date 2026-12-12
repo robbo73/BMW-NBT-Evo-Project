@@ -1,0 +1,34 @@
+{
+  "audit_date": "2026-12-12",
+  "capture_date": "2026-12-12, owner-stated",
+  "test": "reconnect test (manual, per screenshot): disconnected baseline then connect AAIdrive",
+  "this_file": "disconnected baseline only (AAIdrive not connected); mode remoting-scope, no value capture",
+  "disconnected_baseline": {
+    "source": "disconnected.json",
+    "bytes": 1058,
+    "sha256": "9bbe4168c379f434f58c377fb77556086382dc2f43e16bbff878cba1b4bfe0fb",
+    "pid": 290871,
+    "scope_0x3a96a68": {
+      "remoting_session_count": 2,
+      "rpm_subscription_count": 0
+    },
+    "memory_read_calls": 105
+  },
+  "connected_counterpart": {
+    "note": "The reconnect test's 'connected.json' is byte-identical to the running-set before-capture (sha256 1d257494...), already recorded in 2026-12-12-cds-aaidrive-running-audit.json: PID 274486, scope 0x3a96a68 session 7, rpm_subscription 1."
+  },
+  "subscription_state_summary": {
+    "no_aaidrive (this baseline, PID 290871)": "scope 0x3a96a68: sessions 2, rpm_subscription 0",
+    "aaidrive_connected_car_data_report_backgrounded (PID 290871)": "sessions 7, rpm_subscription 0",
+    "aaidrive_connected_car_data_report_foregrounded (PID 274486)": "sessions 7, rpm_subscription 1"
+  },
+  "findings": [
+    "RPM subscription (=1) appears only with AAIdrive connected AND its Car Data Report foregrounded.",
+    "Within one HMI session (PID 290871), disconnecting AAIdrive dropped scope 0x3a96a68 sessions 7 -> 2 (clean within-session; no restart). The disconnected baseline (290871) vs connected (274486) pair spans a restart, so that cross-pair session delta also includes the restart.",
+    "No value capture in this test; value independence from the phone stack with the engine running is still only shown with AAIdrive connected. A no-phone value capture remains open."
+  ],
+  "flags": {
+    "aaidrive_attribution_verified": false,
+    "live_rpm_verified": false
+  }
+}
