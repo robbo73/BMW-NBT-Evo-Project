@@ -143,3 +143,31 @@ the vehicle; neither inspection returned valid RPM.
 
 The package contains client source, tests, offset/fingerprint metadata and
 notes only. It contains no BMW firmware or shared-library payloads.
+
+## Remoting RPM subscription scope
+
+The opt-in `--read-cache --inspect-remoting-scope` mode checks the existing
+CDS registry for remoting sessions with an `engine.RPMSpeed` subscription
+entry. It runs on its own and skips the reader's usual RPM samples. It
+uses the captured 1903 layout and checks instruction signatures for the
+newly inspected code. The same live provider can appear in multiple
+scopes, so the remoting session's saved cache node determines which scope
+receives the count.
+
+Reports contain each audited scope address and counts of remoting sessions
+and RPM subscription entries. They omit session addresses, phone identifiers
+and property values. Changed memory or exceeded read bounds stops the check.
+The recheck is best effort. A matched session can belong to any remoting
+client. Identifying AAIdrive needs a controlled disconnected, connected
+and disconnected comparison, with changing RPM seen independently on the
+phone during the connected capture.
+
+The new mode has been exercised with synthetic data on Linux. Vehicle
+validation is pending. To run the offline suite from this directory:
+
+```bash
+sha256sum -c SHA256SUMS
+python3 -B -m unittest discover -q
+```
+
+[Session association and evidence](../../docs/2026-12-09-remoting-session-cds-path.md#10-december-follow-up--observe-remoting-sessions-from-the-cds-provider)

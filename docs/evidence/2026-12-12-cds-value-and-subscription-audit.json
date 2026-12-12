@@ -1,0 +1,92 @@
+{
+  "audit_date": "2026-12-12",
+  "capture_date": "2026-12-12, owner-stated",
+  "pid": 290871,
+  "capture_tool": "nbt-cds-paired capture_pair.sh: subscription-before -> rpm-values (10x0.5s) -> subscription-after, one run, one PID",
+  "tool_versions_sha256": {
+    "native-cache-reader/nbt_native_cache.py": "be662761602d38f9fef8f2024eda4d8bf0187b4efd1c268cf8d18858c5ba4b32",
+    "native-cache-reader/remoting_scope.py": "70ae50ac8b9e59aa3f88bf5aa39c50d1f69098461244d316937fb543f2399457",
+    "rpm-value-observer/rpm_value_series.py": "84ef1e2684c837d15f7bf6439914d52b9cfc1c47d3807595377a60f4f30aa7f2"
+  },
+  "note": "Raw JSONs kept out of Git per practice; this is the derived audit. Produced by the tools at the SHAs above (reviewed read-only; 102 + 15 fixture tests pass).",
+  "reports": {
+    "subscription-before.json": {
+      "bytes": 1058,
+      "sha256": "9b541e16ed1d256a5039fedfadbf285ff1105a987375049a65b28ee8a2d3be90",
+      "pid": 290871,
+      "mode": "remoting-scope",
+      "memory_bytes_read": 4124,
+      "memory_read_calls": 249
+    },
+    "rpm-values.json": {
+      "bytes": 6099,
+      "sha256": "bf7ab3d5f24549848050d28a58adfe7f6f0b011ffe8b154b26fbfaaccd862ee9",
+      "pid": 290871,
+      "mode": "values",
+      "memory_bytes_read": 4544,
+      "memory_read_calls": 210
+    },
+    "subscription-after.json": {
+      "bytes": 1058,
+      "sha256": "9b541e16ed1d256a5039fedfadbf285ff1105a987375049a65b28ee8a2d3be90",
+      "pid": 290871,
+      "mode": "remoting-scope",
+      "memory_bytes_read": 4124,
+      "memory_read_calls": 249
+    }
+  },
+  "remoting_scope_0x3a96a68": {
+    "before": {
+      "remoting_session_count": 7,
+      "rpm_subscription_count": 0
+    },
+    "after": {
+      "remoting_session_count": 7,
+      "rpm_subscription_count": 0
+    }
+  },
+  "values": {
+    "provider_address": "0xa2398b8",
+    "proxy_0x64": "0xa610520",
+    "proxy_matches_cache_reader": true,
+    "property_found": true,
+    "enabled_0x14": true,
+    "subscribed_0x68": false,
+    "bound_0x69": false,
+    "handler_count": 0,
+    "current_state": "no_current_bind_observed",
+    "selection": "no bound engine.RPMSpeed property found; all providers sampled for context",
+    "series_summary": {
+      "sample_count": 10,
+      "valid_count": 10,
+      "distinct_valid_rpm": [
+        655,
+        658,
+        659,
+        660,
+        661,
+        665,
+        672
+      ],
+      "min_rpm": 655,
+      "max_rpm": 672,
+      "largest_step_rpm": 13,
+      "span_seconds": 4.914824601029977,
+      "value_change": "valid_values_changed"
+    }
+  },
+  "cluster_agreement": "owner-confirmed by eye while engine running [O] (visual match, not a synchronized logged capture)",
+  "flags_from_tool": {
+    "live_cds_callback_verified": false,
+    "delivery_to_our_app_verified": false,
+    "cluster_agreement_verified_by_tool": false,
+    "freshness": "unverified"
+  },
+  "checks": {
+    "same_pid_all_three": true,
+    "subscription_before_and_after_zero": true,
+    "value_valid_and_changing_no_subscriber": true,
+    "proxy_matches_cache_reader": true,
+    "read_calls_within_budget": true
+  }
+}

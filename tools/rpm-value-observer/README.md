@@ -29,7 +29,7 @@ load or restart.
   always false; freshness is `unverified`.
 
 ```sh
-python3 -B -m unittest discover -s tools/rpm-value-observer -p 'test*.py' -v    # 14 tests
+python3 -B -m unittest discover -s tools/rpm-value-observer -p 'test*.py' -v    # 15 tests
 python3 -B tools/rpm-value-observer/rpm_value_series.py --pid PID --output m.json            # zero reads
 python3 -B tools/rpm-value-observer/rpm_value_series.py --pid PID --read-values \
     --samples 40 --interval 0.5 --phone-note "AAIdrive 656-667" --output v.json

@@ -86,13 +86,13 @@ def _read_list(graph, sentinel):
     return handlers
 
 
-def lower_bound(graph, provider, name=NAME):
+def lower_bound(graph, provider, name=NAME, *, header_offset=0x24, node_limit=MAX_NODES):
     """Replicates the target's std::map::find without invoking it.
     Returns (node_count, node_address or None, header_bytes)."""
-    header = graph.read(provider + 0x24, 0x14)
+    end = provider + header_offset
+    header = graph.read(end, 0x14)
     _color, root, left, right, count = struct.unpack('<5I', header)
-    require(count <= MAX_NODES, 'Property map outside audited bounds')
-    end = provider + 0x24
+    require(count <= node_limit, 'Property map outside audited bounds')
     if count == 0:
         require(root == 0 and left == end and right == end, 'Empty property map is malformed')
         return count, None, header

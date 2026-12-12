@@ -111,15 +111,14 @@ def summarise(samples):
 
 def observe(graph, providers, samples, interval, sleep=time.sleep, clock=time.monotonic):
     """providers: [(scope, tls, provider)] as returned by CacheGraph.scope_providers."""
-    distinct, seen = [], set()
+    by_provider = {}
     for scope, tls, provider in providers:
-        if provider in seen:
-            continue
-        require(len(seen) < MAX_PROVIDERS, 'More than four distinct providers; stop for review')
-        seen.add(provider)
-        distinct.append((scope, tls, provider))
+        by_provider.setdefault(provider, []).append((scope, tls))
+    require(len(by_provider) <= MAX_PROVIDERS, 'More than four distinct providers; stop for review')
+
     rows, property_cost = [], 0
-    for scope, tls, provider in distinct:
+    for provider, associations in by_provider.items():
+        first_scope, first_tls = associations[0]
         chain = graph.proxy(provider)
         before_calls = graph.memory.calls
         try:
@@ -127,8 +126,10 @@ def observe(graph, providers, samples, interval, sleep=time.sleep, clock=time.mo
         except Refuse as error:  # recorded; this provider is then not sampled
             state = {'current_state': 'inspection_stopped', 'reason': str(error)}
         property_cost = max(property_cost, graph.memory.calls - before_calls)
-        rows.append({'scope_address': hex(scope), 'provider_address': hex(provider),
-                     'tls': tls, 'provider': provider, 'property_before': state})
+        rows.append({'scope_address': hex(first_scope),
+                     'scope_addresses': [hex(scope) for scope, _ in associations],
+                     'provider_address': hex(provider), 'tls': first_tls,
+                     'provider': provider, 'property_before': state})
     bound = [r for r in rows if r['property_before'].get('current_state') == 'bound_with_handlers']
     targets = bound or [r for r in rows if r['property_before'].get('current_state') != 'inspection_stopped']
     reserve = len(targets) * (property_cost + 16)
@@ -141,6 +142,10 @@ def observe(graph, providers, samples, interval, sleep=time.sleep, clock=time.mo
             row['property_after'] = inspect_rpm_property(graph, row['provider'])
         except Refuse as error:  # keep the series; report the final-check stop
             row['property_after'] = {'current_state': 'inspection_stopped', 'reason': str(error)}
+    for provider, associations in by_provider.items():
+        for tls in {tls for _, tls in associations}:
+            require(graph.word(tls + 8) == provider,
+                    'A scope cache changed providers during the observation')
     for row in rows:
         row.pop('tls'), row.pop('provider')
         if 'series' not in row:

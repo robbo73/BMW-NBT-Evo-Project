@@ -107,14 +107,30 @@ class Series(unittest.TestCase):
     def test_only_bound_provider_is_sampled_when_one_exists(self):
         img, provider, tls = setup()
         other, other_tls = second_provider(img)
-        r = V.observe(F.graph_for(img), [(1, other_tls, other), (2, tls, provider), (3, tls, provider)],
-                      3, 0.25, sleep=lambda _: None)
+        alias_tls = img.alloc(12)
+        img.putw(alias_tls + 8, provider)
+        r = V.observe(F.graph_for(img), [(1, other_tls, other), (2, tls, provider),
+                                        (3, alias_tls, provider)], 3, 0.25, sleep=lambda _: None)
         rows = r['providers']
-        self.assertEqual(len(rows), 2)                      # duplicate provider collapsed
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[1]['scope_addresses'], ['0x2', '0x3'])
+        self.assertEqual(rows[1]['scope_address'], '0x2')
         self.assertFalse(rows[0]['property_before']['property_found'])
         self.assertIn('not sampled', rows[0]['series'])
         self.assertEqual(rows[1]['series']['summary']['sample_count'], 3)
         self.assertIn('bound', r['selection'])
+
+    def test_shared_provider_alias_change_stops_observation(self):
+        img, provider, tls = setup()
+        alias_tls = img.alloc(12)
+        img.putw(alias_tls + 8, provider)
+
+        def change_alias(_):
+            img.putw(alias_tls + 8, 0)
+
+        with self.assertRaisesRegex(V.Refuse, 'scope cache changed'):
+            V.observe(F.graph_for(img), [(1, tls, provider), (2, alias_tls, provider)],
+                      2, 0.25, sleep=change_alias)
 
     def test_no_bound_property_samples_all_for_context(self):
         img, provider, tls = setup(bound=False, handlers=0)

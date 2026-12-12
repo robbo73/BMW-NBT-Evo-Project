@@ -276,6 +276,8 @@ def main():
     parser.add_argument('--read-cache', action='store_true', help='Read the verified existing cache graph')
     parser.add_argument('--inspect-property', action='store_true',
                         help='Also inspect existing RPM property and request state (requires --read-cache)')
+    parser.add_argument('--inspect-remoting-scope', action='store_true',
+                        help='Observe only scoped remoting RPM subscriptions (requires --read-cache)')
     parser.add_argument('--inspect-admission', action='store_true',
                         help='Observe coding predicates in existing variant servers (requires --read-cache)')
     parser.add_argument('--inspect-manager', action='store_true',
@@ -286,11 +288,16 @@ def main():
         parser.error('--inspect-property requires --read-cache')
     if args.inspect_admission and not args.read_cache:
         parser.error('--inspect-admission requires --read-cache')
+    if args.inspect_remoting_scope and (
+            not args.read_cache or args.inspect_property or args.inspect_admission or args.inspect_manager):
+        parser.error('--inspect-remoting-scope requires --read-cache and runs on its own')
     if args.inspect_manager and not args.read_cache:
         parser.error('--inspect-manager requires --read-cache')
     require(not args.output.exists() and not args.output.is_symlink(), 'Output already exists; preserve it first')
     layout = json.loads(Path(__file__).with_name('vehicle-layout.json').read_text())
-    report = {'pid': args.pid, 'mode': 'cache' if args.read_cache else 'mappings-only',
+    mode = 'remoting-scope' if args.inspect_remoting_scope else (
+        'cache' if args.read_cache else 'mappings-only')
+    report = {'pid': args.pid, 'mode': mode,
               'purpose': 'Observe existing native cached data; no plugin or target probe is loaded',
               'live_cds_callback_verified': False, 'cluster_agreement_verified': False}
     memory = None
@@ -300,6 +307,10 @@ def main():
         if args.read_cache:
             graph = CacheGraph(memory, memory.bases, layout)
             graph.verify_images()
+            if args.inspect_remoting_scope:
+                from remoting_scope import observe_remoting_scope
+                report['remoting_scope'] = observe_remoting_scope(graph)
+        if args.read_cache and not args.inspect_remoting_scope:
             if args.inspect_manager:
                 from plugin_manager import inspect_manager
                 manager_layout = json.loads(Path(__file__).with_name('manager-layout.json').read_text())
