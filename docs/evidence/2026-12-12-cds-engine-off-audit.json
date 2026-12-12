@@ -1,0 +1,64 @@
+{
+  "audit_date": "2026-12-12",
+  "capture_date": "2026-12-12, owner-stated",
+  "test": "engine-stop: value series across engine shutdown (ignition/iDrive kept on), with subscription snapshots before and after",
+  "aaidrive_state": "NOT connected throughout (both subscription snapshots: scope 0x3a96a68 sessions 2, rpm_subscription 0)",
+  "pid": 278582,
+  "reports": {
+    "subscription-running.json": {
+      "bytes": 1058,
+      "sha256": "bb6757eafe595546d4aae889a2873e5b2e65f3789e8cac773f81f32f98aad825",
+      "pid": 278582,
+      "mode": "remoting-scope",
+      "memory_read_calls": 105
+    },
+    "rpm-engine-stop.json": {
+      "bytes": 16288,
+      "sha256": "5865ded8332e299a15e15a96507952e217d884c41b5e15fb0e9c3d0d48a0e931",
+      "pid": 278582,
+      "mode": "values",
+      "memory_read_calls": 223
+    },
+    "subscription-engine-off.json": {
+      "bytes": 1058,
+      "sha256": "bb6757eafe595546d4aae889a2873e5b2e65f3789e8cac773f81f32f98aad825",
+      "pid": 278582,
+      "mode": "remoting-scope",
+      "memory_read_calls": 105
+    }
+  },
+  "subscription_running": {
+    "remoting_session_count": 2,
+    "rpm_subscription_count": 0
+  },
+  "subscription_engine_off": {
+    "remoting_session_count": 2,
+    "rpm_subscription_count": 0
+  },
+  "value_series": {
+    "provider_address": "0xa4c10d8",
+    "proxy_address": "0xa560520",
+    "property_found": false,
+    "property_current_state": "absent",
+    "map_node_count": 11,
+    "sample_count": 60,
+    "valid_count": 0,
+    "value_change": "no_valid_value",
+    "span_seconds": 33.78214330307674,
+    "all_samples_raw0_statusinvalid_registered": true
+  },
+  "findings": [
+    "[O] Across the whole 60-sample (~34s) window the CEngineSpeed2 proxy our reader reads was raw 0, status_valid FALSE, cached_rpm null - i.e. the field HONESTLY reports invalid when there is no RPM, not a fake valid-zero and not a stale last value. Our reader/checker can trust the valid bit.",
+    "[O] registration_word_nonzero stayed TRUE in every sample: the proxy is reachable and active via the vehicle chain even with the engine off and no phone connected.",
+    "[O] This run had NO AAIdrive connected (sessions 2 / sub 0 in both snapshots). So engine-off and no-phone are entangled in this capture; they cannot be separated here.",
+    "[O] The provider found for scope 0x3a96a68 was 0xa4c10d8 with only 11 map nodes and engine.RPMSpeed ABSENT from its map - unlike the idle/phone-connected sessions (61 nodes, property present).",
+    "[I] The engine.RPMSpeed PROPERTY map entry is created when a CDS client (phone) binds it; with no phone it is never created, which explains its absence. That is the CDS per-client registry, NOT the value: our passive read targets the CEngineSpeed2 PROXY via the vehicle chain, which was reachable and active here regardless.",
+    "[?] STILL OPEN and now the deciding test: no phone, engine RUNNING. All valid-RPM captures so far had AAIdrive connected; this no-phone capture had the engine off. The empty cell (no phone + engine on)  whether the proxy's valid bit is set by the vehicle layer independent of the phone. Expected valid (registration nonzero here suggests vehicle-fed), but not yet shown."
+  ],
+  "flags": {
+    "live_cds_callback_verified": false,
+    "delivery_to_our_app_verified": false,
+    "cluster_agreement_verified": false,
+    "freshness": "unverified"
+  }
+}
