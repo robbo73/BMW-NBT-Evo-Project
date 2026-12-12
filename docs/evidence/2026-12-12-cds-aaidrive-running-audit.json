@@ -1,0 +1,94 @@
+{
+  "audit_date": "2026-12-12",
+  "capture_date": "2026-12-12, owner-stated",
+  "pid": 274486,
+  "aaidrive_state": "running, Car Data Report foregrounded (owner-stated)",
+  "capture_tool": "nbt-cds-paired capture_pair.sh, one run, one PID",
+  "companion_audit": "2026-12-12-cds-value-and-subscription-audit.json (AAIdrive backgrounded, PID 290871)",
+  "tool_versions_sha256": {
+    "native-cache-reader/nbt_native_cache.py": "be662761602d38f9fef8f2024eda4d8bf0187b4efd1c268cf8d18858c5ba4b32",
+    "native-cache-reader/remoting_scope.py": "70ae50ac8b9e59aa3f88bf5aa39c50d1f69098461244d316937fb543f2399457",
+    "rpm-value-observer/rpm_value_series.py": "84ef1e2684c837d15f7bf6439914d52b9cfc1c47d3807595377a60f4f30aa7f2"
+  },
+  "note": "Raw JSONs kept out of Git per practice; derived audit. Different HMI session (PID 274486) from the backgrounded companion set (290871); scope 0x3a96a68 recurs across both.",
+  "reports": {
+    "subscription-before.json": {
+      "bytes": 1058,
+      "sha256": "1d2574940d1a252600b1fd5a94af05d619a93a816c972cacd31b1aad6ad1f99d",
+      "pid": 274486,
+      "mode": "remoting-scope",
+      "memory_bytes_read": 4360,
+      "memory_read_calls": 263
+    },
+    "rpm-values.json": {
+      "bytes": 6102,
+      "sha256": "01c33b223150fe826777abfff63986075d5a1b0db801e6e7d3d3361b980ddc26",
+      "pid": 274486,
+      "mode": "values",
+      "memory_bytes_read": 4368,
+      "memory_read_calls": 198
+    },
+    "subscription-after.json": {
+      "bytes": 1058,
+      "sha256": "62938e05b3f6bd8cd24f174c05f26e4404a27bb61da11809095b1ee5d3d226ca",
+      "pid": 274486,
+      "mode": "remoting-scope",
+      "memory_bytes_read": 4124,
+      "memory_read_calls": 249
+    }
+  },
+  "remoting_scope_0x3a96a68": {
+    "before": {
+      "remoting_session_count": 7,
+      "rpm_subscription_count": 1
+    },
+    "after": {
+      "remoting_session_count": 7,
+      "rpm_subscription_count": 0
+    }
+  },
+  "values": {
+    "provider_address": "0xa5d9128",
+    "proxy_0x64": "0xa5d71e0",
+    "proxy_matches_cache_reader": true,
+    "property_found": true,
+    "enabled_0x14": true,
+    "subscribed_0x68": false,
+    "bound_0x69": false,
+    "handler_count": 0,
+    "current_state": "no_current_bind_observed",
+    "series_summary": {
+      "sample_count": 10,
+      "valid_count": 10,
+      "distinct_valid_rpm": [
+        658,
+        659,
+        663,
+        664,
+        667,
+        670,
+        671
+      ],
+      "min_rpm": 658,
+      "max_rpm": 671,
+      "largest_step_rpm": 8,
+      "span_seconds": 4.923904046067037,
+      "value_change": "valid_values_changed"
+    }
+  },
+  "cross_set_finding": "Value valid and changing in BOTH sets regardless of CDS subscription: AAIdrive-running (this set) sub 1->0 across the window, AAIdrive-backgrounded (companion) sub 0->0; in every value capture the main provider's property had subscribed/bound/handlers all 0 while the CEngineSpeed2 proxy read valid changing RPM. The remoting subscription (sub 1) lives in a per-session client provider, not as a bind/handler on the main provider.",
+  "flags_from_tool": {
+    "live_cds_callback_verified": false,
+    "delivery_to_our_app_verified": false,
+    "cluster_agreement_verified_by_tool": false,
+    "freshness": "unverified"
+  },
+  "cluster_agreement": "owner-confirmed by eye while engine running [O] (visual, not synchronized log)",
+  "checks": {
+    "same_pid_all_three": true,
+    "subscription_before_1_after_0": true,
+    "value_valid_changing_main_provider_unbound": true,
+    "proxy_matches_cache_reader": true,
+    "read_calls_within_budget": true
+  }
+}
