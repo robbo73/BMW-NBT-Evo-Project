@@ -47,9 +47,14 @@ AAIdrive does **not** address a named or per-property provider. From
 and `app/src/main/java/me/hufman/androidautoidrive/cds/CDSConnection.kt`:
 
 1. **Open Etch RPC connection** to the car's BMWRemoting/RHMI service —
-   `IDriveConnection.getEtchConnection(host, port, listener)`, default
-   `127.0.0.1:8003` via the BMW/MINI *Connected* proxy on the phone
-   (`CarInformationDiscovery.kt:21`).
+   `IDriveConnection.getEtchConnection(host, port, listener)`
+   (`CarInformationDiscovery.kt:21`). The host/port come from the connection
+   status (`iDriveConnectionStatus.host ?: "127.0.0.1", iDriveConnectionStatus.port
+   ?: 8003`); `127.0.0.1:8003` is only the **fallback** when the status has no
+   host/port. The real endpoint is whatever was discovered — the probed port
+   (4004–4008) or the broadcast/bind intent. (Corrected 2026-12-12: an earlier
+   revision called 8003 the default; it is the `?:` fallback. See
+   [2026-12-12-aaidrive-connection-handoff.md](2026-12-12-aaidrive-connection-handoff.md).)
 2. **Authenticate** — `sas_certificate(appCert)` → `securityAccess.signChallenge(...)`
    → `sas_login(...)` (`CarInformationDiscovery.kt:24–26`). CDS calls are refused
    before this; this is the "after authentication" step.
@@ -80,8 +85,9 @@ through the remoting session’s plugin scope.
 - Pins the **consumer-side contract** for the exact value the project targets:
   ident **50** / `engine.RPMSpeed`, inner JSON key `RPMSpeed`, obtained via
   `cds_create` + `cds_addPropertyChangedEventHandler`/`cds_getPropertyAsync` over
-  the phone’s Etch connection after `sas_login`. Port 8003 is the phone-side
-  default. The head-unit listener endpoint remains unverified.
+  the phone’s Etch connection after `sas_login`. Port 8003 is only a fallback
+  (`port ?: 8003`); the real port comes from the connection status (the probed
+  4004–4008 tunnel or the broadcast). The head-unit listener endpoint remains unverified.
 - The owner's phone test is a vehicle `[O]` confirmation that the car's CDS serves
   `engine.RPMSpeed` on this 1903 build through the connected-apps path — the producer
   side being reverse-engineered.
